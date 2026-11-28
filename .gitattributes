@@ -1,0 +1,7 @@
+# 保持与提交给平台的版本逐字节一致：统一 LF，不做工作区转换
+* text=auto eol=lf
+
+# 二进制与生成物不做行尾处理
+*.pdf binary
+*.png binary
+*.zip binary
