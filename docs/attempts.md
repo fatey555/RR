@@ -1,116 +1,88 @@
 # 十题提交总记录
 
-更新时间：2026-11-28 22:58 (+08:00)
+更新时间：2026-11-29 00:20 (+08:00)
 
-## 当前有效提交
+公开仓库：**https://github.com/fatey555/RR**
 
-| 题 | attempt | worker job | 状态 |
+## 当前有效提交（含 GitHub 链接）
+
+| 题 | attempt | job | GitHub 链接 |
 |---|---|---|---|
-| 阅读01 文献文档解析 | 122103 | 95712 | queued |
-| 阅读03 文献翻译 | 122105 | 95713 | queued |
-| 阅读15 文献知识图谱 | 122106 | 95714 | queued |
-| 写作09 方法与实验章节 | 122140 | 95754 | queued |
-| 阅读10 文献总结与结构化笔记 | 122170 | 95782 | queued |
-| 阅读14 Nanopublication | 122298 | 95870 | queued |
-| 写作02 学术语言润色 | 122324 | 95890 | queued |
-| 写作04 参考文献与引用管理 | 122386 | 95949 | queued |
-| 写作08 引言与相关工作写作 | 122473 | 96028 | queued |
-| 写作13 LaTeX 写作与编译 | **122546** | 96073 | queued |
+| 阅读01 文献文档解析 | **122779** | 96233 | [skills/pdflit](https://github.com/fatey555/RR/tree/main/skills/pdflit) |
+| 阅读03 文献翻译 | **122781** | 96234 | [skills/litrans](https://github.com/fatey555/RR/tree/main/skills/litrans) |
+| 阅读15 文献知识图谱 | **122782** | 96235 | [skills/kgbuild](https://github.com/fatey555/RR/tree/main/skills/kgbuild) |
+| 写作09 方法与实验章节 | **122783** | 96236 | [skills/mwrite](https://github.com/fatey555/RR/tree/main/skills/mwrite) |
+| 阅读10 文献总结与结构化笔记 | **122784** | 96237 | [skills/notecard](https://github.com/fatey555/RR/tree/main/skills/notecard) |
+| 阅读14 Nanopublication | **122785** | 96238 | [skills/nanopub](https://github.com/fatey555/RR/tree/main/skills/nanopub) |
+| 写作02 学术语言润色 | **122786** | 96239 | [skills/polish](https://github.com/fatey555/RR/tree/main/skills/polish) |
+| 写作04 参考文献与引用管理 | **122787** | 96240 | [skills/cite](https://github.com/fatey555/RR/tree/main/skills/cite) |
+| 写作08 引言与相关工作写作 | **122788** | 96241 | [skills/intro](https://github.com/fatey555/RR/tree/main/skills/intro) |
+| 写作13 LaTeX 写作与编译 | **122789** | 96242 | [skills/latex](https://github.com/fatey555/RR/tree/main/skills/latex) |
 
-十题均为 `human_review_only`（人工评审），全部经 CLI 提交，预检未报格式错。
+十题全部 `status=submitted`、`state=queued`，预检未报格式错。
 
-## 本题（写作13）做了什么
+**已被取代的旧提交**（无 GitHub 链接）：
+122103 / 122105 / 122106 / 122140 / 122170 / 122298 / 122324 / 122386 / 122473 / 122546。
+平台无法撤回，但它们不再代表最终版本。
 
-题面四个焦点：编译得通、改得对、交得可用、复现得了。
+## GitHub 链接是怎么填的
 
-两个核心立场：
+题面要求：
 
-**1. 没编译就不能说编译通过。** 本机 PATH 中没有 `latexmk`/`pdflatex`/`xelatex`/`lualatex`/`tectonic`。
-「编译得通」是核心验收项，所以没引擎时返回 `attempted: false` + 原因，`status` 置 **partial**，
-即使所有静态检查都通过。
+> 请在提交目录根路径放置 `GITHUB_URL.txt`，第一行写 GitHub 链接。
+> 如需指定作品文件，可在第二行写本次提交目录中的相对文件路径。
+> 如一个仓库包含多个作品，请直接链接到本题作品所在位置。
 
-**2. 只修不可能修错的。** 把扫描器发现的全修一遍会弄坏文档。最典型的是 `_` 与 `^`：
-它们在正文里是错误，但在 `\label{sec_a}`、`\cite{wang_2020}` 的键里**完全合法**，
-盲目转义会把标签改坏。
+一个仓库装十题，所以每题链接都**指到自己的子目录**，不是仓库首页：
 
-| 自动修复 | 刻意不修（附原因） |
+```
+https://github.com/fatey555/RR/tree/main/skills/latex
+SKILL.md
+```
+
+包里落在 `outputs/GITHUB_URL.txt`（与 `SKILL.md` 同级），`results/` 下按 CLI 规则同步一份。
+
+### 验证记录（未登录 HTTP 请求）
+
+| 检查 | 结果 |
 |---|---|
-| `\label` 移到 `\caption` 之后 | `_`/`^` 转义（键里合法） |
-| 追加 `\end{document}`（仅主文件） | 花括号缺失（位置有歧义） |
-| 删除重复 `\usepackage` | 环境名不匹配（拼写还是漏关闭？） |
-| 正文 `#` → `\#` | 未定义引用/文献键（要作者定夺） |
+| 仓库首页 | 200 |
+| `/tree/main/skills` | 200 |
+| 十个 `skills/<name>` 目录 | 全部 200 |
+| 十个 `skills/<name>/SKILL.md` | 全部 200 |
+| 抽验 `SKILL.md` 内容 | `latex` 3985 B / `nanopub` 3740 B / `pdflit` 4397 B，frontmatter `name` 与目录名一致 |
 
-## 一次报全部，而不是停在第一条
+推送前仓库只有自动生成的 `README.md`（4 字节 `# RR`）；现已替换为完整仓库树：
+**186 个文件 / 2 个 commit**，含 `skills/`（十题）、`docs/attempts.md`、`tools/make_github_url.py`、`.gitattributes`（锁 LF）。
 
-TeX 引擎遇到第一个致命错误就停，导致「改一个又报一个」。本 Skill 静态扫描，
-把所有会中断编译的问题一次列全，每条带 `file`/`line`/`kind`/`root_cause`。
+## 十题回顾
 
-## 自测：修复有效 + 五类不诚实结果被拦
+| Skill | 不变的是 | 靠什么保证 |
+|---|---|---|
+| `pdflit` | 原文内容与位置 | 版面解析 + 表格/公式/OCR 定位记录 |
+| `litrans` | 单位边界与术语 | `⟦KIND⟨n⟩⟧` 占位符 + 术语表强制 |
+| `kgbuild` | 每个三元组的出处 | 每节点/边绑定原文引文与位置 |
+| `mwrite` | 事实只来自材料 | `〔file:line〕` 引用 + 虚构数字检查 |
+| `notecard` | 引文逐字 | 锚点解析 + 逐字校验 |
+| `nanopub` | 断言粒度与证据 | 受控谓词 + 最小证据片段 |
+| `polish` | **限定强度** | 论断画像守卫，改变强度即拒绝 |
+| `cite` | 引用与条目双向一致 | 双向枚举 + 合并依据 |
+| `intro` | 转述逐字 | 他人工作引用原句，须为摘要子串 |
+| `latex` | 正文与结构 | 修复后重扫比对 + 内容丢失检查 |
 
-```
-diagnostics before=7 (duplicate_package, unescaped_special, label_before_caption,
-                      undefined_reference, undefined_citation, missing_end_document,
-                      uncited_bib_entry)
-repaired=3 after=4 deferred_kinds=3
-verification=pass errors={} compiled=False
-tamper(root cause)   -> ['diagnostic_incomplete']
-tamper(repair log)   -> ['repair_not_effective']
-tamper(no record)    -> ['repair_unrecorded']
-tamper(content)      -> ['content_lost']
-tamper(build claim)  -> ['compile_claim_without_engine']
-SELFTEST PASSED
-```
+每题都有 `tools/selftest.py`（`pdflit` 用 `tools/eval_compare.py`），做两件事：
+**正面结果通过** + **篡改被拦下**。只会说"通过"的校验器等于没有校验器。
 
-另断言两件事：**片段文件不得收到 `\end{document}`**、**未编译必须出现在 warnings**。
-
-## 开发中修掉的五个真问题
-
-| 问题 | 原因与修法 |
-|---|---|
-| 修复器给 `\input` 子文件也追加 `\end{document}` | 造出「有 `\end` 没 `\begin`」的新错；改为**只对主文件**追加 |
-| `content_lost` 把 `\usepackage` 当正文词 | 删重复宏包后误报内容丢失；先剥命令、参数与注释再计词 |
-| 未引用条目按文件重复报 | 覆盖率是**工程级**属性；改为工程级报一次 |
-| 把 `\input` 片段当主文件 | 报「缺 `\begin{document}`」「缺 `\title`」；改为只有主文件才查文档结构与模板必填项 |
-| `document` 未闭合与「缺 `\end{document}`」重复报 | 同一根因报两次；跳过 `document` 的通用未闭合报告 |
-
-第一条是本题的核心教训：**修复本身会引入新错误**，所以修复后必须重扫并交叉校验。
-
-## 交付目录（15 个 UTF-8 文本文件，88,047 字节）
-
-```
-SKILL.md                          Skill 本体
-README.md                         四个焦点、修复边界、五个真问题、限制
-requirements.txt                  仅标准库 + 可选引擎说明
-environment/resources.yaml        资源入口：检查项、可修/不修清单、引擎顺序
-src/texscan.py                    注释与 verbatim 感知的故障扫描（file/line/root cause）
-src/repair.py                     四类安全修复 + 刻意不修的清单与理由
-src/build.py                      引擎探测、轮次、日志解析成 file:line 错误
-src/verify.py                     诊断完整性、修复有效性、内容丢失、编译声明诚实性
-src/run_case.py                   端到端入口
-src/reproduce.py                  ARM entrypoint：现场生成工程并复现数字
-examples/make_demo_project.py     合成工程生成器（六类刻意缺陷）
-examples/case.example.json        示例输入
-examples/result.example.json      示例输出（标明为示例）
-tools/selftest.py                 修复有效性 + 五类篡改
-tools/preflight_deliverables.py   格式与体积自检
-```
-
-## 格式自检
-
-```
-files   : 15 / 50
-total   : 88047 bytes / 2097152
-suffixes: .json, .md, .py, .txt, .yaml
-OK: every file is UTF-8 text with an allowed extension
-```
+这是**校验器的负例测试**，不是「基础 Agent vs 加载 Skill」的对照实验——
+真正的对照由平台按题面固定运行，我不虚构那份数据。
 
 ## 仍未完成
 
-1. **真实编译未被端到端验证**——本机无 TeX 引擎。`build.py` 的引擎探测/pass 循环/日志解析
-   已实现，但在本环境只跑到"如实报告未编译"这一支。这条同时写进 README 与 resources.yaml 的限制。
-2. `GITHUB_URL.txt` 十题都空缺——没有可公开访问的仓库。按规则该项计 0；填无效链接同样 0 分。
+**真实编译未被端到端验证**（写作13）：本机 PATH 中没有
+`latexmk`/`pdflatex`/`xelatex`/`lualatex`/`tectonic`。`build.py` 的引擎探测、pass 循环、
+日志解析已实现，但在本环境只跑到"如实报告未编译"这一支。该题 `status=partial` 即为实情。
 
 ## 队列观察
 
-十题全部 `queued`，无 changelog 异常。worker 队列积压（最早一批已超 26 小时），
+十题全部 `queued`，无 changelog 异常。worker 队列积压（最早一批已超 27 小时），
 评分在 worker 侧执行，客户端无法加速。
