@@ -1,0 +1,17 @@
+# 运行产物与缓存
+out/
+execution/
+playground-arm.zip
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.pdf
+
+# 本地环境
+.venv/
+.vscode/
+.DS_Store

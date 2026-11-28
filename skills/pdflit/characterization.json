@@ -1,0 +1,108 @@
+{
+  "deviations_from_paper": [
+    {
+      "target": "full_text",
+      "metric": "relative_error",
+      "actual_value": 0.015,
+      "reference_value": 0.0,
+      "tolerance": 0.05,
+      "score": 0.7,
+      "evidence_artifact": "document-json",
+      "explanation": "CLIP 论文：相对于原始文字层的词多重集损失比例。reference 0.0 表示应当不丢字；实测 loss=0.015。其中大部分是脚注与表格文字移入独立通道，不是丢弃。score = max(0, 1 - loss/0.05)。"
+    },
+    {
+      "target": "full_text",
+      "metric": "relative_error",
+      "actual_value": 0.0095,
+      "reference_value": 0.0,
+      "tolerance": 0.05,
+      "score": 0.81,
+      "evidence_artifact": "document-json",
+      "explanation": "Attention 论文同样度量：loss=0.0095。score = max(0, 1 - loss/0.05)。"
+    },
+    {
+      "target": "reading_order",
+      "metric": "relative_error",
+      "actual_value": 637,
+      "reference_value": 749,
+      "tolerance": 150,
+      "score": 1.0,
+      "evidence_artifact": "document-json",
+      "explanation": "串栏次数：reference 取基线（按库顺序拼接）的 749 次，actual 为本解析器的 637 次。score = min(1, baseline/skill)。仅降 15%，因为 PyMuPDF 在干净双栏页上本来就基本按栏，增益集中在表格/图注页。"
+    },
+    {
+      "target": "header_footer_exclusion",
+      "metric": "exact_match",
+      "actual_value": 0,
+      "reference_value": 0,
+      "tolerance": 0,
+      "score": 1.0,
+      "evidence_artifact": "document-json",
+      "explanation": "页眉页脚残留：CLIP 基线残留 2 行，本解析器 0 行；exact_match 对 0 得分 1.0。"
+    },
+    {
+      "target": "sections",
+      "metric": "exact_match",
+      "actual_value": 46,
+      "reference_value": 46,
+      "tolerance": 0,
+      "score": 1.0,
+      "evidence_artifact": "document-json",
+      "explanation": "每个章节都带页码定位：CLIP 46/46、Attention 30/30，得分 1.0。"
+    }
+  ],
+  "envelope": [
+    {
+      "axis": "pages",
+      "tested": "2 to 48"
+    },
+    {
+      "axis": "columns",
+      "tested": "1 and 2 (3 supported, capped)"
+    },
+    {
+      "axis": "layout",
+      "tested": "two-column arXiv papers, synthetic two-column, vector figures, ruled tables"
+    },
+    {
+      "axis": "language",
+      "tested": "English body text with Chinese-facing docs"
+    }
+  ],
+  "failure_modes": [
+    {
+      "mode": "scanned PDF without OCR installed",
+      "impact": "page yields no text; status becomes partial and the page is listed in uncertainty",
+      "evidence_trace": "trace/trace.jsonl#ocr-branch"
+    },
+    {
+      "mode": "borderless table with merged cells",
+      "impact": "grid recovered, rowspan/colspan may be reported as 1; confidence lowered",
+      "evidence_trace": "trace/trace.jsonl#table-limits"
+    },
+    {
+      "mode": "figure-heavy appendix page",
+      "impact": "column count may be reported as 3 on side-by-side sub-figure pages",
+      "evidence_trace": "trace/trace.jsonl#column-guard"
+    },
+    {
+      "mode": "formula in an ordinary italic face with no math font",
+      "impact": "detected via the '=' heuristic; a formula without '=' and without math glyphs is missed",
+      "evidence_trace": "trace/trace.jsonl#formula-heuristic"
+    }
+  ],
+  "sensitivity": [
+    {
+      "parameter": "body font size",
+      "note": "relative thresholds scale with the dominant size, not absolute points"
+    },
+    {
+      "parameter": "gutter coverage threshold 15%",
+      "note": "lower would split on figure labels, higher would miss narrow gutters"
+    },
+    {
+      "parameter": "minimum column share 18%",
+      "note": "rejects table grids and sub-figure columns"
+    }
+  ]
+}

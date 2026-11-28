@@ -1,0 +1,4 @@
+# PyMuPDF: required for text extraction with bbox and page rendering
+pymupdf>=1.23
+# Optional: OCR fallback for pages with no text layer
+rapidocr-onnxruntime>=1.3

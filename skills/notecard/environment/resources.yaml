@@ -1,0 +1,115 @@
+# Resource entry point for the notecard skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: notecard
+version: 1.0.0
+summary: >-
+  Turn a paper PDF into section-aligned, evidence-anchored notes: an outline that
+  follows the paper's own headings in order, a six-field paper card, and
+  searchable knowledge points where every entry is a verbatim sentence carrying
+  its section, page, bbox and paragraph index.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the PDF (default /input)"
+    output: "output directory (default /app/output)"
+    pdf: "explicit PDF path, if the case does not name one"
+    title: "heading for the notes"
+    no_ocr: "disable the OCR fallback"
+    max_pages: "parse only the first N pages"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+    - path: python3 -c "import pymupdf"
+      note: PyMuPDF, required — text layer, bbox, fonts, page rendering
+    - path: python3 -c "import rapidocr_onnxruntime"
+      note: optional — OCR fallback for pages with no text layer
+  packages:
+    - name: pymupdf
+      version: ">=1.23"
+      install: "pip install pymupdf"
+      required: true
+      used_for: "text extraction with bbox, headings, page rendering"
+    - name: rapidocr-onnxruntime
+      version: ">=1.3"
+      install: "pip install rapidocr-onnxruntime"
+      required: false
+      used_for: "OCR of scanned pages; the run reports a warning and continues without it"
+
+conventions:
+  anchor: >-
+    {section, section_index, page, bbox, paragraph_index, unit_id, quote} — the quote
+    is a verbatim sentence of the paragraph the anchor names
+  verifiability: >-
+    an anchor is checked twice: the quote must be a substring of the paragraph, and
+    the paragraph must sit at the page and rectangle the anchor claims
+  outline: "derived from the paper's own headings; verified as an in-order subsequence"
+  unrecorded_field: "a card field with no supporting paragraph keeps a question for the reader instead of a guess"
+
+card_fields:
+  - research_question
+  - data
+  - method
+  - conditions
+  - finding
+  - limitation
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "parse -> units -> roles -> card -> outline -> notes -> index -> verify -> export"
+  - path: ../src/roles.py
+    kind: module
+    description: "rhetorical role per paragraph (question/data/method/conditions/finding/limitation) with the cue that fired"
+  - path: ../src/notes.py
+    kind: module
+    description: "section-aligned outline, six-field card, knowledge points, search index, markdown rendering"
+  - path: ../src/verify.py
+    kind: module
+    description: "anchor resolution, verbatim quotes, outline ordering, card support"
+  - path: ../src/parse_pdf.py
+    kind: script
+    description: "PDF to document model; reused from the pdflit layout engine"
+  - path: ../src/pdfparse/layout.py
+    kind: module
+    description: "columns, reading order, running matter, footnotes"
+  - path: ../src/pdfparse/structure.py
+    kind: module
+    description: "headings, sections, paragraphs, metadata, figures with captions"
+  - path: ../src/pdfparse/mathex.py
+    kind: module
+    description: "inline math detection"
+  - path: ../src/pdfparse/tablex.py
+    kind: module
+    description: "table geometry (unused by default in this skill)"
+  - path: ../src/pdfparse/ocr.py
+    kind: module
+    description: "scanned-page detection and OCR fallback"
+  - path: ../examples/make_demo_pdf.py
+    kind: example
+    description: "generates the synthetic 9-section demo paper (deterministic, no binary shipped)"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json showing how output_contract is declared"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean notes must verify; paraphrase, reordered outline, broken anchor, unsupported field must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+limits:
+  - "Notes are extractive: original sentences plus locators, not a flowing abstractive summary."
+  - "Section splitting relies on heading fonts and numbering; a paper without heading structure yields few sections."
+  - "Roles come from cue wording; unusual phrasing lands in 'other' and shows up as an unreported field."
+  - "Figures and tables are recorded as paragraph-level positions, not parsed into structured data."

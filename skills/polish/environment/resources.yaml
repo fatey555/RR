@@ -1,0 +1,94 @@
+# Resource entry point for the polish skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: polish
+version: 1.0.0
+summary: >-
+  Polish an academic draft without moving its claims: protected spans (numbers,
+  units, citations, figure/table/equation references, inline math) are held out and
+  restored unchanged, every candidate edit is checked against a claim profile and
+  refused if it would shift hedge strength, negation, causality, correlation or
+  quantifiers, and every applied edit is recorded with rule, type, before, after
+  and reason.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the draft (default /input)"
+    output: "output directory (default /app/output)"
+    draft: "explicit draft path, if the case does not name one"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  packages: []
+  standard_library_only: true
+  note: "No third-party packages; nothing is installed at run time."
+
+conventions:
+  protected_spans: "numbers, units, citations, figure/table/equation references, inline math, URLs, DOIs"
+  claim_profile: "hedge strength (0 none / 1 tentative / 2 firm / 3 absolute), negation count, causal, correlational, canonical quantifiers"
+  guard: >-
+    an edit that changes any profile dimension is refused and logged in rejected.json;
+    the guard runs on the restored text so a placeholder cannot hide the change
+  edit_record: "rule_id, edit_type, reason, before, after — enough for a third party to decide whether it should be applied"
+  advisory: "semantic suggestions (overclaiming, informal intensifiers) are reported, never applied"
+
+hedge_scale:
+  3: ["proves", "demonstrates conclusively", "always", "never", "undoubtedly", "must"]
+  2: ["shows", "indicates", "finds", "reports", "reveals"]
+  1: ["may", "might", "could", "suggests", "appears to", "seems to", "possibly", "likely"]
+  0: ["no hedge marker"]
+  precedence: "absolute > tentative > firm: a modal lowers the level even when the main verb is firm"
+
+rule_families:
+  format: ["spacing", "punctuation gaps", "e.g./i.e. spacing", "sentence capitalisation"]
+  grammar: ["doubled words", "a/an before vowel sound"]
+  concision: ["in order to → to", "due to the fact that → because", "utilize → use", "the majority of → most"]
+  collocation: ["do an experiment → conduct", "make a conclusion → draw", "depend of → depend on"]
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "read draft -> segment -> protect -> polish under guard -> verify -> export"
+  - path: ../src/segment.py
+    kind: module
+    description: "sentence segmentation, protected-span placeholders, token multiset"
+  - path: ../src/preserve.py
+    kind: module
+    description: "claim profile (hedge/negation/causality/correlation/quantifier) and comparison"
+  - path: ../src/rules.py
+    kind: module
+    description: "deterministic edit rules with ids and reasons; semantic advisories that are never applied"
+  - path: ../src/polish.py
+    kind: module
+    description: "rule engine with the preservation guard; renders the polished document"
+  - path: ../src/verify.py
+    kind: module
+    description: "token preservation, profile preservation, edit-log consistency, new-number check"
+  - path: ../examples/make_demo_draft.py
+    kind: example
+    description: "generates the synthetic demo draft (deterministic)"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json showing how output_contract is declared"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "guard must refuse a hedge-strengthening rule; four tamperings must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+limits:
+  - "Rule-based and conservative: it fixes what has an unambiguous fix and leaves restructuring alone."
+  - "The claim profile is marker-based; synonyms at the same level (shows vs demonstrates) are treated as equal."
+  - "Causality is detected as presence, not direction or mediation."
+  - "English only: the rules and the hedge markers are English-specific."

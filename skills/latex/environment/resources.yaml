@@ -1,0 +1,102 @@
+# Resource entry point for the latex skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: latex
+version: 1.0.0
+summary: >-
+  Diagnose a LaTeX project, repair only what cannot be repaired wrongly, and compile
+  it when an engine exists. Every fault is reported at once with file, line, kind and
+  root cause; repairs carry before/after and a reason; the build records engine,
+  version, passes and command. When no engine is installed the result says so and is
+  reported as partial, because a build is a core acceptance criterion.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the .tex project (default /input)"
+    output: "output directory (default /app/output)"
+    main: "main .tex file name, if the case does not declare one"
+    no_compile: "diagnose and repair without invoking an engine"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  packages: []
+  standard_library_only: true
+  optional_engines:
+    - name: latexmk
+      note: preferred; runs the full pass loop including bibtex/biber
+    - name: pdflatex
+      note: run twice so references converge
+    - name: xelatex
+      note: preferred for fontspec/Unicode projects
+    - name: lualatex
+      note: run twice
+    - name: tectonic
+      note: self-contained, downloads packages on demand
+  note: "No engine is bundled. Without one, the result is partial and says why."
+
+checks:
+  structure: ["unbalanced_braces", "environment_mismatch", "unclosed_environment",
+              "missing_begin_document", "missing_end_document"]
+  math: ["math_mode_unbalanced", "left_right_unbalanced"]
+  cross_reference: ["undefined_reference", "duplicate_label", "label_before_caption"]
+  bibliography: ["undefined_citation", "uncited_bib_entry"]
+  typesetting: ["unescaped_special"]
+  preamble: ["usepackage_after_document", "duplicate_package"]
+  template: ["missing_template_field"]
+
+repairable:
+  label_before_caption: "only one correct outcome: the label belongs after the caption"
+  missing_end_document: "only for the main file; appending it to a fragment would add a new fault"
+  duplicate_package: "only single-package loads; multi-package loads are left alone"
+  unescaped_special: "only '#', and not inside a macro definition where '#1' is legal"
+
+deliberately_not_repaired:
+  unescaped_special: "`_` and `^` are legal inside \\label and \\cite keys; blind escaping corrupts labels"
+  unbalanced_braces: "the insertion point is ambiguous and a wrong guess changes the structure"
+  environment_mismatch: "a misspelt name and a missing closer look the same"
+  undefined_reference / undefined_citation: "the author must decide whether to add a label or fix a key"
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "load -> scan -> repair -> rescan -> compile -> verify -> export"
+  - path: ../src/texscan.py
+    kind: module
+    description: "comment- and verbatim-aware fault scanner with file/line/root cause"
+  - path: ../src/repair.py
+    kind: module
+    description: "the four safe repairs, plus the documented list of what is left to a human"
+  - path: ../src/build.py
+    kind: module
+    description: "engine detection, pass loop, log parsing into file:line errors"
+  - path: ../src/verify.py
+    kind: module
+    description: "diagnostic completeness, repair effectiveness, content loss, build honesty"
+  - path: ../examples/make_demo_project.py
+    kind: example
+    description: "generates the synthetic demo project (deterministic)"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json showing how output_contract is declared"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "repairs must verify; five dishonest results must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+limits:
+  - "Real compilation is not verified in this environment: no TeX engine is installed. The build path is implemented and reported honestly, but not end-to-end proven here."
+  - "The scanner is textual: macro expansion, \\catcode changes and unusual delimiters are not modelled."
+  - "Missing packages and fonts are environment problems; they are reported, never installed."
+  - "Layout aesthetics are out of scope; only compilability and self-consistency are judged."

@@ -1,0 +1,196 @@
+{
+  "case_id": "demo-citations",
+  "status": "partial",
+  "input": {
+    "file": "manuscript.md"
+  },
+  "outputs": {
+    "manuscript": "# 2 Method\n\nBoundary scattering at the film interfaces follows the pipeline of [1]. Thermal transport in the films was measured on the calibration split [2] and held out two seasons of data. Drift measurement followed the cryostat protocol, giving 2.4 K [3]. A closely related approach [9] reports similar gains on a different substrate. We compared against the baseline calibration protocol described in [4]. Surface roughness effects were corrected following Chen^{[5]}. The substrate orientation also matters [4], which the topical check should question. A later re-analysis of thermal transport in thin films [6] reaches the same conclusion.\n\n## References\n\n[1] Lee, K. Boundary scattering at interfaces[J]. Physical Review, 2019, 8: 120. DOI: 10.1000/b.\n\n[2] Smith, J. Thermal transport in thin films[J]. Journal of Heat, 2020, 12: 345. DOI: 10.1000/a.\n\n[3] Drift measurement in cryostats[J]. Instrumentation Letters, 2021, 3: 44.\n\n[4] Wang, L. Baseline calibration protocols[J]. Metrology, 2018, 5: 88. DOI: 10.1000/d.\n\n[5] Chen, R. Surface roughness effects[J]. Applied Physics, 2020, 7: 210. DOI: 10.1000/e.\n\n[6] Patel, S. Thermal transport in thin films[J]. Journal of Heat, 2022, 14: 401. DOI: 10.1000/c.\n\n[7] Nguyen, T. Uncited appendix note[J]. Notes, 2017, 1: 9.\n",
+    "references": "[1] Lee, K. Boundary scattering at interfaces[J]. Physical Review, 2019, 8: 120. DOI: 10.1000/b.\n\n[2] Smith, J. Thermal transport in thin films[J]. Journal of Heat, 2020, 12: 345. DOI: 10.1000/a.\n\n[3] Drift measurement in cryostats[J]. Instrumentation Letters, 2021, 3: 44.\n\n[4] Wang, L. Baseline calibration protocols[J]. Metrology, 2018, 5: 88. DOI: 10.1000/d.\n\n[5] Chen, R. Surface roughness effects[J]. Applied Physics, 2020, 7: 210. DOI: 10.1000/e.\n\n[6] Patel, S. Thermal transport in thin films[J]. Journal of Heat, 2022, 14: 401. DOI: 10.1000/c.\n\n[7] Nguyen, T. Uncited appendix note[J]. Notes, 2017, 1: 9.\n",
+    "citations": [
+      {
+        "kind": "numeric",
+        "marker": "[3]",
+        "numbers": [
+          3
+        ],
+        "superscript": true,
+        "line": 3,
+        "sentence": "Boundary scattering at the film interfaces follows the pipeline of [3]."
+      },
+      {
+        "kind": "numeric",
+        "marker": "[1,2]",
+        "numbers": [
+          1,
+          2
+        ],
+        "superscript": true,
+        "line": 3,
+        "sentence": "Thermal transport in the films was measured on the calibration split [1,2] and held out two seasons of data."
+      },
+      {
+        "kind": "numeric",
+        "marker": "[4]",
+        "numbers": [
+          4
+        ],
+        "superscript": true,
+        "line": 3,
+        "sentence": "Drift measurement followed the cryostat protocol, giving 2.4 K [4]."
+      },
+      {
+        "kind": "numeric",
+        "marker": "[9]",
+        "numbers": [
+          9
+        ],
+        "superscript": true,
+        "line": 3,
+        "sentence": "A closely related approach [9] reports similar gains on a different substrate."
+      },
+      {
+        "kind": "numeric",
+        "marker": "[5]",
+        "numbers": [
+          5
+        ],
+        "superscript": true,
+        "line": 3,
+        "sentence": "We compared against the baseline calibration protocol described in [5]."
+      },
+      {
+        "kind": "numeric",
+        "marker": "[6]",
+        "numbers": [
+          6
+        ],
+        "superscript": true,
+        "line": 3,
+        "sentence": "Surface roughness effects were corrected following Chen^{[6]}."
+      },
+      {
+        "kind": "numeric",
+        "marker": "[5]",
+        "numbers": [
+          5
+        ],
+        "superscript": true,
+        "line": 3,
+        "sentence": "The substrate orientation also matters [5], which the topical check should question."
+      },
+      {
+        "kind": "numeric",
+        "marker": "[7]",
+        "numbers": [
+          7
+        ],
+        "superscript": true,
+        "line": 3,
+        "sentence": "A later re-analysis of thermal transport in thin films [7] reaches the same conclusion."
+      }
+    ],
+    "verification": {
+      "status": "needs_fix",
+      "citations": 8,
+      "records": 7,
+      "renumbered_markers": 7,
+      "errors": [
+        {
+          "kind": "dangling_citation",
+          "owner": "[9]",
+          "detail": "正文引用了 [9]，但参考文献列表中没有该条目"
+        },
+        {
+          "kind": "orphan_reference",
+          "owner": "[8]",
+          "detail": "参考文献 [8] 在正文中从未被引用"
+        },
+        {
+          "kind": "metadata_incomplete",
+          "owner": "r003",
+          "detail": "缺少字段：authors（题名：'Drift measurement in cryostats'）"
+        }
+      ],
+      "warnings": [
+        {
+          "kind": "weak_claim_match",
+          "owner": "[5] line 3",
+          "detail": "引用句与被引题名无共同关键词，可能挂错了位置：'The substrate orientation also matters [5], which the topical check should quest'"
+        }
+      ],
+      "counts": {
+        "errors": 3,
+        "by_kind": {
+          "dangling_citation": 1,
+          "orphan_reference": 1,
+          "metadata_incomplete": 1
+        },
+        "warnings": 1
+      }
+    }
+  },
+  "evidence": {
+    "convention": "每条引用带行号与所在句子；每条文献带来源（manuscript/bibtex/json）与原始行",
+    "citations": 8,
+    "records": 7,
+    "renumbered_markers": 7,
+    "merged_groups": 1
+  },
+  "uncertainty": [
+    {
+      "kind": "consistency_errors",
+      "detail": "3 项一致性检查未通过",
+      "by_kind": {
+        "dangling_citation": 1,
+        "orphan_reference": 1,
+        "metadata_incomplete": 1
+      }
+    },
+    {
+      "kind": "ambiguous_duplicates",
+      "detail": "1 组题名相同但年份/DOI 不同，可能是预印本与正式版，也可能是两篇不同工作；本 Skill 不自动合并",
+      "titles": [
+        "Thermal transport in thin films"
+      ]
+    },
+    {
+      "kind": "weak_claim_match",
+      "detail": "1 处引用与被引题名无共同关键词，可能挂错位置，需人工确认",
+      "locations": [
+        "[5] line 3"
+      ]
+    },
+    {
+      "kind": "dangling_citations_left_visible",
+      "detail": "无法解析的引用编号保留在正文里，未静默删除",
+      "numbers": [
+        9
+      ]
+    }
+  ],
+  "unresolved_fields": [],
+  "quality": {
+    "citations": 8,
+    "records_in": 8,
+    "records_out": 7,
+    "merged_groups": 1,
+    "ambiguous_candidates": 1,
+    "renumbered_markers": 7,
+    "dangling": 1,
+    "orphans": 1,
+    "verification_status": "needs_fix"
+  },
+  "artifacts": {
+    "manuscript": "manuscript.md",
+    "references": "references.md",
+    "citations": "citations.json",
+    "merges": "merges.json",
+    "verification": "verification.json"
+  },
+  "run": {
+    "command": "python src/run_case.py --input <case> --output <out>",
+    "seconds": 0.01
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic manuscript generated by examples/make_demo_case.py; not an official case result"
+}

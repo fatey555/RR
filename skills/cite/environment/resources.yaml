@@ -1,0 +1,83 @@
+# Resource entry point for the cite skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: cite
+version: 1.0.0
+summary: >-
+  Manage a manuscript's citations and references: deduplicate on positive identity
+  with a recorded basis, leave preprint-vs-published ambiguity to the author,
+  renumber by first appearance and rewrite the body and the list together, and
+  verify both directions — every citation resolves, every entry is cited, numbers
+  are consecutive, markers share one style, metadata is complete.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the manuscript (default /input)"
+    output: "output directory (default /app/output)"
+    manuscript: "explicit manuscript path, if the case does not name one"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  packages: []
+  standard_library_only: true
+  note: "No third-party packages; no network access; nothing is installed at run time."
+
+conventions:
+  numbering_unit: >-
+    a record, not an old number: after two entries merge, their old numbers are
+    aliases of one record and both map onto the same new number
+  renumbering: "assigned by first appearance in the body; uncited entries are numbered after the cited ones"
+  dedupe_basis: ["doi_match", "title_year_match"]
+  ambiguity: "same title with a different year or DOI is reported, never merged automatically"
+  dangling: "a cited number with no entry stays visible in the body and is reported"
+  claim_match: "keyword overlap between the citing sentence and the cited title; a review hint, not a verdict"
+
+inputs:
+  manuscript: [".md", ".txt"]
+  citations: ["[3]", "[3,7]", "[3–5]", "(Smith et al., 2020)"]
+  bibliography: [".bib", ".json", "## References section in the manuscript"]
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "parse -> dedupe -> renumber -> rewrite -> verify -> export"
+  - path: ../src/parse.py
+    kind: module
+    description: "manuscript and citation parsing; reference-line field extraction; BibTeX and JSON readers"
+  - path: ../src/refs.py
+    kind: module
+    description: "identity keys, deduplication with a recorded basis, ambiguity detection, GB/T 7714 formatting"
+  - path: ../src/renumber.py
+    kind: module
+    description: "record-level renumbering by first appearance; body rewriting; marker compression"
+  - path: ../src/verify.py
+    kind: module
+    description: "dangling/orphan, numbering order and gaps, marker style, metadata, claim-match hints"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates the synthetic demo manuscript (deterministic)"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json showing how output_contract is declared"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "deliberate faults must be reported, fixes applied, five tamperings caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+limits:
+  - "Numeric and author-year in-text styles only; LaTeX \\cite{key} does not carry in-text numbers."
+  - "DOIs are used for equality, not resolved: no network request, so a fabricated DOI is not detected."
+  - "Claim match is keyword overlap and is a hint for a human, not a decision."
+  - "Reference formatting targets GB/T 7714; APA and IEEE mappings are not included."

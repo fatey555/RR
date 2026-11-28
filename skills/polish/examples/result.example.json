@@ -1,0 +1,168 @@
+{
+  "case_id": "demo-polish",
+  "status": "ok",
+  "input": {
+    "file": "draft.md",
+    "path": "C:\\dsh work\\build\\polish\\execution\\results\\case\\draft.md"
+  },
+  "outputs": {
+    "polished": "# 3 Results\n\nTo evaluate the model we conduct an experiment on the benchmark set. Each configuration was trained for 30 epochs with a batch size of 64 [12]. We did not differ from the protocol in Fig. 2, and all runs used Eq. (1) unchanged.\n\nThe measured accuracy was 91.3 % on the held-out split, which is consistent with earlier work [7, 9]. This result may indicate that the loss surface is smoother than previously assumed. The ablation conducts an experiment on the reduced set, and the trend before fine-tuning remains visible.\n\nOur result proves that the method is superior in all settings. We observed a gain of 2.4 K in the transition temperature, see Table 1 for details.\n\nNote that the calibration run was repeated three times. Because the sensor drifted, one repeat was discarded. We then performed an analysis of the residual spread across the remaining runs.\n",
+    "edits": [
+      {
+        "sentence_id": "s002",
+        "rule_id": "R-DOUBLE-WORD",
+        "edit_type": "grammar",
+        "reason": "重复词（the the）",
+        "before": "In order to evaluate the model we utilize a experiment on the the benchmark set.",
+        "after": "In order to evaluate the model we utilize a experiment on the benchmark set."
+      },
+      {
+        "sentence_id": "s002",
+        "rule_id": "R-A-AN",
+        "edit_type": "grammar",
+        "reason": "冠词 a/an 与后接词的音素不一致",
+        "before": "In order to evaluate the model we utilize a experiment on the benchmark set.",
+        "after": "In order to evaluate the model we utilize an experiment on the benchmark set."
+      },
+      {
+        "sentence_id": "s002",
+        "rule_id": "R-WORDY--bin-order-to-b",
+        "edit_type": "concision",
+        "reason": "冗余：in order to → to",
+        "before": "In order to evaluate the model we utilize an experiment on the benchmark set.",
+        "after": "to evaluate the model we utilize an experiment on the benchmark set."
+      },
+      {
+        "sentence_id": "s002",
+        "rule_id": "R-WORDY--butiliz-e-es-ed-ing-b",
+        "edit_type": "concision",
+        "reason": "用词：utilize → use",
+        "before": "to evaluate the model we utilize an experiment on the benchmark set.",
+        "after": "to evaluate the model we use an experiment on the benchmark set."
+      },
+      {
+        "sentence_id": "s002",
+        "rule_id": "R-COLLOC--buse-s-d-s-an-s-experim",
+        "edit_type": "collocation",
+        "reason": "搭配：use an experiment → conduct an experiment",
+        "before": "to evaluate the model we use an experiment on the benchmark set.",
+        "after": "to evaluate the model we conduct an experiment on the benchmark set."
+      },
+      {
+        "sentence_id": "s002",
+        "rule_id": "R-SENTENCE-CASE",
+        "edit_type": "format",
+        "reason": "句首字母大写（前置短语删除后可能被留在小写）",
+        "before": "to evaluate the model we conduct an experiment on the benchmark set.",
+        "after": "To evaluate the model we conduct an experiment on the benchmark set."
+      },
+      {
+        "sentence_id": "s007",
+        "rule_id": "R-WORDY--bprior-to-b",
+        "edit_type": "concision",
+        "reason": "冗余：prior to → before",
+        "before": "The ablation do an experiment on the reduced set, and the trend prior to fine-tuning remains visible.",
+        "after": "The ablation do an experiment on the reduced set, and the trend before fine-tuning remains visible."
+      },
+      {
+        "sentence_id": "s007",
+        "rule_id": "R-COLLOC--b-The-A-An-s-A-Za-z-A-Z",
+        "edit_type": "collocation",
+        "reason": "搭配与主谓一致：<单数主语> do an experiment → <单数主语> conducts an experiment",
+        "before": "The ablation do an experiment on the reduced set, and the trend before fine-tuning remains visible.",
+        "after": "The ablation conducts an experiment on the reduced set, and the trend before fine-tuning remains visible."
+      },
+      {
+        "sentence_id": "s010",
+        "rule_id": "R-WORDY--bit-should-be-noted-tha",
+        "edit_type": "concision",
+        "reason": "冗余：it should be noted that → note that",
+        "before": "It should be noted that the calibration run was repeated three times.",
+        "after": "note that the calibration run was repeated three times."
+      },
+      {
+        "sentence_id": "s010",
+        "rule_id": "R-SENTENCE-CASE",
+        "edit_type": "format",
+        "reason": "句首字母大写（前置短语删除后可能被留在小写）",
+        "before": "note that the calibration run was repeated three times.",
+        "after": "Note that the calibration run was repeated three times."
+      },
+      {
+        "sentence_id": "s011",
+        "rule_id": "R-WORDY--bdue-to-the-fact-that-b",
+        "edit_type": "concision",
+        "reason": "冗余：due to the fact that → because",
+        "before": "Due to the fact that the sensor drifted, one repeat was discarded.",
+        "after": "because the sensor drifted, one repeat was discarded."
+      },
+      {
+        "sentence_id": "s011",
+        "rule_id": "R-SENTENCE-CASE",
+        "edit_type": "format",
+        "reason": "句首字母大写（前置短语删除后可能被留在小写）",
+        "before": "because the sensor drifted, one repeat was discarded.",
+        "after": "Because the sensor drifted, one repeat was discarded."
+      },
+      {
+        "sentence_id": "s012",
+        "rule_id": "R-A-AN",
+        "edit_type": "grammar",
+        "reason": "冠词 a/an 与后接词的音素不一致",
+        "before": "We then performed a analysis of the residual spread across the remaining runs.",
+        "after": "We then performed an analysis of the residual spread across the remaining runs."
+      }
+    ],
+    "verification": {
+      "status": "pass",
+      "sentences": 12,
+      "changed_sentences": 5,
+      "edits_applied": 13,
+      "edits_rejected_by_guard": 0,
+      "advisories": 1,
+      "errors": [],
+      "warnings": [],
+      "counts": {
+        "errors": 0,
+        "by_kind": {},
+        "warnings": 0
+      }
+    }
+  },
+  "evidence": {
+    "convention": "每条修改记录含 rule_id / edit_type / reason / before / after，可逐条判断该不该改",
+    "sentences": 12,
+    "edits": 13,
+    "rejected": 0
+  },
+  "uncertainty": [
+    {
+      "kind": "author_decisions_pending",
+      "detail": "1 处语义建议（过度断言、口语化强调等）需作者决定，本 Skill 不自行改写",
+      "kinds": [
+        "overclaiming"
+      ]
+    }
+  ],
+  "unresolved_fields": [],
+  "quality": {
+    "sentences": 12,
+    "changed_sentences": 5,
+    "edits_applied": 13,
+    "edits_rejected_by_guard": 0,
+    "advisories": 1,
+    "verification_status": "pass"
+  },
+  "artifacts": {
+    "polished": "polished.md",
+    "edits": "edits.json",
+    "rejected": "rejected.json",
+    "advisories": "advisories.json",
+    "verification": "verification.json"
+  },
+  "run": {
+    "command": "python src/run_case.py --input <case> --output <out>",
+    "seconds": 0.01
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic draft generated by examples/make_demo_draft.py; not an official case result"
+}

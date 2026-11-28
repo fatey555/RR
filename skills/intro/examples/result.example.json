@@ -1,0 +1,511 @@
+{
+  "case_id": "demo-introduction",
+  "status": "ok",
+  "outputs": {
+    "introduction": "# Thickness-dependent thermal conductivity: a predictive model with one free parameter\n\n> 本草稿中每一句都带证据记录：引用落在语料条目上，转述是原文句子。标注为「作者判断」的句子需作者确认后方可作为事实。\n\n## 1. 研究背景\n\n围绕这一问题，现有研究主要沿 physical simulation、sequence model 两条路线展开[1][5]。\n本文关注的具体问题是：薄膜热导率在 30 nm 以下的厚度依赖，能否由界面散射单独解释\n\n## 2. 相关工作\n\n在 physical simulation 路线上，Boundary scattering in thin metal films 报告了：We simulate phonon transport in thin metal films with a boundary scattering model.[1]\nInterface roughness and thermal transport 则给出：We show that interface roughness reduces the effective mean free path.[2]\n就局限而言，Boundary scattering in thin metal films 也指出「However the model is limited to specular interfaces and does not apply to sputtered films.」[1]；Interface roughness and thermal transport 也指出「The approach only works for films thicker than 30 nm.」[2]。\n在 sequence model 路线上，A sequence model for growth-condition prediction 报告了：We introduce a sequence model that predicts growth conditions from process logs.[5]\n就局限而言，A sequence model for growth-condition prediction 也指出「It outperforms tabular baselines on our logs, but the model does not apply to physical transport and provides no conductivity estimate.」[5]。\n在 statistical baseline 路线上，A regression baseline for film conductivity 报告了：We propose a regression model that predicts conductivity from thickness and substrate.[3]\nData-driven correction of substrate effects 则给出：Results show that a learned correction improves thickness predictions for thick films.[4]\n就适用条件而言，A regression baseline for film conductivity 的结论限定于「It cannot extrapolate below 20 nm because no such samples were measured.」[3]；Data-driven correction of substrate effects 的结论限定于「Results show that a learned correction improves thickness predictions for thick films.」[4]。\n就局限而言，A regression baseline for film conductivity 也指出「It cannot extrapolate below 20 nm because no such samples were measured.」[3]；Data-driven correction of substrate effects 也指出「The correction is sensitive to the training set and fails for substrates absent from training.」[4]。\n\n## 3. 研究空白\n\n综合来看，Boundary scattering in thin metal films 受限于「However the model is limited to specular interfaces and does not apply to sputtered films.」[1]；Interface roughness and thermal transport 受限于「The approach only works for films thicker than 30 nm.」[2]。这些限制共同划出了尚未解决的部分。\n本文以此为空白的切入点：提出一个把界面散射长度作为唯一自由参数的传输模型，并用同一套参数预测 8–120 nm 的数据\n\n## 4. 贡献\n\n本文的方法为：提出一个把界面散射长度作为唯一自由参数的传输模型，并用同一套参数预测 8–120 nm 的数据\n贡献 1：预测误差 达到 3.1%（对应 Fig. 3）。\n贡献 2：覆盖厚度范围 达到 8–120 nm（对应 Fig. 2）。\n贡献 3：与独立测量的一致性 达到 within 4%（对应 Table 2）。\n",
+    "related_work": [
+      {
+        "route": "physical simulation",
+        "members": [
+          {
+            "id": "c01",
+            "number": 1,
+            "title": "Boundary scattering in thin metal films",
+            "year": 2019,
+            "claim": "We simulate phonon transport in thin metal films with a boundary scattering model.",
+            "conditions": [],
+            "limitations": [
+              "However the model is limited to specular interfaces and does not apply to sputtered films."
+            ]
+          },
+          {
+            "id": "c02",
+            "number": 2,
+            "title": "Interface roughness and thermal transport",
+            "year": 2021,
+            "claim": "We show that interface roughness reduces the effective mean free path.",
+            "conditions": [
+              "The prediction holds under the assumption of a single roughness scale.",
+              "The approach only works for films thicker than 30 nm."
+            ],
+            "limitations": [
+              "The approach only works for films thicker than 30 nm."
+            ]
+          }
+        ],
+        "size": 2,
+        "dimensions": [
+          "claim",
+          "conditions",
+          "limitation"
+        ],
+        "has_conflict": false
+      },
+      {
+        "route": "sequence model",
+        "members": [
+          {
+            "id": "c05",
+            "number": 5,
+            "title": "A sequence model for growth-condition prediction",
+            "year": 2020,
+            "claim": "We introduce a sequence model that predicts growth conditions from process logs.",
+            "conditions": [],
+            "limitations": [
+              "It outperforms tabular baselines on our logs, but the model does not apply to physical transport and provides no conductivity estimate."
+            ]
+          },
+          {
+            "id": "c06",
+            "number": 6,
+            "title": "Metadata-only record of a film transport workshop",
+            "year": 2023,
+            "claim": "",
+            "conditions": [],
+            "limitations": []
+          }
+        ],
+        "size": 2,
+        "dimensions": [
+          "claim",
+          "conditions",
+          "limitation"
+        ],
+        "has_conflict": false
+      },
+      {
+        "route": "statistical baseline",
+        "members": [
+          {
+            "id": "c03",
+            "number": 3,
+            "title": "A regression baseline for film conductivity",
+            "year": 2018,
+            "claim": "We propose a regression model that predicts conductivity from thickness and substrate.",
+            "conditions": [
+              "It cannot extrapolate below 20 nm because no such samples were measured."
+            ],
+            "limitations": [
+              "It cannot extrapolate below 20 nm because no such samples were measured."
+            ]
+          },
+          {
+            "id": "c04",
+            "number": 4,
+            "title": "Data-driven correction of substrate effects",
+            "year": 2022,
+            "claim": "Results show that a learned correction improves thickness predictions for thick films.",
+            "conditions": [
+              "Results show that a learned correction improves thickness predictions for thick films.",
+              "The correction is sensitive to the training set and fails for substrates absent from training."
+            ],
+            "limitations": [
+              "The correction is sensitive to the training set and fails for substrates absent from training."
+            ]
+          }
+        ],
+        "size": 2,
+        "dimensions": [
+          "claim",
+          "conditions",
+          "limitation"
+        ],
+        "has_conflict": false
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "k001",
+        "section": "background",
+        "text": "围绕这一问题，现有研究主要沿 physical simulation、sequence model 两条路线展开[1][5]。",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c01",
+            "number": 1,
+            "field": "title",
+            "snippet": "Boundary scattering in thin metal films"
+          },
+          {
+            "kind": "corpus",
+            "id": "c05",
+            "number": 5,
+            "field": "title",
+            "snippet": "A sequence model for growth-condition prediction"
+          }
+        ],
+        "citation_numbers": [
+          1,
+          5
+        ]
+      },
+      {
+        "claim_id": "k002",
+        "section": "background",
+        "text": "本文关注的具体问题是：薄膜热导率在 30 nm 以下的厚度依赖，能否由界面散射单独解释",
+        "kind": "self",
+        "evidence": [
+          {
+            "kind": "self",
+            "field": "problem",
+            "snippet": "薄膜热导率在 30 nm 以下的厚度依赖，能否由界面散射单独解释"
+          }
+        ],
+        "citation_numbers": []
+      },
+      {
+        "claim_id": "k003",
+        "section": "related",
+        "text": "在 physical simulation 路线上，Boundary scattering in thin metal films 报告了：We simulate phonon transport in thin metal films with a boundary scattering model.[1]",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c01",
+            "number": 1,
+            "field": "claim",
+            "snippet": "We simulate phonon transport in thin metal films with a boundary scattering model."
+          }
+        ],
+        "citation_numbers": [
+          1
+        ]
+      },
+      {
+        "claim_id": "k004",
+        "section": "related",
+        "text": "Interface roughness and thermal transport 则给出：We show that interface roughness reduces the effective mean free path.[2]",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c02",
+            "number": 2,
+            "field": "claim",
+            "snippet": "We show that interface roughness reduces the effective mean free path."
+          }
+        ],
+        "citation_numbers": [
+          2
+        ]
+      },
+      {
+        "claim_id": "k005",
+        "section": "related",
+        "text": "就局限而言，Boundary scattering in thin metal films 也指出「However the model is limited to specular interfaces and does not apply to sputtered films.」[1]；Interface roughness and thermal transport 也指出「The approach only works for films thicker than 30 nm.」[2]。",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c01",
+            "number": 1,
+            "field": "limitation",
+            "snippet": "However the model is limited to specular interfaces and does not apply to sputtered films."
+          },
+          {
+            "kind": "corpus",
+            "id": "c02",
+            "number": 2,
+            "field": "limitation",
+            "snippet": "The approach only works for films thicker than 30 nm."
+          }
+        ],
+        "citation_numbers": [
+          1,
+          2
+        ]
+      },
+      {
+        "claim_id": "k006",
+        "section": "related",
+        "text": "在 sequence model 路线上，A sequence model for growth-condition prediction 报告了：We introduce a sequence model that predicts growth conditions from process logs.[5]",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c05",
+            "number": 5,
+            "field": "claim",
+            "snippet": "We introduce a sequence model that predicts growth conditions from process logs."
+          }
+        ],
+        "citation_numbers": [
+          5
+        ]
+      },
+      {
+        "claim_id": "k007",
+        "section": "related",
+        "text": "就局限而言，A sequence model for growth-condition prediction 也指出「It outperforms tabular baselines on our logs, but the model does not apply to physical transport and provides no conductivity estimate.」[5]。",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c05",
+            "number": 5,
+            "field": "limitation",
+            "snippet": "It outperforms tabular baselines on our logs, but the model does not apply to physical transport and provides no conductivity estimate."
+          }
+        ],
+        "citation_numbers": [
+          5
+        ]
+      },
+      {
+        "claim_id": "k008",
+        "section": "related",
+        "text": "在 statistical baseline 路线上，A regression baseline for film conductivity 报告了：We propose a regression model that predicts conductivity from thickness and substrate.[3]",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c03",
+            "number": 3,
+            "field": "claim",
+            "snippet": "We propose a regression model that predicts conductivity from thickness and substrate."
+          }
+        ],
+        "citation_numbers": [
+          3
+        ]
+      },
+      {
+        "claim_id": "k009",
+        "section": "related",
+        "text": "Data-driven correction of substrate effects 则给出：Results show that a learned correction improves thickness predictions for thick films.[4]",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c04",
+            "number": 4,
+            "field": "claim",
+            "snippet": "Results show that a learned correction improves thickness predictions for thick films."
+          }
+        ],
+        "citation_numbers": [
+          4
+        ]
+      },
+      {
+        "claim_id": "k010",
+        "section": "related",
+        "text": "就适用条件而言，A regression baseline for film conductivity 的结论限定于「It cannot extrapolate below 20 nm because no such samples were measured.」[3]；Data-driven correction of substrate effects 的结论限定于「Results show that a learned correction improves thickness predictions for thick films.」[4]。",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c03",
+            "number": 3,
+            "field": "conditions",
+            "snippet": "It cannot extrapolate below 20 nm because no such samples were measured."
+          },
+          {
+            "kind": "corpus",
+            "id": "c04",
+            "number": 4,
+            "field": "conditions",
+            "snippet": "Results show that a learned correction improves thickness predictions for thick films."
+          }
+        ],
+        "citation_numbers": [
+          3,
+          4
+        ]
+      },
+      {
+        "claim_id": "k011",
+        "section": "related",
+        "text": "就局限而言，A regression baseline for film conductivity 也指出「It cannot extrapolate below 20 nm because no such samples were measured.」[3]；Data-driven correction of substrate effects 也指出「The correction is sensitive to the training set and fails for substrates absent from training.」[4]。",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c03",
+            "number": 3,
+            "field": "limitation",
+            "snippet": "It cannot extrapolate below 20 nm because no such samples were measured."
+          },
+          {
+            "kind": "corpus",
+            "id": "c04",
+            "number": 4,
+            "field": "limitation",
+            "snippet": "The correction is sensitive to the training set and fails for substrates absent from training."
+          }
+        ],
+        "citation_numbers": [
+          3,
+          4
+        ]
+      },
+      {
+        "claim_id": "k012",
+        "section": "gap",
+        "text": "综合来看，Boundary scattering in thin metal films 受限于「However the model is limited to specular interfaces and does not apply to sputtered films.」[1]；Interface roughness and thermal transport 受限于「The approach only works for films thicker than 30 nm.」[2]。这些限制共同划出了尚未解决的部分。",
+        "kind": "corpus",
+        "evidence": [
+          {
+            "kind": "corpus",
+            "id": "c01",
+            "number": 1,
+            "field": "limitation",
+            "snippet": "However the model is limited to specular interfaces and does not apply to sputtered films."
+          },
+          {
+            "kind": "corpus",
+            "id": "c02",
+            "number": 2,
+            "field": "limitation",
+            "snippet": "The approach only works for films thicker than 30 nm."
+          }
+        ],
+        "citation_numbers": [
+          1,
+          2
+        ]
+      },
+      {
+        "claim_id": "k013",
+        "section": "gap",
+        "text": "本文以此为空白的切入点：提出一个把界面散射长度作为唯一自由参数的传输模型，并用同一套参数预测 8–120 nm 的数据",
+        "kind": "self",
+        "evidence": [
+          {
+            "kind": "self",
+            "field": "method",
+            "snippet": "提出一个把界面散射长度作为唯一自由参数的传输模型，并用同一套参数预测 8–120 nm 的数据"
+          }
+        ],
+        "citation_numbers": []
+      },
+      {
+        "claim_id": "k014",
+        "section": "contribution",
+        "text": "本文的方法为：提出一个把界面散射长度作为唯一自由参数的传输模型，并用同一套参数预测 8–120 nm 的数据",
+        "kind": "self",
+        "evidence": [
+          {
+            "kind": "self",
+            "field": "method",
+            "snippet": "提出一个把界面散射长度作为唯一自由参数的传输模型，并用同一套参数预测 8–120 nm 的数据"
+          }
+        ],
+        "citation_numbers": []
+      },
+      {
+        "claim_id": "k015",
+        "section": "contribution",
+        "text": "贡献 1：预测误差 达到 3.1%（对应 Fig. 3）。",
+        "kind": "self",
+        "evidence": [
+          {
+            "kind": "self",
+            "field": "results[0]",
+            "snippet": "预测误差 3.1%"
+          }
+        ],
+        "citation_numbers": []
+      },
+      {
+        "claim_id": "k016",
+        "section": "contribution",
+        "text": "贡献 2：覆盖厚度范围 达到 8–120 nm（对应 Fig. 2）。",
+        "kind": "self",
+        "evidence": [
+          {
+            "kind": "self",
+            "field": "results[1]",
+            "snippet": "覆盖厚度范围 8–120 nm"
+          }
+        ],
+        "citation_numbers": []
+      },
+      {
+        "claim_id": "k017",
+        "section": "contribution",
+        "text": "贡献 3：与独立测量的一致性 达到 within 4%（对应 Table 2）。",
+        "kind": "self",
+        "evidence": [
+          {
+            "kind": "self",
+            "field": "results[2]",
+            "snippet": "与独立测量的一致性 within 4%"
+          }
+        ],
+        "citation_numbers": []
+      }
+    ],
+    "coverage": {
+      "corpus_items": 6,
+      "cited_items": 5,
+      "coverage": 0.833,
+      "uncited": [
+        "[6]"
+      ]
+    },
+    "verification": {
+      "status": "pass",
+      "claims": 17,
+      "sections_present": [
+        "background",
+        "related",
+        "gap",
+        "contribution"
+      ],
+      "cited_items": 5,
+      "corpus_items": 6,
+      "coverage": 0.833,
+      "errors": [],
+      "warnings": [
+        {
+          "kind": "uncited_corpus_item",
+          "owner": "[6]",
+          "detail": "语料中的《Metadata-only record of a film transport workshop》未被引用；若有意省略请在正文说明"
+        }
+      ],
+      "counts": {
+        "errors": 0,
+        "by_kind": {},
+        "warnings": 1
+      }
+    }
+  },
+  "evidence": {
+    "convention": "每条句子带证据：语料转述为原文句子，本文事实指向材料字段，其余标为作者判断",
+    "claims": 17,
+    "corpus_claims": 11,
+    "self_claims": 6,
+    "coverage": 0.833
+  },
+  "uncertainty": [
+    {
+      "kind": "uncited_corpus_items",
+      "detail": "1 条语料未被引用；可能是与本主题无关，也可能是漏引",
+      "items": [
+        "[6]"
+      ]
+    }
+  ],
+  "unresolved_fields": [],
+  "quality": {
+    "claims": 17,
+    "groups": 3,
+    "sections_present": 4,
+    "coverage": 0.833,
+    "verification_status": "pass"
+  },
+  "artifacts": {
+    "introduction": "introduction.md",
+    "claims": "claims.json",
+    "groups": "groups.json",
+    "coverage": "coverage.json",
+    "verification": "verification.json"
+  },
+  "run": {
+    "command": "python src/run_case.py --input <case> --output <out>",
+    "seconds": 0.01
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic materials generated by examples/make_demo_case.py; not an official case result"
+}

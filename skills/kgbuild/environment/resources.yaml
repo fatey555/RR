@@ -1,0 +1,108 @@
+# Resource entry point for the kgbuild skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: kgbuild
+version: 1.0.0
+summary: >-
+  Build a queryable, evidence-bound knowledge graph from a corpus of paper texts:
+  entity and relation extraction with the rule and verbatim quote behind each,
+  conservative cross-paper alignment with a recorded decision for every merge and
+  every refusal, verbatim-quote verification, and at least five executed queries.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the corpus files (default /input)"
+    output: "output directory (default /app/output)"
+    max_paragraphs: "only process the first N paragraphs (pilot runs)"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  packages: []
+  standard_library_only: true
+  note: >-
+    No third-party packages and no PDF library: these cases supply paragraph text
+    with organiser paragraph ids, not PDFs. Nothing is installed at run time.
+
+conventions:
+  location: >-
+    paragraph_id is the organiser's JATS paragraph id. This corpus has no PDF page
+    numbers; no output may carry a page field, and a self-rendered page must never
+    be called the original PDF page.
+  evidence: "every node and edge carries source_id + paragraph_id + a verbatim quote + the rule that fired"
+  alignment: >-
+    cross-paper merge requires the same acronym expanding to the same full name;
+    shared generic terms are recorded as not_merged with a reason
+  quantities: "a quantity node is a literal measurement mention, never merged across papers"
+
+entity_types:
+  - paper
+  - author
+  - concept
+  - method
+  - material
+  - metric
+  - task
+  - dataset
+  - quantity
+
+relation_types:
+  - uses
+  - based_on
+  - outperforms
+  - compared_with
+  - evaluated_on
+  - consistent_with
+  - contradicts
+  - reports_quantity
+  - authored_by
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "load -> extract -> align -> assemble -> verify -> query -> export"
+  - path: ../src/corpus.py
+    kind: module
+    description: "tolerant corpus loader; normalises papers and paragraphs; audits page-position claims"
+  - path: ../src/extract.py
+    kind: module
+    description: "rule-based entity and relation extraction with verbatim evidence and rule ids"
+  - path: ../src/align.py
+    kind: module
+    description: "cross-paper alignment; merge only on same acronym expansion; records refusals"
+  - path: ../src/graph.py
+    kind: module
+    description: "graph assembly, verbatim-quote verification, CSV/Markdown export"
+  - path: ../src/query.py
+    kind: module
+    description: "the executed query set with answers, evidence and undetermined items"
+  - path: ../examples/make_demo_corpus.py
+    kind: example
+    description: "generates a synthetic two-paper corpus (deterministic, no binary shipped)"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json showing how output_contract is declared"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean graph must verify; quote tampering, page claiming and fake merges must be caught"
+  - path: ../tools/show_graph.py
+    kind: tool
+    description: "prints nodes, edges and alignment decisions for a graph.json"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+limits:
+  - "High-precision rules: rare, lower-case or non-English phrasings are missed rather than guessed."
+  - "Relation types are a closed set; a relation outside it is not created."
+  - "Cross-paper merging uses acronym expansions only, never embedding similarity."
+  - "Inline formulas are already linearised in these inputs and are not reconstructed."

@@ -1,0 +1,87 @@
+# Resource entry point for the intro skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: intro
+version: 1.0.0
+summary: >-
+  Draft an Introduction and Related Work section from this paper's material plus a
+  corpus of prior work: group related work by technical route and compare members on
+  the same dimensions, derive the research gap from what the cited works say they
+  cannot do, tie every contribution to a field of the paper's material, and keep an
+  evidence record per sentence. Citations may only name corpus items, and a
+  restatement must be the source's own verbatim sentence.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json, this paper's material and corpus.json (default /input)"
+    output: "output directory (default /app/output)"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  packages: []
+  standard_library_only: true
+  note: "No third-party packages; no network access."
+
+inputs:
+  self_material:
+    names: ["paper.json", "self.json", "material.json", "paper-materials.json"]
+    fallback: "a .md/.txt brief with title:/problem:/method:/results: lines"
+    fields: ["title", "problem", "method", "results[{name,value,figure}]"]
+  corpus:
+    names: ["corpus.json", "related.json", "literature.json", "bib.json"]
+    fields: ["id", "title", "year", "authors", "abstract", "route", "key"]
+
+evidence_model:
+  corpus: "a verbatim sentence of that item's title or abstract; checked as a substring"
+  self: "a field of this paper's material (method, results[i], ...)"
+  judgment: "the author owns it; listed under uncertainty.author_judgment, never shown as fact"
+  citation_rule: "only corpus statements need a citation; a statement about this paper is a self claim"
+
+sections: ["background", "related", "gap", "contribution"]
+grouping_dimensions: ["claim", "conditions", "limitation"]
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "load -> group -> compose -> verify -> export"
+  - path: ../src/materials.py
+    kind: module
+    description: "load this paper's material and the corpus; report missing abstracts rather than guessing"
+  - path: ../src/group.py
+    kind: module
+    description: "route grouping; claim/condition/limitation extraction as verbatim sentences"
+  - path: ../src/write.py
+    kind: module
+    description: "compose the four parts, one evidence record per sentence"
+  - path: ../src/verify.py
+    kind: module
+    description: "unknown citation, non-verbatim restatement, uncited claim, gap basis, contribution support, boilerplate"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates the synthetic demo materials (deterministic)"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json showing how output_contract is declared"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean draft must verify; five bad-introduction patterns must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+limits:
+  - "Prose is evidence-first: related work quotes the sources, so the draft reads as a reviewable first draft, not a submission-ready paragraph."
+  - "Grouping uses a declared route field or a keyword table; otherwise the item lands in an 'other' group."
+  - "Condition and limitation sentences are matched by cue words; a vague sentence can be mislabelled."
+  - "Corpus truth is not verified externally: no network, no DOI resolution."
+  - "One language for the prose (Chinese) with English source quotations; an English-prose template is not included."

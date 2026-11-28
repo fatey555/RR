@@ -1,0 +1,126 @@
+# Resource entry point for the nanopub skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: nanopub
+version: 1.0.0
+summary: >-
+  Turn a paper's conclusions into nanopublications: each conclusion split into
+  atomic assertions with one controlled predicate, each assertion bound to a
+  minimal verbatim evidence span carrying page, bbox and character offsets, and
+  each nanopublication serialised as N-Quads, TriG and JSONL with assertion,
+  provenance and publication-info graphs.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the PDF (default /input)"
+    output: "output directory (default /app/output)"
+    pdf: "explicit PDF path, if the case does not name one"
+    max_claims: "stop after N assertions (pilot runs)"
+    no_ocr: "disable the OCR fallback"
+    max_pages: "parse only the first N pages"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+    - path: python3 -c "import pymupdf"
+      note: PyMuPDF, required — text layer, bbox, fonts, page rendering
+    - path: python3 -c "import rapidocr_onnxruntime"
+      note: optional — OCR fallback for pages with no text layer
+  packages:
+    - name: pymupdf
+      version: ">=1.23"
+      install: "pip install pymupdf"
+      required: true
+      used_for: "text extraction with bbox, headings, page rendering"
+    - name: rapidocr-onnxruntime
+      version: ">=1.3"
+      install: "pip install rapidocr-onnxruntime"
+      required: false
+      used_for: "OCR of scanned pages; the run reports a warning and continues without it"
+  note: "Serialisation needs no RDF library: N-Quads and TriG are written directly and validated structurally."
+
+conventions:
+  namespace: "npx: = https://w3id.org/nanopub-lite/vocab# (declared here, not borrowed)"
+  nanopub_iri: "https://w3id.org/nanopub-lite/np/<sha256(paper digest | claim | quote)[:24]> — stable across runs"
+  graphs: ["#head", "#assertion", "#provenance", "#pubinfo"]
+  evidence: >-
+    the clause itself, which must be a verbatim substring of the source sentence and
+    must contain the assertion's subject and object tokens
+  skipped_clause: >-
+    a clause with no controlled predicate or no object is recorded with a reason
+    instead of being forced into an assertion
+
+predicates:
+  - increases_with
+  - decreases_with
+  - outperforms
+  - consistent_with
+  - contradicts
+  - is_defined_as
+  - measured_at
+  - applies_to
+  - does_not_apply_to
+  - reports_value
+  - affects
+  - has_property
+  - split_into
+  - collected
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "parse -> sentences -> atomic claims -> evidence -> nanopublications -> serialise -> verify"
+  - path: ../src/claims.py
+    kind: module
+    description: "sentence and clause splitting, controlled predicate mapping, subject/object extraction, conditions"
+  - path: ../src/nanopub.py
+    kind: module
+    description: "nanopublication construction, stable IRIs, N-Quads and TriG serialisation"
+  - path: ../src/verify.py
+    kind: module
+    description: "atomicity, evidence substring and coverage, traceability, N-Quads structure"
+  - path: ../src/parse_pdf.py
+    kind: script
+    description: "PDF to document model; reused from the pdflit layout engine"
+  - path: ../src/pdfparse/layout.py
+    kind: module
+    description: "columns, reading order, running matter, footnotes"
+  - path: ../src/pdfparse/structure.py
+    kind: module
+    description: "headings, sections, paragraphs, metadata"
+  - path: ../src/pdfparse/mathex.py
+    kind: module
+    description: "inline math detection"
+  - path: ../src/pdfparse/tablex.py
+    kind: module
+    description: "table geometry (unused by default)"
+  - path: ../src/pdfparse/ocr.py
+    kind: module
+    description: "scanned-page detection and OCR fallback"
+  - path: ../examples/make_demo_pdf.py
+    kind: example
+    description: "generates the synthetic demo paper (deterministic, no binary shipped)"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json showing how output_contract is declared"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean run must verify; merged claim, paraphrased evidence, dropped condition, bad quads, missing year must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+limits:
+  - "Rule-based extraction: non-English or heavily rephrased claims fall into skipped_clauses (fewer assertions, not wrong ones)."
+  - "The predicate vocabulary is closed at 14; semantics outside it do not create new relations."
+  - "Subject and object are phrase-level; no entity linking, no unit conversion, no numeric validation."
+  - "Figures and tables are not parsed; claims supported only by a figure are skipped rather than guessed."

@@ -1,0 +1,1938 @@
+{
+  "case_id": "demo-two-paper-graph",
+  "status": "partial",
+  "outputs": {
+    "graph": {
+      "schema": "kgbuild/v1",
+      "location_convention": "paragraph_id is the organiser's JATS paragraph id; this corpus has no PDF page numbers and none are claimed",
+      "papers": [
+        {
+          "source_id": "pa-0001",
+          "doi": "10.5555/demo.a.2026",
+          "title": "Thermal conductivity of niobium thin films grown on sapphire",
+          "authors": [
+            "A. Author",
+            "B. Author"
+          ],
+          "license": "CC-BY-4.0 (synthetic demo)",
+          "sha256": "1da36c1b25c8994e10009ac196e5d1436f853d9e561e7909cc9ad3d7a429e1a2",
+          "declared_in": "corpus-manifest.json:papers[0]",
+          "paragraph_count": 4
+        },
+        {
+          "source_id": "pb-0002",
+          "doi": "10.5555/demo.b.2026",
+          "title": "A tumour classifier benchmark for silicon film microscopy",
+          "authors": [
+            "C. Author"
+          ],
+          "license": "CC-BY-4.0 (synthetic demo)",
+          "sha256": "77b915996395467e6e4df640d1382e06aceb7fc90eebae4d7b406783bed038c1",
+          "declared_in": "corpus-manifest.json:papers[1]",
+          "paragraph_count": 4
+        }
+      ],
+      "nodes": [
+        {
+          "id": "n0001",
+          "type": "author",
+          "key": "a author",
+          "canonical": "A. Author",
+          "surfaces": [
+            "A. Author"
+          ],
+          "aliases": [],
+          "papers": [
+            "pa-0001"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "(manifest)",
+              "quote": "A. Author",
+              "rule": "manifest.author"
+            }
+          ]
+        },
+        {
+          "id": "n0002",
+          "type": "author",
+          "key": "b author",
+          "canonical": "B. Author",
+          "surfaces": [
+            "B. Author"
+          ],
+          "aliases": [],
+          "papers": [
+            "pa-0001"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "(manifest)",
+              "quote": "B. Author",
+              "rule": "manifest.author"
+            }
+          ]
+        },
+        {
+          "id": "n0003",
+          "type": "author",
+          "key": "c author",
+          "canonical": "C. Author",
+          "surfaces": [
+            "C. Author"
+          ],
+          "aliases": [],
+          "papers": [
+            "pb-0002"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "(manifest)",
+              "quote": "C. Author",
+              "rule": "manifest.author"
+            }
+          ]
+        },
+        {
+          "id": "n0004",
+          "type": "concept",
+          "key": "gradient boosting model",
+          "canonical": "Gradient Boosting Model",
+          "surfaces": [
+            "Gradient Boosting Model",
+            "GBM"
+          ],
+          "aliases": [
+            "GBM"
+          ],
+          "papers": [
+            "pa-0001",
+            "pb-0002"
+          ],
+          "cross_paper": true,
+          "merge_basis": "same_acronym_expansion",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0001",
+              "sentence_index": 0,
+              "char_start": 11,
+              "char_end": 39,
+              "quote": "Gradient Boosting Model (GBM",
+              "rule": "acronym_expansion"
+            },
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0001",
+              "sentence_index": 0,
+              "char_start": 11,
+              "char_end": 39,
+              "quote": "Gradient Boosting Model (GBM",
+              "rule": "acronym_expansion"
+            }
+          ]
+        },
+        {
+          "id": "n0005",
+          "type": "concept",
+          "key": "thermal conductivity",
+          "canonical": "Thermal Conductivity",
+          "surfaces": [
+            "Thermal Conductivity",
+            "TC"
+          ],
+          "aliases": [
+            "TC"
+          ],
+          "papers": [
+            "pa-0001"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0004",
+              "sentence_index": 0,
+              "char_start": 20,
+              "char_end": 44,
+              "quote": "Thermal Conductivity (TC",
+              "rule": "acronym_expansion"
+            }
+          ]
+        },
+        {
+          "id": "n0006",
+          "type": "concept",
+          "key": "tumor classifier",
+          "canonical": "Tumor Classifier",
+          "surfaces": [
+            "Tumor Classifier",
+            "TC"
+          ],
+          "aliases": [
+            "TC"
+          ],
+          "papers": [
+            "pb-0002"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0004",
+              "sentence_index": 0,
+              "char_start": 2,
+              "char_end": 22,
+              "quote": "Tumor Classifier (TC",
+              "rule": "acronym_expansion"
+            }
+          ]
+        },
+        {
+          "id": "n0007",
+          "type": "method",
+          "key": "linear regression model",
+          "canonical": "Linear Regression Model",
+          "surfaces": [
+            "Linear Regression Model"
+          ],
+          "aliases": [],
+          "papers": [
+            "pa-0001"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 24,
+              "char_end": 47,
+              "quote": "Linear Regression Model",
+              "rule": "method"
+            }
+          ]
+        },
+        {
+          "id": "n0008",
+          "type": "method",
+          "key": "neural network model",
+          "canonical": "Neural Network Model",
+          "surfaces": [
+            "Neural Network Model"
+          ],
+          "aliases": [],
+          "papers": [
+            "pb-0002"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 31,
+              "char_end": 51,
+              "quote": "Neural Network Model",
+              "rule": "method"
+            }
+          ]
+        },
+        {
+          "id": "n0009",
+          "type": "metric",
+          "key": "mean absolute error",
+          "canonical": "mean absolute error",
+          "surfaces": [
+            "mean absolute error"
+          ],
+          "aliases": [],
+          "papers": [
+            "pa-0001"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 78,
+              "char_end": 99,
+              "quote": "a mean absolute error",
+              "rule": "metric_named"
+            }
+          ]
+        },
+        {
+          "id": "n0010",
+          "type": "paper",
+          "key": "a tumour classifier benchmark for silicon film microscopy",
+          "canonical": "A tumour classifier benchmark for silicon film microscopy",
+          "surfaces": [
+            "A tumour classifier benchmark for silicon film microscopy"
+          ],
+          "aliases": [],
+          "papers": [
+            "pb-0002"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "(manifest)",
+              "quote": "DOI: 10.5555/demo.b.2026",
+              "rule": "manifest.paper"
+            }
+          ]
+        },
+        {
+          "id": "n0011",
+          "type": "paper",
+          "key": "thermal conductivity of niobium thin films grown on sapphire",
+          "canonical": "Thermal conductivity of niobium thin films grown on sapphire",
+          "surfaces": [
+            "Thermal conductivity of niobium thin films grown on sapphire"
+          ],
+          "aliases": [],
+          "papers": [
+            "pa-0001"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "(manifest)",
+              "quote": "DOI: 10.5555/demo.a.2026",
+              "rule": "manifest.paper"
+            }
+          ]
+        },
+        {
+          "id": "n0012",
+          "type": "quantity",
+          "key": "0 42 k",
+          "canonical": "0.42 K",
+          "surfaces": [
+            "0.42 K"
+          ],
+          "aliases": [],
+          "papers": [
+            "pa-0001"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 103,
+              "char_end": 109,
+              "quote": "0.42 K",
+              "rule": "quantity"
+            }
+          ]
+        },
+        {
+          "id": "n0013",
+          "type": "quantity",
+          "key": "12 nm",
+          "canonical": "12 nm",
+          "surfaces": [
+            "12 nm"
+          ],
+          "aliases": [],
+          "papers": [
+            "pa-0001"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 55,
+              "char_end": 60,
+              "quote": "12 nm",
+              "rule": "quantity"
+            }
+          ]
+        },
+        {
+          "id": "n0014",
+          "type": "quantity",
+          "key": "2 h",
+          "canonical": "2 h",
+          "surfaces": [
+            "2 h"
+          ],
+          "aliases": [],
+          "papers": [
+            "pa-0001"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0003",
+              "sentence_index": 0,
+              "char_start": 57,
+              "char_end": 60,
+              "quote": "2 h",
+              "rule": "quantity"
+            }
+          ]
+        },
+        {
+          "id": "n0015",
+          "type": "quantity",
+          "key": "24 nm",
+          "canonical": "24 nm",
+          "surfaces": [
+            "24 nm"
+          ],
+          "aliases": [],
+          "papers": [
+            "pb-0002"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 59,
+              "char_end": 64,
+              "quote": "24 nm",
+              "rule": "quantity"
+            }
+          ]
+        },
+        {
+          "id": "n0016",
+          "type": "quantity",
+          "key": "300 k",
+          "canonical": "300 K",
+          "surfaces": [
+            "300 K"
+          ],
+          "aliases": [],
+          "papers": [
+            "pb-0002"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0003",
+              "sentence_index": 0,
+              "char_start": 46,
+              "char_end": 51,
+              "quote": "300 K",
+              "rule": "quantity"
+            }
+          ]
+        },
+        {
+          "id": "n0017",
+          "type": "quantity",
+          "key": "83 1 k",
+          "canonical": "83.1 K",
+          "surfaces": [
+            "83.1 K"
+          ],
+          "aliases": [],
+          "papers": [
+            "pb-0002"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 105,
+              "char_end": 111,
+              "quote": "83.1 K",
+              "rule": "quantity"
+            }
+          ]
+        },
+        {
+          "id": "n0018",
+          "type": "quantity",
+          "key": "850 k",
+          "canonical": "850 K",
+          "surfaces": [
+            "850 K"
+          ],
+          "aliases": [],
+          "papers": [
+            "pa-0001"
+          ],
+          "cross_paper": false,
+          "merge_basis": "single_paper",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0003",
+              "sentence_index": 0,
+              "char_start": 47,
+              "char_end": 52,
+              "quote": "850 K",
+              "rule": "quantity"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0001",
+          "subject": "n0011",
+          "predicate": "authored_by",
+          "object": "n0001",
+          "source_id": "pa-0001",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "(manifest)",
+              "quote": "A. Author",
+              "rule": "manifest.authored_by"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0002",
+          "subject": "n0011",
+          "predicate": "authored_by",
+          "object": "n0002",
+          "source_id": "pa-0001",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "(manifest)",
+              "quote": "B. Author",
+              "rule": "manifest.authored_by"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0003",
+          "subject": "n0010",
+          "predicate": "authored_by",
+          "object": "n0003",
+          "source_id": "pb-0002",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "(manifest)",
+              "quote": "C. Author",
+              "rule": "manifest.authored_by"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0004",
+          "subject": "n0011",
+          "predicate": "uses",
+          "object": "n0004",
+          "source_id": "pa-0001",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0001",
+              "sentence_index": 0,
+              "char_start": 0,
+              "char_end": 34,
+              "quote": "We use the Gradient Boosting Model",
+              "rule": "uses.we_use"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0005",
+          "subject": "n0011",
+          "predicate": "reports_quantity",
+          "object": "n0013",
+          "source_id": "pa-0001",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 55,
+              "char_end": 60,
+              "quote": "12 nm",
+              "rule": "quantity"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0006",
+          "subject": "n0011",
+          "predicate": "reports_quantity",
+          "object": "n0012",
+          "source_id": "pa-0001",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 103,
+              "char_end": 109,
+              "quote": "0.42 K",
+              "rule": "quantity"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0007",
+          "subject": "n0004",
+          "predicate": "outperforms",
+          "object": "n0007",
+          "source_id": "pa-0001",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 0,
+              "char_end": 47,
+              "quote": "The GBM outperforms the Linear Regression Model",
+              "rule": "outperforms"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "same_paper",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0008",
+          "subject": "n0011",
+          "predicate": "reports_quantity",
+          "object": "n0018",
+          "source_id": "pa-0001",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0003",
+              "sentence_index": 0,
+              "char_start": 47,
+              "char_end": 52,
+              "quote": "850 K",
+              "rule": "quantity"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0009",
+          "subject": "n0011",
+          "predicate": "reports_quantity",
+          "object": "n0014",
+          "source_id": "pa-0001",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0003",
+              "sentence_index": 0,
+              "char_start": 57,
+              "char_end": 60,
+              "quote": "2 h",
+              "rule": "quantity"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0010",
+          "subject": "n0010",
+          "predicate": "uses",
+          "object": "n0004",
+          "source_id": "pb-0002",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0001",
+              "sentence_index": 0,
+              "char_start": 0,
+              "char_end": 34,
+              "quote": "We use the Gradient Boosting Model",
+              "rule": "uses.we_use"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0011",
+          "subject": "n0010",
+          "predicate": "reports_quantity",
+          "object": "n0015",
+          "source_id": "pb-0002",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 59,
+              "char_end": 64,
+              "quote": "24 nm",
+              "rule": "quantity"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0012",
+          "subject": "n0010",
+          "predicate": "reports_quantity",
+          "object": "n0017",
+          "source_id": "pb-0002",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 105,
+              "char_end": 111,
+              "quote": "83.1 K",
+              "rule": "quantity"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0013",
+          "subject": "n0004",
+          "predicate": "consistent_with",
+          "object": "n0008",
+          "source_id": "pb-0002",
+          "conditions": [
+            "with the Neural Network Model on the 24 nm sample",
+            "for niobium films"
+          ],
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0002",
+              "sentence_index": 0,
+              "char_start": 0,
+              "char_end": 51,
+              "quote": "The GBM is consistent with the Neural Network Model",
+              "rule": "consistent_with"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "same_paper",
+            "object": "same_paper"
+          }
+        },
+        {
+          "id": "e0014",
+          "subject": "n0010",
+          "predicate": "reports_quantity",
+          "object": "n0016",
+          "source_id": "pb-0002",
+          "conditions": [],
+          "evidence": [
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0003",
+              "sentence_index": 0,
+              "char_start": 46,
+              "char_end": 51,
+              "quote": "300 K",
+              "rule": "quantity"
+            }
+          ],
+          "endpoint_resolution": {
+            "subject": "by_source_id",
+            "object": "same_paper"
+          }
+        }
+      ],
+      "alignment_decisions": [
+        {
+          "surface": "TC",
+          "type": "concept",
+          "decision": "not_merged",
+          "papers": [
+            "pa-0001",
+            "pb-0002"
+          ],
+          "reason": "the same acronym is expanded differently in different papers: pa-0001 = 'Thermal Conductivity'; pb-0002 = 'Tumor Classifier' — merging them would fuse two different objects",
+          "evidence": []
+        },
+        {
+          "surface": "gradient boosting model",
+          "type": "concept",
+          "decision": "merged",
+          "papers": [
+            "pa-0001",
+            "pb-0002"
+          ],
+          "reason": "same acronym expanded to the same full name in both papers: 'gradient boosting model'",
+          "evidence": [
+            {
+              "source_id": "pa-0001",
+              "paragraph_id": "pa-0001-JATS-p0001",
+              "sentence_index": 0,
+              "char_start": 11,
+              "char_end": 39,
+              "quote": "Gradient Boosting Model (GBM",
+              "rule": "acronym_expansion"
+            },
+            {
+              "source_id": "pb-0002",
+              "paragraph_id": "pb-0002-JATS-p0001",
+              "sentence_index": 0,
+              "char_start": 11,
+              "char_end": 39,
+              "quote": "Gradient Boosting Model (GBM",
+              "rule": "acronym_expansion"
+            }
+          ]
+        }
+      ],
+      "unresolved_endpoints": [
+        {
+          "predicate": "contradicts",
+          "subject": "pb-0002",
+          "object": "value reported for niobium films",
+          "source_id": "pb-0002",
+          "reason": "endpoint surface did not resolve to a node"
+        }
+      ],
+      "stats": {
+        "nodes": 18,
+        "edges": 14,
+        "node_types": {
+          "author": 3,
+          "concept": 3,
+          "method": 2,
+          "metric": 1,
+          "paper": 2,
+          "quantity": 7
+        },
+        "predicates": {
+          "authored_by": 3,
+          "consistent_with": 1,
+          "outperforms": 1,
+          "reports_quantity": 7,
+          "uses": 2
+        },
+        "cross_paper_nodes": 1
+      }
+    },
+    "nodes": [
+      {
+        "id": "n0001",
+        "type": "author",
+        "key": "a author",
+        "canonical": "A. Author",
+        "surfaces": [
+          "A. Author"
+        ],
+        "aliases": [],
+        "papers": [
+          "pa-0001"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "(manifest)",
+            "quote": "A. Author",
+            "rule": "manifest.author"
+          }
+        ]
+      },
+      {
+        "id": "n0002",
+        "type": "author",
+        "key": "b author",
+        "canonical": "B. Author",
+        "surfaces": [
+          "B. Author"
+        ],
+        "aliases": [],
+        "papers": [
+          "pa-0001"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "(manifest)",
+            "quote": "B. Author",
+            "rule": "manifest.author"
+          }
+        ]
+      },
+      {
+        "id": "n0003",
+        "type": "author",
+        "key": "c author",
+        "canonical": "C. Author",
+        "surfaces": [
+          "C. Author"
+        ],
+        "aliases": [],
+        "papers": [
+          "pb-0002"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "(manifest)",
+            "quote": "C. Author",
+            "rule": "manifest.author"
+          }
+        ]
+      },
+      {
+        "id": "n0004",
+        "type": "concept",
+        "key": "gradient boosting model",
+        "canonical": "Gradient Boosting Model",
+        "surfaces": [
+          "Gradient Boosting Model",
+          "GBM"
+        ],
+        "aliases": [
+          "GBM"
+        ],
+        "papers": [
+          "pa-0001",
+          "pb-0002"
+        ],
+        "cross_paper": true,
+        "merge_basis": "same_acronym_expansion",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0001",
+            "sentence_index": 0,
+            "char_start": 11,
+            "char_end": 39,
+            "quote": "Gradient Boosting Model (GBM",
+            "rule": "acronym_expansion"
+          },
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0001",
+            "sentence_index": 0,
+            "char_start": 11,
+            "char_end": 39,
+            "quote": "Gradient Boosting Model (GBM",
+            "rule": "acronym_expansion"
+          }
+        ]
+      },
+      {
+        "id": "n0005",
+        "type": "concept",
+        "key": "thermal conductivity",
+        "canonical": "Thermal Conductivity",
+        "surfaces": [
+          "Thermal Conductivity",
+          "TC"
+        ],
+        "aliases": [
+          "TC"
+        ],
+        "papers": [
+          "pa-0001"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0004",
+            "sentence_index": 0,
+            "char_start": 20,
+            "char_end": 44,
+            "quote": "Thermal Conductivity (TC",
+            "rule": "acronym_expansion"
+          }
+        ]
+      },
+      {
+        "id": "n0006",
+        "type": "concept",
+        "key": "tumor classifier",
+        "canonical": "Tumor Classifier",
+        "surfaces": [
+          "Tumor Classifier",
+          "TC"
+        ],
+        "aliases": [
+          "TC"
+        ],
+        "papers": [
+          "pb-0002"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0004",
+            "sentence_index": 0,
+            "char_start": 2,
+            "char_end": 22,
+            "quote": "Tumor Classifier (TC",
+            "rule": "acronym_expansion"
+          }
+        ]
+      },
+      {
+        "id": "n0007",
+        "type": "method",
+        "key": "linear regression model",
+        "canonical": "Linear Regression Model",
+        "surfaces": [
+          "Linear Regression Model"
+        ],
+        "aliases": [],
+        "papers": [
+          "pa-0001"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 24,
+            "char_end": 47,
+            "quote": "Linear Regression Model",
+            "rule": "method"
+          }
+        ]
+      },
+      {
+        "id": "n0008",
+        "type": "method",
+        "key": "neural network model",
+        "canonical": "Neural Network Model",
+        "surfaces": [
+          "Neural Network Model"
+        ],
+        "aliases": [],
+        "papers": [
+          "pb-0002"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 31,
+            "char_end": 51,
+            "quote": "Neural Network Model",
+            "rule": "method"
+          }
+        ]
+      },
+      {
+        "id": "n0009",
+        "type": "metric",
+        "key": "mean absolute error",
+        "canonical": "mean absolute error",
+        "surfaces": [
+          "mean absolute error"
+        ],
+        "aliases": [],
+        "papers": [
+          "pa-0001"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 78,
+            "char_end": 99,
+            "quote": "a mean absolute error",
+            "rule": "metric_named"
+          }
+        ]
+      },
+      {
+        "id": "n0010",
+        "type": "paper",
+        "key": "a tumour classifier benchmark for silicon film microscopy",
+        "canonical": "A tumour classifier benchmark for silicon film microscopy",
+        "surfaces": [
+          "A tumour classifier benchmark for silicon film microscopy"
+        ],
+        "aliases": [],
+        "papers": [
+          "pb-0002"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "(manifest)",
+            "quote": "DOI: 10.5555/demo.b.2026",
+            "rule": "manifest.paper"
+          }
+        ]
+      },
+      {
+        "id": "n0011",
+        "type": "paper",
+        "key": "thermal conductivity of niobium thin films grown on sapphire",
+        "canonical": "Thermal conductivity of niobium thin films grown on sapphire",
+        "surfaces": [
+          "Thermal conductivity of niobium thin films grown on sapphire"
+        ],
+        "aliases": [],
+        "papers": [
+          "pa-0001"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "(manifest)",
+            "quote": "DOI: 10.5555/demo.a.2026",
+            "rule": "manifest.paper"
+          }
+        ]
+      },
+      {
+        "id": "n0012",
+        "type": "quantity",
+        "key": "0 42 k",
+        "canonical": "0.42 K",
+        "surfaces": [
+          "0.42 K"
+        ],
+        "aliases": [],
+        "papers": [
+          "pa-0001"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 103,
+            "char_end": 109,
+            "quote": "0.42 K",
+            "rule": "quantity"
+          }
+        ]
+      },
+      {
+        "id": "n0013",
+        "type": "quantity",
+        "key": "12 nm",
+        "canonical": "12 nm",
+        "surfaces": [
+          "12 nm"
+        ],
+        "aliases": [],
+        "papers": [
+          "pa-0001"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 55,
+            "char_end": 60,
+            "quote": "12 nm",
+            "rule": "quantity"
+          }
+        ]
+      },
+      {
+        "id": "n0014",
+        "type": "quantity",
+        "key": "2 h",
+        "canonical": "2 h",
+        "surfaces": [
+          "2 h"
+        ],
+        "aliases": [],
+        "papers": [
+          "pa-0001"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0003",
+            "sentence_index": 0,
+            "char_start": 57,
+            "char_end": 60,
+            "quote": "2 h",
+            "rule": "quantity"
+          }
+        ]
+      },
+      {
+        "id": "n0015",
+        "type": "quantity",
+        "key": "24 nm",
+        "canonical": "24 nm",
+        "surfaces": [
+          "24 nm"
+        ],
+        "aliases": [],
+        "papers": [
+          "pb-0002"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 59,
+            "char_end": 64,
+            "quote": "24 nm",
+            "rule": "quantity"
+          }
+        ]
+      },
+      {
+        "id": "n0016",
+        "type": "quantity",
+        "key": "300 k",
+        "canonical": "300 K",
+        "surfaces": [
+          "300 K"
+        ],
+        "aliases": [],
+        "papers": [
+          "pb-0002"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0003",
+            "sentence_index": 0,
+            "char_start": 46,
+            "char_end": 51,
+            "quote": "300 K",
+            "rule": "quantity"
+          }
+        ]
+      },
+      {
+        "id": "n0017",
+        "type": "quantity",
+        "key": "83 1 k",
+        "canonical": "83.1 K",
+        "surfaces": [
+          "83.1 K"
+        ],
+        "aliases": [],
+        "papers": [
+          "pb-0002"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 105,
+            "char_end": 111,
+            "quote": "83.1 K",
+            "rule": "quantity"
+          }
+        ]
+      },
+      {
+        "id": "n0018",
+        "type": "quantity",
+        "key": "850 k",
+        "canonical": "850 K",
+        "surfaces": [
+          "850 K"
+        ],
+        "aliases": [],
+        "papers": [
+          "pa-0001"
+        ],
+        "cross_paper": false,
+        "merge_basis": "single_paper",
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0003",
+            "sentence_index": 0,
+            "char_start": 47,
+            "char_end": 52,
+            "quote": "850 K",
+            "rule": "quantity"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0001",
+        "subject": "n0011",
+        "predicate": "authored_by",
+        "object": "n0001",
+        "source_id": "pa-0001",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "(manifest)",
+            "quote": "A. Author",
+            "rule": "manifest.authored_by"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0002",
+        "subject": "n0011",
+        "predicate": "authored_by",
+        "object": "n0002",
+        "source_id": "pa-0001",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "(manifest)",
+            "quote": "B. Author",
+            "rule": "manifest.authored_by"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0003",
+        "subject": "n0010",
+        "predicate": "authored_by",
+        "object": "n0003",
+        "source_id": "pb-0002",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "(manifest)",
+            "quote": "C. Author",
+            "rule": "manifest.authored_by"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0004",
+        "subject": "n0011",
+        "predicate": "uses",
+        "object": "n0004",
+        "source_id": "pa-0001",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0001",
+            "sentence_index": 0,
+            "char_start": 0,
+            "char_end": 34,
+            "quote": "We use the Gradient Boosting Model",
+            "rule": "uses.we_use"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0005",
+        "subject": "n0011",
+        "predicate": "reports_quantity",
+        "object": "n0013",
+        "source_id": "pa-0001",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 55,
+            "char_end": 60,
+            "quote": "12 nm",
+            "rule": "quantity"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0006",
+        "subject": "n0011",
+        "predicate": "reports_quantity",
+        "object": "n0012",
+        "source_id": "pa-0001",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 103,
+            "char_end": 109,
+            "quote": "0.42 K",
+            "rule": "quantity"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0007",
+        "subject": "n0004",
+        "predicate": "outperforms",
+        "object": "n0007",
+        "source_id": "pa-0001",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 0,
+            "char_end": 47,
+            "quote": "The GBM outperforms the Linear Regression Model",
+            "rule": "outperforms"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "same_paper",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0008",
+        "subject": "n0011",
+        "predicate": "reports_quantity",
+        "object": "n0018",
+        "source_id": "pa-0001",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0003",
+            "sentence_index": 0,
+            "char_start": 47,
+            "char_end": 52,
+            "quote": "850 K",
+            "rule": "quantity"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0009",
+        "subject": "n0011",
+        "predicate": "reports_quantity",
+        "object": "n0014",
+        "source_id": "pa-0001",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0003",
+            "sentence_index": 0,
+            "char_start": 57,
+            "char_end": 60,
+            "quote": "2 h",
+            "rule": "quantity"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0010",
+        "subject": "n0010",
+        "predicate": "uses",
+        "object": "n0004",
+        "source_id": "pb-0002",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0001",
+            "sentence_index": 0,
+            "char_start": 0,
+            "char_end": 34,
+            "quote": "We use the Gradient Boosting Model",
+            "rule": "uses.we_use"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0011",
+        "subject": "n0010",
+        "predicate": "reports_quantity",
+        "object": "n0015",
+        "source_id": "pb-0002",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 59,
+            "char_end": 64,
+            "quote": "24 nm",
+            "rule": "quantity"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0012",
+        "subject": "n0010",
+        "predicate": "reports_quantity",
+        "object": "n0017",
+        "source_id": "pb-0002",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 105,
+            "char_end": 111,
+            "quote": "83.1 K",
+            "rule": "quantity"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0013",
+        "subject": "n0004",
+        "predicate": "consistent_with",
+        "object": "n0008",
+        "source_id": "pb-0002",
+        "conditions": [
+          "with the Neural Network Model on the 24 nm sample",
+          "for niobium films"
+        ],
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 0,
+            "char_end": 51,
+            "quote": "The GBM is consistent with the Neural Network Model",
+            "rule": "consistent_with"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "same_paper",
+          "object": "same_paper"
+        }
+      },
+      {
+        "id": "e0014",
+        "subject": "n0010",
+        "predicate": "reports_quantity",
+        "object": "n0016",
+        "source_id": "pb-0002",
+        "conditions": [],
+        "evidence": [
+          {
+            "source_id": "pb-0002",
+            "paragraph_id": "pb-0002-JATS-p0003",
+            "sentence_index": 0,
+            "char_start": 46,
+            "char_end": 51,
+            "quote": "300 K",
+            "rule": "quantity"
+          }
+        ],
+        "endpoint_resolution": {
+          "subject": "by_source_id",
+          "object": "same_paper"
+        }
+      }
+    ],
+    "queries": [
+      {
+        "id": "Q1",
+        "question": "哪些论文提到了 Linear Regression Model？",
+        "type": "papers_of",
+        "answer": [
+          {
+            "node_id": "n0007",
+            "canonical": "Linear Regression Model",
+            "type": "method",
+            "papers": [
+              "pa-0001"
+            ],
+            "paragraph_ids": [
+              "pa-0001-JATS-p0002"
+            ],
+            "cross_paper": false
+          }
+        ],
+        "evidence": [
+          {
+            "node_id": "n0007",
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 24,
+            "char_end": 47,
+            "quote": "Linear Regression Model",
+            "rule": "method"
+          }
+        ],
+        "undetermined": []
+      },
+      {
+        "id": "Q2",
+        "question": "Linear Regression Model 与 Linear Regression Model 之间有什么关系？",
+        "type": "relations_between",
+        "answer": [],
+        "evidence": [],
+        "undetermined": [
+          "图中没有从 Linear Regression Model 到 Linear Regression Model 的有证据关系；两者可能只是同段共现，共现不作为关系证据"
+        ]
+      },
+      {
+        "id": "Q3",
+        "question": "哪些关系类型有多篇论文支持？",
+        "type": "cross_paper_support",
+        "answer": [
+          {
+            "predicate": "authored_by",
+            "predicate_zh": "作者",
+            "papers": [
+              "pa-0001",
+              "pb-0002"
+            ],
+            "paper_count": 2,
+            "cross_paper": true
+          },
+          {
+            "predicate": "consistent_with",
+            "predicate_zh": "与…一致",
+            "papers": [
+              "pb-0002"
+            ],
+            "paper_count": 1,
+            "cross_paper": false
+          },
+          {
+            "predicate": "outperforms",
+            "predicate_zh": "优于",
+            "papers": [
+              "pa-0001"
+            ],
+            "paper_count": 1,
+            "cross_paper": false
+          },
+          {
+            "predicate": "reports_quantity",
+            "predicate_zh": "报告数值",
+            "papers": [
+              "pa-0001",
+              "pb-0002"
+            ],
+            "paper_count": 2,
+            "cross_paper": true
+          },
+          {
+            "predicate": "uses",
+            "predicate_zh": "使用",
+            "papers": [
+              "pa-0001",
+              "pb-0002"
+            ],
+            "paper_count": 2,
+            "cross_paper": true
+          }
+        ],
+        "evidence": [],
+        "undetermined": [
+          "这些关系类型只有单篇支持，不能当作两篇文献的一致性证据：['consistent_with', 'outperforms']"
+        ]
+      },
+      {
+        "id": "Q4",
+        "question": "哪些跨篇同名候选被判定为不应合并？",
+        "type": "unmerged_candidates",
+        "answer": [
+          {
+            "surface": "TC",
+            "type": "concept",
+            "papers": [
+              "pa-0001",
+              "pb-0002"
+            ],
+            "reason": "the same acronym is expanded differently in different papers: pa-0001 = 'Thermal Conductivity'; pb-0002 = 'Tumor Classifier' — merging them would fuse two different objects"
+          }
+        ],
+        "evidence": [],
+        "undetermined": [
+          "未合并不等于两篇一定无关：只是现有证据不足以支持合并"
+        ]
+      },
+      {
+        "id": "Q5",
+        "question": "所有 outperforms 关系及其原文依据",
+        "type": "edges_by_predicate",
+        "answer": [
+          {
+            "edge_id": "e0007",
+            "subject": "Gradient Boosting Model",
+            "object": "Linear Regression Model",
+            "source_id": "pa-0001",
+            "conditions": []
+          }
+        ],
+        "evidence": [
+          {
+            "edge_id": "e0007",
+            "source_id": "pa-0001",
+            "paragraph_id": "pa-0001-JATS-p0002",
+            "sentence_index": 0,
+            "char_start": 0,
+            "char_end": 47,
+            "quote": "The GBM outperforms the Linear Regression Model",
+            "rule": "outperforms"
+          }
+        ],
+        "undetermined": []
+      }
+    ],
+    "verification": {
+      "status": "pass",
+      "quotes_checked": 25,
+      "errors": [],
+      "warnings": [
+        {
+          "kind": "endpoint_unresolved",
+          "predicate": "contradicts",
+          "subject": "pb-0002",
+          "object": "value reported for niobium films",
+          "source_id": "pb-0002",
+          "reason": "endpoint surface did not resolve to a node"
+        }
+      ],
+      "counts": {
+        "errors": 0,
+        "warnings": 1,
+        "by_kind": {}
+      }
+    },
+    "papers": [
+      {
+        "source_id": "pa-0001",
+        "doi": "10.5555/demo.a.2026",
+        "title": "Thermal conductivity of niobium thin films grown on sapphire",
+        "authors": [
+          "A. Author",
+          "B. Author"
+        ],
+        "license": "CC-BY-4.0 (synthetic demo)",
+        "sha256": "1da36c1b25c8994e10009ac196e5d1436f853d9e561e7909cc9ad3d7a429e1a2",
+        "declared_in": "corpus-manifest.json:papers[0]",
+        "paragraph_count": 4
+      },
+      {
+        "source_id": "pb-0002",
+        "doi": "10.5555/demo.b.2026",
+        "title": "A tumour classifier benchmark for silicon film microscopy",
+        "authors": [
+          "C. Author"
+        ],
+        "license": "CC-BY-4.0 (synthetic demo)",
+        "sha256": "77b915996395467e6e4df640d1382e06aceb7fc90eebae4d7b406783bed038c1",
+        "declared_in": "corpus-manifest.json:papers[1]",
+        "paragraph_count": 4
+      }
+    ]
+  },
+  "evidence": {
+    "convention": "paragraph_id is the organiser's JATS paragraph id; this corpus has no PDF page numbers and none are claimed",
+    "nodes_with_evidence": 18,
+    "edges_with_evidence": 14,
+    "quotes_verified": 25
+  },
+  "uncertainty": [
+    {
+      "kind": "endpoint_unresolved",
+      "detail": "endpoint surface did not resolve to a node"
+    },
+    {
+      "kind": "unresolved_relation_endpoints",
+      "detail": "1 relation(s) named an endpoint that is not a node; they were dropped rather than attached to a guess"
+    },
+    {
+      "kind": "not_merged_candidates",
+      "detail": "1 same-surface candidate(s) were deliberately not merged; see alignment_decisions for the reason behind each",
+      "surfaces": [
+        "TC"
+      ]
+    }
+  ],
+  "unresolved_fields": [],
+  "location_convention": "paragraph_id is the organiser's JATS paragraph id; this corpus has no PDF page numbers and none are claimed",
+  "quality": {
+    "papers": 2,
+    "paragraphs": 8,
+    "nodes": 18,
+    "edges": 14,
+    "cross_paper_nodes": 1,
+    "queries_executed": 5,
+    "verification_status": "pass",
+    "quotes_verified": 25
+  },
+  "artifacts": {
+    "graph_json": "graph.json",
+    "nodes_csv": "nodes.csv",
+    "edges_csv": "edges.csv",
+    "graph_markdown": "graph.md",
+    "queries": "queries.json",
+    "verification": "verification.json"
+  },
+  "run": {
+    "command": "python src/run_case.py --input <case> --output <out>",
+    "seconds": 0.02
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic two-paper corpus generated by examples/make_demo_corpus.py; not an official case result"
+}

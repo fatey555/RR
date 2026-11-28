@@ -1,0 +1,884 @@
+{
+  "case_id": "demo-structured-notes",
+  "status": "ok",
+  "document": {
+    "file": "demo-paper.pdf",
+    "pages": 2,
+    "sections": 9
+  },
+  "outputs": {
+    "card": {
+      "fields": [
+        {
+          "field": "research_question",
+          "label": "研究问题",
+          "status": "present",
+          "anchors": [
+            {
+              "section": "Abstract",
+              "section_index": 0,
+              "page": 1,
+              "bbox": [
+                64.0,
+                172.0,
+                528.9,
+                213.8
+              ],
+              "paragraph_index": 0,
+              "unit_id": "s01-p01",
+              "quote": "Using a steady-state method on 48 samples we find that conductivity decreases by 12 % per nanometre below 30 nm, which is consistent with boundary scattering."
+            },
+            {
+              "section": "Introduction",
+              "section_index": 1,
+              "page": 1,
+              "bbox": [
+                64.0,
+                253.3,
+                508.4,
+                295.1
+              ],
+              "paragraph_index": 0,
+              "unit_id": "s02-p01",
+              "quote": "We ask whether the thermal conductivity of a niobium film is set by its thickness alone, or by the substrate it is grown on."
+            }
+          ],
+          "anchor_count": 2
+        },
+        {
+          "field": "data",
+          "label": "数据",
+          "status": "present",
+          "anchors": [
+            {
+              "section": "Experiments",
+              "section_index": 4,
+              "page": 1,
+              "bbox": [
+                64.0,
+                512.0,
+                515.4,
+                539.6
+              ],
+              "paragraph_index": 0,
+              "unit_id": "s05-p01",
+              "quote": "We collected 48 niobium films deposited on sapphire and on silicon, with thicknesses from 8 nm to 120 nm."
+            },
+            {
+              "section": "Experiments",
+              "section_index": 4,
+              "page": 1,
+              "bbox": [
+                64.0,
+                553.9,
+                510.3,
+                581.4
+              ],
+              "paragraph_index": 1,
+              "unit_id": "s05-p02",
+              "quote": "The result holds provided that the interface remains abrupt during deposition."
+            }
+          ],
+          "anchor_count": 2
+        },
+        {
+          "field": "method",
+          "label": "方法",
+          "status": "present",
+          "anchors": [
+            {
+              "section": "Method",
+              "section_index": 3,
+              "page": 1,
+              "bbox": [
+                64.0,
+                402.4,
+                492.5,
+                430.0
+              ],
+              "paragraph_index": 0,
+              "unit_id": "s04-p01",
+              "quote": "Thermal conductivity is defined as the heat flux per unit temperature gradient."
+            },
+            {
+              "section": "Method",
+              "section_index": 3,
+              "page": 1,
+              "bbox": [
+                64.0,
+                444.2,
+                523.9,
+                471.8
+              ],
+              "paragraph_index": 1,
+              "unit_id": "s04-p02",
+              "quote": "Each measurement is repeated three times and the median is reported."
+            }
+          ],
+          "anchor_count": 2
+        },
+        {
+          "field": "conditions",
+          "label": "前提条件",
+          "status": "present",
+          "anchors": [
+            {
+              "section": "Experiments",
+              "section_index": 4,
+              "page": 1,
+              "bbox": [
+                64.0,
+                553.9,
+                510.3,
+                581.4
+              ],
+              "paragraph_index": 1,
+              "unit_id": "s05-p02",
+              "quote": "The result holds provided that the interface remains abrupt during deposition."
+            }
+          ],
+          "anchor_count": 1
+        },
+        {
+          "field": "finding",
+          "label": "主要发现",
+          "status": "present",
+          "anchors": [
+            {
+              "section": "Abstract",
+              "section_index": 0,
+              "page": 1,
+              "bbox": [
+                64.0,
+                172.0,
+                528.9,
+                213.8
+              ],
+              "paragraph_index": 0,
+              "unit_id": "s01-p01",
+              "quote": "Using a steady-state method on 48 samples we find that conductivity decreases by 12 % per nanometre below 30 nm, which is consistent with boundary scattering."
+            },
+            {
+              "section": "Results",
+              "section_index": 5,
+              "page": 1,
+              "bbox": [
+                64.0,
+                621.7,
+                525.6,
+                649.2
+              ],
+              "paragraph_index": 0,
+              "unit_id": "s06-p01",
+              "quote": "We find that conductivity falls from 92 W to 61 W between 8 nm and 30 nm, a change of 12 % per nanometre."
+            },
+            {
+              "section": "Results",
+              "section_index": 5,
+              "page": 1,
+              "bbox": [
+                64.0,
+                663.5,
+                401.7,
+                676.8
+              ],
+              "paragraph_index": 1,
+              "unit_id": "s06-p02",
+              "quote": "Samples on silicon show the same trend within the measurement uncertainty of 3 %."
+            }
+          ],
+          "anchor_count": 3
+        },
+        {
+          "field": "limitation",
+          "label": "局限",
+          "status": "present",
+          "anchors": [
+            {
+              "section": "Limitations",
+              "section_index": 7,
+              "page": 2,
+              "bbox": [
+                64.0,
+                88.0,
+                525.0,
+                115.6
+              ],
+              "paragraph_index": 0,
+              "unit_id": "s08-p01",
+              "quote": "The conclusion does not apply to films thinner than 5 nm, where our heater cannot establish a steady state."
+            }
+          ],
+          "anchor_count": 1
+        }
+      ],
+      "present": 6,
+      "total": 6,
+      "coverage": 1.0
+    },
+    "outline": [
+      {
+        "section_index": 0,
+        "title": "Abstract",
+        "level": 1,
+        "page": 1,
+        "role": "summary",
+        "paragraphs": 1,
+        "roles": [
+          "research_question"
+        ],
+        "key_sentence": "Using a steady-state method on 48 samples we find that conductivity decreases by 12 % per nanometre below 30 nm, which is consistent with boundary scattering.",
+        "anchor": {
+          "section": "Abstract",
+          "section_index": 0,
+          "page": 1,
+          "bbox": [
+            64.0,
+            172.0,
+            528.9,
+            213.8
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s01-p01",
+          "quote": "Using a steady-state method on 48 samples we find that conductivity decreases by 12 % per nanometre below 30 nm, which is consistent with boundary scattering."
+        }
+      },
+      {
+        "section_index": 1,
+        "title": "Introduction",
+        "level": 1,
+        "page": 1,
+        "role": "background",
+        "paragraphs": 1,
+        "roles": [
+          "research_question"
+        ],
+        "key_sentence": "We ask whether the thermal conductivity of a niobium film is set by its thickness alone, or by the substrate it is grown on.",
+        "anchor": {
+          "section": "Introduction",
+          "section_index": 1,
+          "page": 1,
+          "bbox": [
+            64.0,
+            253.3,
+            508.4,
+            295.1
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s02-p01",
+          "quote": "We ask whether the thermal conductivity of a niobium film is set by its thickness alone, or by the substrate it is grown on."
+        }
+      },
+      {
+        "section_index": 2,
+        "title": "Related Work",
+        "level": 1,
+        "page": 1,
+        "role": "background",
+        "paragraphs": 1,
+        "roles": [
+          "background"
+        ],
+        "key_sentence": "That work assumed a smooth interface, which is not guaranteed for sputtered niobium.",
+        "anchor": {
+          "section": "Related Work",
+          "section_index": 2,
+          "page": 1,
+          "bbox": [
+            64.0,
+            334.6,
+            520.3,
+            362.2
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s03-p01",
+          "quote": "That work assumed a smooth interface, which is not guaranteed for sputtered niobium."
+        }
+      },
+      {
+        "section_index": 3,
+        "title": "Method",
+        "level": 1,
+        "page": 1,
+        "role": "method",
+        "paragraphs": 2,
+        "roles": [
+          "method"
+        ],
+        "key_sentence": "Thermal conductivity is defined as the heat flux per unit temperature gradient.",
+        "anchor": {
+          "section": "Method",
+          "section_index": 3,
+          "page": 1,
+          "bbox": [
+            64.0,
+            402.4,
+            492.5,
+            430.0
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s04-p01",
+          "quote": "Thermal conductivity is defined as the heat flux per unit temperature gradient."
+        }
+      },
+      {
+        "section_index": 4,
+        "title": "Experiments",
+        "level": 1,
+        "page": 1,
+        "role": "finding",
+        "paragraphs": 2,
+        "roles": [
+          "data"
+        ],
+        "key_sentence": "We collected 48 niobium films deposited on sapphire and on silicon, with thicknesses from 8 nm to 120 nm.",
+        "anchor": {
+          "section": "Experiments",
+          "section_index": 4,
+          "page": 1,
+          "bbox": [
+            64.0,
+            512.0,
+            515.4,
+            539.6
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s05-p01",
+          "quote": "We collected 48 niobium films deposited on sapphire and on silicon, with thicknesses from 8 nm to 120 nm."
+        }
+      },
+      {
+        "section_index": 5,
+        "title": "Results",
+        "level": 1,
+        "page": 1,
+        "role": "finding",
+        "paragraphs": 2,
+        "roles": [
+          "finding"
+        ],
+        "key_sentence": "We find that conductivity falls from 92 W to 61 W between 8 nm and 30 nm, a change of 12 % per nanometre.",
+        "anchor": {
+          "section": "Results",
+          "section_index": 5,
+          "page": 1,
+          "bbox": [
+            64.0,
+            621.7,
+            525.6,
+            649.2
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s06-p01",
+          "quote": "We find that conductivity falls from 92 W to 61 W between 8 nm and 30 nm, a change of 12 % per nanometre."
+        }
+      },
+      {
+        "section_index": 6,
+        "title": "Discussion",
+        "level": 1,
+        "page": 1,
+        "role": "interpretation",
+        "paragraphs": 1,
+        "roles": [
+          "interpretation"
+        ],
+        "key_sentence": "Our estimates suggest that the substrate contributes only a small correction.",
+        "anchor": {
+          "section": "Discussion",
+          "section_index": 6,
+          "page": 1,
+          "bbox": [
+            64.0,
+            717.8,
+            500.3,
+            745.4
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s07-p01",
+          "quote": "Our estimates suggest that the substrate contributes only a small correction."
+        }
+      },
+      {
+        "section_index": 7,
+        "title": "Limitations",
+        "level": 1,
+        "page": 2,
+        "role": "limitation",
+        "paragraphs": 1,
+        "roles": [
+          "limitation"
+        ],
+        "key_sentence": "The conclusion does not apply to films thinner than 5 nm, where our heater cannot establish a steady state.",
+        "anchor": {
+          "section": "Limitations",
+          "section_index": 7,
+          "page": 2,
+          "bbox": [
+            64.0,
+            88.0,
+            525.0,
+            115.6
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s08-p01",
+          "quote": "The conclusion does not apply to films thinner than 5 nm, where our heater cannot establish a steady state."
+        }
+      },
+      {
+        "section_index": 8,
+        "title": "Conclusion",
+        "level": 1,
+        "page": 2,
+        "role": "conclusion",
+        "paragraphs": 1,
+        "roles": [
+          "conclusion"
+        ],
+        "key_sentence": "Thickness sets the thermal conductivity of niobium films below 30 nm, with a slope of 12 % per nanometre.",
+        "anchor": {
+          "section": "Conclusion",
+          "section_index": 8,
+          "page": 2,
+          "bbox": [
+            64.0,
+            155.8,
+            496.7,
+            183.4
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s09-p01",
+          "quote": "Thickness sets the thermal conductivity of niobium films below 30 nm, with a slope of 12 % per nanometre."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "note_id": "k001",
+        "type": "research_question",
+        "text": "We study how the thermal conductivity of niobium thin films depends on film thickness.",
+        "role": "research_question",
+        "anchor": {
+          "section": "Abstract",
+          "section_index": 0,
+          "page": 1,
+          "bbox": [
+            64.0,
+            172.0,
+            528.9,
+            213.8
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s01-p01",
+          "quote": "We study how the thermal conductivity of niobium thin films depends on film thickness."
+        }
+      },
+      {
+        "note_id": "k002",
+        "type": "definition",
+        "text": "Using a steady-state method on 48 samples we find that conductivity decreases by 12 % per nanometre below 30 nm, which is consistent with boundary scattering.",
+        "role": "research_question",
+        "anchor": {
+          "section": "Abstract",
+          "section_index": 0,
+          "page": 1,
+          "bbox": [
+            64.0,
+            172.0,
+            528.9,
+            213.8
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s01-p01",
+          "quote": "Using a steady-state method on 48 samples we find that conductivity decreases by 12 % per nanometre below 30 nm, which is consistent with boundary scattering."
+        },
+        "term": "which"
+      },
+      {
+        "note_id": "k003",
+        "type": "definition",
+        "text": "We ask whether the thermal conductivity of a niobium film is set by its thickness alone, or by the substrate it is grown on.",
+        "role": "research_question",
+        "anchor": {
+          "section": "Introduction",
+          "section_index": 1,
+          "page": 1,
+          "bbox": [
+            64.0,
+            253.3,
+            508.4,
+            295.1
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s02-p01",
+          "quote": "We ask whether the thermal conductivity of a niobium film is set by its thickness alone, or by the substrate it is grown on."
+        },
+        "term": "thermal conductivity of a niobium film"
+      },
+      {
+        "note_id": "k004",
+        "type": "definition",
+        "text": "This question matters for device design because thin films are used as thermal links at cryogenic temperatures.",
+        "role": "research_question",
+        "anchor": {
+          "section": "Introduction",
+          "section_index": 1,
+          "page": 1,
+          "bbox": [
+            64.0,
+            253.3,
+            508.4,
+            295.1
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s02-p01",
+          "quote": "This question matters for device design because thin films are used as thermal links at cryogenic temperatures."
+        },
+        "term": "for device design because thin films"
+      },
+      {
+        "note_id": "k005",
+        "type": "definition",
+        "text": "That work assumed a smooth interface, which is not guaranteed for sputtered niobium.",
+        "role": "background",
+        "anchor": {
+          "section": "Related Work",
+          "section_index": 2,
+          "page": 1,
+          "bbox": [
+            64.0,
+            334.6,
+            520.3,
+            362.2
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s03-p01",
+          "quote": "That work assumed a smooth interface, which is not guaranteed for sputtered niobium."
+        },
+        "term": "which"
+      },
+      {
+        "note_id": "k006",
+        "type": "definition",
+        "text": "Thermal conductivity is defined as the heat flux per unit temperature gradient.",
+        "role": "method",
+        "anchor": {
+          "section": "Method",
+          "section_index": 3,
+          "page": 1,
+          "bbox": [
+            64.0,
+            402.4,
+            492.5,
+            430.0
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s04-p01",
+          "quote": "Thermal conductivity is defined as the heat flux per unit temperature gradient."
+        },
+        "term": "Thermal conductivity"
+      },
+      {
+        "note_id": "k007",
+        "type": "definition",
+        "text": "Each measurement is repeated three times and the median is reported.",
+        "role": "method",
+        "anchor": {
+          "section": "Method",
+          "section_index": 3,
+          "page": 1,
+          "bbox": [
+            64.0,
+            444.2,
+            523.9,
+            471.8
+          ],
+          "paragraph_index": 1,
+          "unit_id": "s04-p02",
+          "quote": "Each measurement is repeated three times and the median is reported."
+        },
+        "term": "Each measurement"
+      },
+      {
+        "note_id": "k008",
+        "type": "definition",
+        "text": "The uncertainty is estimated from the spread across repeats.",
+        "role": "method",
+        "anchor": {
+          "section": "Method",
+          "section_index": 3,
+          "page": 1,
+          "bbox": [
+            64.0,
+            444.2,
+            523.9,
+            471.8
+          ],
+          "paragraph_index": 1,
+          "unit_id": "s04-p02",
+          "quote": "The uncertainty is estimated from the spread across repeats."
+        },
+        "term": "The uncertainty"
+      },
+      {
+        "note_id": "k009",
+        "type": "quantity",
+        "text": "We collected 48 niobium films deposited on sapphire and on silicon, with thicknesses from 8 nm to 120 nm.",
+        "role": "data",
+        "anchor": {
+          "section": "Experiments",
+          "section_index": 4,
+          "page": 1,
+          "bbox": [
+            64.0,
+            512.0,
+            515.4,
+            539.6
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s05-p01",
+          "quote": "We collected 48 niobium films deposited on sapphire and on silicon, with thicknesses from 8 nm to 120 nm."
+        },
+        "value": "8",
+        "unit": "nm"
+      },
+      {
+        "note_id": "k010",
+        "type": "definition",
+        "text": "The dataset is split into a calibration set of 32 samples and a validation set of 16 samples.",
+        "role": "data",
+        "anchor": {
+          "section": "Experiments",
+          "section_index": 4,
+          "page": 1,
+          "bbox": [
+            64.0,
+            512.0,
+            515.4,
+            539.6
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s05-p01",
+          "quote": "The dataset is split into a calibration set of 32 samples and a validation set of 16 samples."
+        },
+        "term": "The dataset"
+      },
+      {
+        "note_id": "k011",
+        "type": "quantity",
+        "text": "All samples were measured at 300 K under vacuum below 1e-6 bar.",
+        "role": "data",
+        "anchor": {
+          "section": "Experiments",
+          "section_index": 4,
+          "page": 1,
+          "bbox": [
+            64.0,
+            553.9,
+            510.3,
+            581.4
+          ],
+          "paragraph_index": 1,
+          "unit_id": "s05-p02",
+          "quote": "All samples were measured at 300 K under vacuum below 1e-6 bar."
+        },
+        "value": "300",
+        "unit": "K"
+      },
+      {
+        "note_id": "k012",
+        "type": "quantity",
+        "text": "We find that conductivity falls from 92 W to 61 W between 8 nm and 30 nm, a change of 12 % per nanometre.",
+        "role": "finding",
+        "anchor": {
+          "section": "Results",
+          "section_index": 5,
+          "page": 1,
+          "bbox": [
+            64.0,
+            621.7,
+            525.6,
+            649.2
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s06-p01",
+          "quote": "We find that conductivity falls from 92 W to 61 W between 8 nm and 30 nm, a change of 12 % per nanometre."
+        },
+        "value": "92",
+        "unit": "W"
+      },
+      {
+        "note_id": "k013",
+        "type": "definition",
+        "text": "The effect is absent above 60 nm.",
+        "role": "finding",
+        "anchor": {
+          "section": "Results",
+          "section_index": 5,
+          "page": 1,
+          "bbox": [
+            64.0,
+            621.7,
+            525.6,
+            649.2
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s06-p01",
+          "quote": "The effect is absent above 60 nm."
+        },
+        "term": "The effect"
+      },
+      {
+        "note_id": "k014",
+        "type": "finding",
+        "text": "Samples on silicon show the same trend within the measurement uncertainty of 3 %.",
+        "role": "finding",
+        "anchor": {
+          "section": "Results",
+          "section_index": 5,
+          "page": 1,
+          "bbox": [
+            64.0,
+            663.5,
+            401.7,
+            676.8
+          ],
+          "paragraph_index": 1,
+          "unit_id": "s06-p02",
+          "quote": "Samples on silicon show the same trend within the measurement uncertainty of 3 %."
+        }
+      },
+      {
+        "note_id": "k015",
+        "type": "definition",
+        "text": "The trend is consistent with boundary scattering at the film interface.",
+        "role": "interpretation",
+        "anchor": {
+          "section": "Discussion",
+          "section_index": 6,
+          "page": 1,
+          "bbox": [
+            64.0,
+            717.8,
+            500.3,
+            745.4
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s07-p01",
+          "quote": "The trend is consistent with boundary scattering at the film interface."
+        },
+        "term": "The trend"
+      },
+      {
+        "note_id": "k016",
+        "type": "quantity",
+        "text": "The conclusion does not apply to films thinner than 5 nm, where our heater cannot establish a steady state.",
+        "role": "limitation",
+        "anchor": {
+          "section": "Limitations",
+          "section_index": 7,
+          "page": 2,
+          "bbox": [
+            64.0,
+            88.0,
+            525.0,
+            115.6
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s08-p01",
+          "quote": "The conclusion does not apply to films thinner than 5 nm, where our heater cannot establish a steady state."
+        },
+        "value": "5",
+        "unit": "nm"
+      },
+      {
+        "note_id": "k017",
+        "type": "limitation",
+        "text": "We also cannot exclude oxidation during transfer between chambers.",
+        "role": "limitation",
+        "anchor": {
+          "section": "Limitations",
+          "section_index": 7,
+          "page": 2,
+          "bbox": [
+            64.0,
+            88.0,
+            525.0,
+            115.6
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s08-p01",
+          "quote": "We also cannot exclude oxidation during transfer between chambers."
+        }
+      },
+      {
+        "note_id": "k018",
+        "type": "quantity",
+        "text": "Thickness sets the thermal conductivity of niobium films below 30 nm, with a slope of 12 % per nanometre.",
+        "role": "conclusion",
+        "anchor": {
+          "section": "Conclusion",
+          "section_index": 8,
+          "page": 2,
+          "bbox": [
+            64.0,
+            155.8,
+            496.7,
+            183.4
+          ],
+          "paragraph_index": 0,
+          "unit_id": "s09-p01",
+          "quote": "Thickness sets the thermal conductivity of niobium films below 30 nm, with a slope of 12 % per nanometre."
+        },
+        "value": "30",
+        "unit": "nm"
+      }
+    ],
+    "verification": {
+      "status": "pass",
+      "anchors_checked": 38,
+      "quotes_checked": 38,
+      "outline_alignment": 1.0,
+      "card_coverage": 1.0,
+      "notes": 18,
+      "errors": [],
+      "warnings": [],
+      "counts": {
+        "errors": 0,
+        "by_kind": {},
+        "warnings": 0
+      }
+    }
+  },
+  "evidence": {
+    "convention": "every note carries section, page, bbox and paragraph index; its text is a verbatim sentence",
+    "anchors_checked": 38,
+    "quotes_checked": 38,
+    "outline_alignment": 1.0
+  },
+  "uncertainty": [],
+  "unresolved_fields": [],
+  "quality": {
+    "sections": 9,
+    "outline_entries": 9,
+    "notes": 18,
+    "card_coverage": 1.0,
+    "card_fields_present": 6,
+    "card_fields_total": 6,
+    "outline_alignment": 1.0,
+    "verification_status": "pass"
+  },
+  "artifacts": {
+    "notes_markdown": "notes.md",
+    "card": "card.json",
+    "outline": "outline.json",
+    "notes_jsonl": "notes.jsonl",
+    "index": "index.json",
+    "verification": "verification.json"
+  },
+  "run": {
+    "command": "python src/run_case.py --input <case> --output <out>",
+    "seconds": 0.04
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic paper generated by examples/make_demo_pdf.py; not an official case result"
+}

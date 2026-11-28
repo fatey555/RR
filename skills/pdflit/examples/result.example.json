@@ -1,0 +1,444 @@
+{
+  "case_id": "demo-synthetic-2col",
+  "status": "partial",
+  "document": {
+    "file": "demo-paper.pdf",
+    "path": "C:\\dsh work\\build\\pdf-paper-parse\\execution\\results\\case\\demo-paper.pdf",
+    "sha256": "556446a149489bffda56e276b8efdfcbba17d101f621951ad119aea2348a272f",
+    "pages": 2
+  },
+  "outputs": {
+    "title": "Thickness dependence of the transition temperature in thin-film samples",
+    "authors": "A. Author, B. Author and C. Author Institute of Synthetic Physics, Example University Abstract We report a reproducible measurement of the transition temperature as a function of film thickness. The data are consistent with a linear shift of",
+    "abstract": "We report a reproducible measurement of the transition temperature as a function of film thickness. The data are consistent with a linear shift of 0.42 K per nanometre.",
+    "sections": [
+      {
+        "title": "Thickness dependence of the transition temperature in thin-film samples",
+        "number": null,
+        "level": 1,
+        "page": 1,
+        "bbox": [
+          58.5,
+          60.0,
+          553.5,
+          82.2
+        ],
+        "line_count": 2,
+        "paragraphs": [
+          {
+            "text": "A. Author, B. Author and C. Author",
+            "page": 1,
+            "bbox": [
+              233.5,
+              100.0,
+              378.5,
+              113.3
+            ],
+            "line_ids": [
+              null
+            ]
+          },
+          {
+            "text": "Institute of Synthetic Physics, Example University",
+            "page": 1,
+            "bbox": [
+              220.1,
+              118.0,
+              391.9,
+              129.3
+            ],
+            "line_ids": [
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Abstract",
+        "number": null,
+        "level": 1,
+        "page": 1,
+        "bbox": [
+          54.0,
+          139.0,
+          93.1,
+          153.6
+        ],
+        "line_count": 2,
+        "paragraphs": [
+          {
+            "text": "We report a reproducible measurement of the transition temperature as a function of film thickness. The data are consistent with a linear shift of",
+            "page": 1,
+            "bbox": [
+              54.0,
+              164.0,
+              543.6,
+              175.3
+            ],
+            "line_ids": [
+              null
+            ]
+          },
+          {
+            "text": "0.42 K per nanometre.",
+            "page": 1,
+            "bbox": [
+              54.0,
+              175.2,
+              130.2,
+              186.5
+            ],
+            "line_ids": [
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "title": "1 Introduction",
+        "number": "1",
+        "level": 1,
+        "page": 1,
+        "bbox": [
+          54.0,
+          198.5,
+          124.9,
+          213.8
+        ],
+        "line_count": 12,
+        "paragraphs": [
+          {
+            "text": "Measurement of the transition temperature in the thin-film samples was carried out with a four-probe arrangement under a helium atmosphere. Each sample was annealed for two hours before the measurement started.",
+            "page": 1,
+            "bbox": [
+              54.0,
+              226.0,
+              294.3,
+              276.2
+            ],
+            "line_ids": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          {
+            "text": "The observed shift in the critical value is consistent with the predicted dependence on film thickness, although the scatter at the smallest thicknesses remains larger than the quoted uncertainty.",
+            "page": 1,
+            "bbox": [
+              54.0,
+              283.4,
+              292.8,
+              333.6
+            ],
+            "line_ids": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          {
+            "text": "measured data",
+            "page": 1,
+            "bbox": [
+              62.0,
+              499.9,
+              112.0,
+              510.2
+            ],
+            "line_ids": [
+              null
+            ]
+          },
+          {
+            "text": "described by Eq. (1).",
+            "page": 1,
+            "bbox": [
+              54.0,
+              554.7,
+              125.0,
+              566.1
+            ],
+            "line_ids": [
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "title": "2 Methods",
+        "number": "2",
+        "level": 1,
+        "page": 1,
+        "bbox": [
+          315.0,
+          198.5,
+          366.9,
+          213.8
+        ],
+        "line_count": 10,
+        "paragraphs": [
+          {
+            "text": "The observed shift in the critical value is consistent with the predicted dependence on film thickness, although the scatter at the smallest thicknesses remains larger than the quoted uncertainty.",
+            "page": 1,
+            "bbox": [
+              315.0,
+              226.0,
+              553.8,
+              276.2
+            ],
+            "line_ids": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          {
+            "text": "Measurement of the transition temperature in the thin-film samples was carried out with a four-probe arrangement under a helium atmosphere. Each sample was annealed for two hours before the measurement started.",
+            "page": 1,
+            "bbox": [
+              315.0,
+              283.4,
+              555.3,
+              333.6
+            ],
+            "line_ids": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          {
+            "text": "Tc(d) = Tc0 - a d (1)",
+            "page": 1,
+            "bbox": [
+              401.9,
+              462.0,
+              543.1,
+              474.7
+            ],
+            "line_ids": [
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "title": "3 Results",
+        "number": "3",
+        "level": 1,
+        "page": 2,
+        "bbox": [
+          54.0,
+          68.5,
+          99.2,
+          83.8
+        ],
+        "line_count": 2,
+        "paragraphs": [
+          {
+            "text": "Table 1 lists the fitted parameters for each thickness. The second column reports the standard error.",
+            "page": 2,
+            "bbox": [
+              54.0,
+              96.0,
+              431.5,
+              108.7
+            ],
+            "line_ids": [
+              null
+            ]
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "id": "table-1",
+        "page": 2,
+        "bbox": [
+          58.0,
+          178.1,
+          312.9,
+          244.2
+        ],
+        "rows": 4,
+        "cols": 3,
+        "has_merged_cells": false,
+        "confidence": 1.0,
+        "markdown": "| Thickness (nm) | Fitted parameters |  |\n|---|---|---|\n| Tc (K) | a (K/nm) |  |\n| 12 | 88.4 | 0.42 |\n| 24 | 83.1 | 0.39 |",
+        "html": "<table>\n  <tr>\n    <th>Thickness (nm)</th>\n    <th>Fitted parameters</th>\n    <th></th>\n  </tr>\n  <tr>\n    <td>Tc (K)</td>\n    <td>a (K/nm)</td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>12</td>\n    <td>88.4</td>\n    <td>0.42</td>\n  </tr>\n  <tr>\n    <td>24</td>\n    <td>83.1</td>\n    <td>0.39</td>\n  </tr>\n</table>"
+      }
+    ],
+    "formulas": [
+      {
+        "id": "eq-1",
+        "page": 1,
+        "bbox": [
+          401.88,
+          462.0,
+          471.12,
+          474.21
+        ],
+        "equation_number": null,
+        "markup": "Tc(d) = Tc0 - a d",
+        "plain": "Tc(d) = Tc0 - a d"
+      }
+    ],
+    "figures": [
+      {
+        "page": 1,
+        "index_on_page": 1,
+        "source": "vector",
+        "bbox": [
+          54.0,
+          470.0,
+          297.0,
+          540.0
+        ],
+        "caption": "Figure 1: Transition temperature against thickness. The line is the fit",
+        "caption_page": 1,
+        "caption_bbox": [
+          54.0,
+          544.0,
+          287.0,
+          555.3
+        ]
+      }
+    ],
+    "references": null,
+    "full_text": "Thickness dependence of the transition temperature in thin-film samples\nA. Author, B. Author and C. Author\nInstitute of Synthetic Physics, Example University\nAbstract\nWe report a reproducible measurement of the transition temperature as a function of film thickness. The data are consistent with a linear shift of\n0.42 K per nanometre.\n1 Introduction\nMeasurement of the transition temperature in the thin-film\nsamples was carried out with a four-probe arrangement under a\nhelium atmosphere. Each sample was annealed for two hours\nbefore the measurement started.\nThe observed shift in the critical value is consistent with the\npredicted dependence on film thickness, although the scatter at\nthe smallest thicknesses remains larger than the quoted\nuncertainty.\nmeasured data\nFigure 1: Transition temperature against thickness. The line is the fit\ndescribed by Eq. (1).\n1 Present address: Department of Examples, Sample City.\n2 Methods\nThe observed shift in the critical value is consistent with the\npredicted dependence on film thickness, although the scatter at\nthe smallest thicknesses remains larger than the quoted\nuncertainty.\nMeasurement of the transition temperature in the thin-film\nsamples was carried out with a four-probe arrangement under a\nhelium atmosphere. Each sample was annealed for two hours\nbefore the measurement started.\nTc(d) = Tc0 - a d\n(1)\n\n3 Results\nTable 1 lists the fitted parameters for each thickness. The second column reports the standard error.\nTable 1: Fitted parameters per thickness.",
+    "page_count": 2
+  },
+  "evidence": {
+    "title": {
+      "page": 1,
+      "bbox": [
+        58.5,
+        60.0,
+        553.5,
+        82.2
+      ],
+      "confidence": "medium"
+    },
+    "authors": {
+      "page": 1,
+      "bbox": [
+        233.5,
+        100.0,
+        378.5,
+        113.3
+      ],
+      "confidence": "low"
+    },
+    "abstract": {
+      "page": 1,
+      "bbox": [
+        54.0,
+        139.0,
+        93.1,
+        153.6
+      ],
+      "section": "Abstract",
+      "confidence": "high"
+    },
+    "sections": {
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": "high"
+    },
+    "tables": {
+      "pages": [
+        2
+      ],
+      "confidence": "high"
+    },
+    "formulas": {
+      "pages": [
+        1
+      ],
+      "confidence": "high"
+    },
+    "figures": {
+      "pages": [
+        1
+      ],
+      "confidence": "high"
+    },
+    "full_text": {
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": "high"
+    },
+    "page_count": {
+      "pages": [
+        1
+      ],
+      "confidence": "high"
+    }
+  },
+  "uncertainty": [],
+  "unresolved_fields": [
+    {
+      "field": "references",
+      "reason": "document does not contain this element, or it was not recovered",
+      "confidence": "medium"
+    }
+  ],
+  "warnings": [],
+  "quality": {
+    "pages": 2,
+    "lines_total": 33,
+    "lines_by_kind": {
+      "heading": 5,
+      "body": 25,
+      "caption": 2,
+      "footnote": 1
+    },
+    "body_characters": 1206,
+    "body_font_size": 9.5,
+    "columns_by_page": {
+      "p1": 2,
+      "p2": 1
+    },
+    "multi_column_pages": 1,
+    "scanned_pages": [],
+    "ocr_pages": [],
+    "tables": 1,
+    "tables_with_merged_cells": 0,
+    "figures": 1,
+    "display_formulas": 1,
+    "inline_math_runs": 0,
+    "numbered_formulas": 0,
+    "sections": 5
+  },
+  "artifacts": {
+    "document_model": "document.json",
+    "tables_dir": "tables/"
+  },
+  "parser": {
+    "name": "pdflit",
+    "version": "1.0.0",
+    "engine": "PyMuPDF 2.2: Python bindings for the"
+  },
+  "run": {
+    "command": "python src/run_case.py --input <case> --output <out>",
+    "seconds": 2.81,
+    "parser": {
+      "name": "pdflit",
+      "version": "1.0.0",
+      "engine": "PyMuPDF 2.2: Python bindings for the"
+    },
+    "ocr_enabled": false
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic demo paper generated by examples/make_demo_pdf.py; not an official case result"
+}

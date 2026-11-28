@@ -1,0 +1,87 @@
+# Resource entry point for the pdflit skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Everything below is relative to this file's directory
+# (environment/), so the skill works from any install root.
+
+name: pdflit
+version: 1.0.0
+summary: >-
+  Parse a research paper PDF into a page-located document model: reading order,
+  sections, tables with merged cells, formulas with script structure, figures
+  with captions, footnotes, and an OCR fallback for scanned pages.
+
+# The one command an agent needs. It reads the case directory and writes
+# result.json plus artifacts; no interactive step, no per-page prompting.
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the PDF (default /input)"
+    output: "output directory (default /app/output)"
+    pdf: "optional explicit PDF path"
+    no_ocr: "disable the OCR fallback"
+    max_pages: "parse only the first N pages"
+
+# Declared, not installed: the evaluation image is pinned, so name the paths the
+# code expects and let the harness verify them.
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+    - path: python3 -c "import pymupdf"
+      note: PyMuPDF, required — text layer, bbox, fonts, table finder, rendering
+    - path: python3 -c "import rapidocr_onnxruntime"
+      note: optional — OCR fallback for pages with no text layer
+  packages:
+    - name: pymupdf
+      version: ">=1.23"
+      install: "pip install pymupdf"
+      required: true
+      used_for: "text extraction with bbox, font ids, table finding, page rendering"
+    - name: rapidocr-onnxruntime
+      version: ">=1.3"
+      install: "pip install rapidocr-onnxruntime"
+      required: false
+      used_for: "OCR of scanned pages; the parser reports a warning and continues without it"
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "case directory in, result.json + document.json + tables/ out"
+  - path: ../src/parse_pdf.py
+    kind: script
+    description: "PDF to document model; also usable standalone as a CLI"
+  - path: ../src/contract.py
+    kind: script
+    description: "maps the document model onto the case's output_contract fields"
+  - path: ../src/pdfparse/layout.py
+    kind: module
+    description: "spans to lines, gutters, columns, banded reading order, running matter"
+  - path: ../src/pdfparse/structure.py
+    kind: module
+    description: "headings, sections, paragraphs, metadata, figures with captions"
+  - path: ../src/pdfparse/tablex.py
+    kind: module
+    description: "table grid recovery with rowspan/colspan, Markdown and HTML output"
+  - path: ../src/pdfparse/mathex.py
+    kind: module
+    description: "formula detection, script markup, Greek/operator to LaTeX names"
+  - path: ../src/pdfparse/ocr.py
+    kind: module
+    description: "scanned-page detection and RapidOCR fallback"
+  - path: ../examples/make_demo_pdf.py
+    kind: example
+    description: "generates the synthetic two-column demo paper (deterministic, no binary shipped)"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json showing how output_contract is declared"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json produced from the demo paper — illustrative, not an official case result"
+
+limits:
+  - "Text layer required unless the OCR fallback is installed."
+  - "Merged-cell recovery is geometric; an unruled table with merged cells may be reported without spans."
+  - "Formula output is structure-preserving markup, not compilable TeX."

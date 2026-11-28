@@ -1,0 +1,925 @@
+{
+  "case_id": "demo-methods-section",
+  "status": "partial",
+  "outputs": {
+    "section": "# 方法与实验\n\n> 本草稿由材料事实生成：每个数值后标注来源（文件:行）。材料未报告的要素以“材料未报告”显式标出，未作任何补写。\n\n## 1. 实验设置\n\n实验在 A100 上完成，随机种子取 20260501，每组设置重复 3 次，cuda 版本为 12.1，python 版本为 3.12.4，torch 版本为 2.4.1〔run.log:2〕〔config.yaml:4〕〔run.log:3〕〔train.py:8〕〔run.log:8〕〔run.log:1〕。\n\n## 2. 数据集与划分\n\n实验使用 demo-thermal 数据集，版本为 3.1，48,000 个样本，按 70/15/15 划分〔config.yaml:15〕〔DATA-NOTE.md:3〕〔DATA-NOTE.md:4〕〔DATA-NOTE.md:5〕〔config.yaml:16〕〔DATA-NOTE.md:6〕。\n\n## 3. 训练参数\n\n批大小在材料中出现了不一致的取值：`64`（〔config.yaml:11〕、〔train.py:9〕）；`32`（〔run.log:4〕），此处并列报出，需作者确认采用哪一个。\n\n训练设置为：优化器 adamw，学习率 0.05，训练 30 轮〔config.yaml:13〕〔config.yaml:10〕〔run.log:4〕〔config.yaml:12〕〔run.log:5〕〔run.log:6〕。\n\n## 4. 对照实验\n\n对照基线为 linear regression fitted on the same features.，对照条件为 same compute budget，评价指标为 0.913〔DATA-NOTE.md:7〕〔DATA-NOTE.md:8〕〔run.log:7〕。\n\n## 5. 复现方式\n\n复现入口命令为 `train.py`〔DATA-NOTE.md:9〕。\n\n## 6. 限制与失效场景\n\n材料未报告限制条件与失效场景，需作者补充后方可复现。\n\n## 待确认清单\n\n| 分组 | 要素 | 需要作者回答的问题 |\n|---|---|---|\n| 可复现性与限制 | 限制条件 | 方法在什么条件下失效，适用范围到哪里？ |\n| 材料冲突 | batch_size | batch_size 在不同材料中取值不同，应以哪一个为准？（64 / 32） |\n",
+    "parameters": [
+      {
+        "parameter": "baseline_name",
+        "label": "baseline_name",
+        "scope": "其他",
+        "value": "linear regression fitted on the same features.",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "DATA-NOTE.md",
+            "line": 7,
+            "kind": "data_note",
+            "quote": "Baseline: linear regression fitted on the same features."
+          }
+        ],
+        "source_kinds": [
+          "data_note"
+        ]
+      },
+      {
+        "parameter": "batch_size",
+        "label": "批大小",
+        "scope": "训练",
+        "value": "64; 32",
+        "unit": null,
+        "status": "conflict",
+        "conflict_values": {
+          "64": [
+            {
+              "file": "config.yaml",
+              "line": 11,
+              "quote": "train.batch_size: 64",
+              "kind": "config"
+            },
+            {
+              "file": "train.py",
+              "line": 9,
+              "quote": "parser.add_argument(\"--batch-size\", type=int, default=64)",
+              "kind": "code"
+            }
+          ],
+          "32": [
+            {
+              "file": "run.log",
+              "line": 4,
+              "quote": "[run] learning_rate=0.05 batch_size=32",
+              "kind": "log"
+            }
+          ]
+        },
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 11,
+            "kind": "config",
+            "quote": "train.batch_size: 64"
+          },
+          {
+            "file": "run.log",
+            "line": 4,
+            "kind": "log",
+            "quote": "[run] learning_rate=0.05 batch_size=32"
+          },
+          {
+            "file": "train.py",
+            "line": 9,
+            "kind": "code",
+            "quote": "parser.add_argument(\"--batch-size\", type=int, default=64)"
+          }
+        ],
+        "source_kinds": [
+          "code",
+          "config",
+          "log"
+        ]
+      },
+      {
+        "parameter": "budget_condition",
+        "label": "budget_condition",
+        "scope": "其他",
+        "value": "same compute budget",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "DATA-NOTE.md",
+            "line": 8,
+            "kind": "data_note",
+            "quote": "All comparisons use the same compute budget and the same tuning protocol."
+          }
+        ],
+        "source_kinds": [
+          "data_note"
+        ]
+      },
+      {
+        "parameter": "config",
+        "label": "config",
+        "scope": "其他",
+        "value": "config.yaml",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "train.py",
+            "line": 7,
+            "kind": "code",
+            "quote": "parser.add_argument(\"--config\", default=\"config.yaml\")"
+          }
+        ],
+        "source_kinds": [
+          "code"
+        ]
+      },
+      {
+        "parameter": "dataset_name",
+        "label": "数据集",
+        "scope": "数据",
+        "value": "demo-thermal",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 15,
+            "kind": "config",
+            "quote": "data.dataset: demo-thermal-v3"
+          },
+          {
+            "file": "DATA-NOTE.md",
+            "line": 3,
+            "kind": "data_note",
+            "quote": "Dataset: demo-thermal"
+          }
+        ],
+        "source_kinds": [
+          "config",
+          "data_note"
+        ]
+      },
+      {
+        "parameter": "dataset_size",
+        "label": "数据规模",
+        "scope": "数据",
+        "value": "48,000",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "DATA-NOTE.md",
+            "line": 5,
+            "kind": "data_note",
+            "quote": "The release contains 48,000 samples collected across two seasons."
+          }
+        ],
+        "source_kinds": [
+          "data_note"
+        ]
+      },
+      {
+        "parameter": "dataset_version",
+        "label": "数据集版本",
+        "scope": "数据",
+        "value": "3.1",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "DATA-NOTE.md",
+            "line": 4,
+            "kind": "data_note",
+            "quote": "Version: v3.1"
+          }
+        ],
+        "source_kinds": [
+          "data_note"
+        ]
+      },
+      {
+        "parameter": "epochs",
+        "label": "训练轮数",
+        "scope": "训练",
+        "value": "30",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 12,
+            "kind": "config",
+            "quote": "train.num_epochs: 30"
+          },
+          {
+            "file": "run.log",
+            "line": 5,
+            "kind": "log",
+            "quote": "[run] epoch 1/30 loss=0.812"
+          },
+          {
+            "file": "run.log",
+            "line": 6,
+            "kind": "log",
+            "quote": "[run] epoch 30/30 loss=0.104"
+          }
+        ],
+        "source_kinds": [
+          "config",
+          "log"
+        ]
+      },
+      {
+        "parameter": "experiment.name",
+        "label": "experiment.name",
+        "scope": "其他",
+        "value": "demo-kappa-regression",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 3,
+            "kind": "config",
+            "quote": "experiment.name: demo-kappa-regression"
+          }
+        ],
+        "source_kinds": [
+          "config"
+        ]
+      },
+      {
+        "parameter": "hardware",
+        "label": "硬件",
+        "scope": "环境",
+        "value": "A100",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "run.log",
+            "line": 2,
+            "kind": "log",
+            "quote": "[run] device A100"
+          }
+        ],
+        "source_kinds": [
+          "log"
+        ]
+      },
+      {
+        "parameter": "learning_rate",
+        "label": "学习率",
+        "scope": "训练",
+        "value": "0.05",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 10,
+            "kind": "config",
+            "quote": "train.learning_rate: 0.05"
+          },
+          {
+            "file": "run.log",
+            "line": 4,
+            "kind": "log",
+            "quote": "[run] learning_rate=0.05 batch_size=32"
+          }
+        ],
+        "source_kinds": [
+          "config",
+          "log"
+        ]
+      },
+      {
+        "parameter": "metric.accuracy",
+        "label": "metric.accuracy",
+        "scope": "其他",
+        "value": "0.913",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "run.log",
+            "line": 7,
+            "kind": "log",
+            "quote": "[eval] accuracy=0.913 f1=0.904"
+          }
+        ],
+        "source_kinds": [
+          "log"
+        ]
+      },
+      {
+        "parameter": "metric.f1",
+        "label": "metric.f1",
+        "scope": "其他",
+        "value": "0.904",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "run.log",
+            "line": 7,
+            "kind": "log",
+            "quote": "[eval] accuracy=0.913 f1=0.904"
+          }
+        ],
+        "source_kinds": [
+          "log"
+        ]
+      },
+      {
+        "parameter": "metric.loss",
+        "label": "metric.loss",
+        "scope": "其他",
+        "value": "0.812; 0.104",
+        "unit": null,
+        "status": "observed",
+        "sources": [
+          {
+            "file": "run.log",
+            "line": 5,
+            "kind": "log",
+            "quote": "[run] epoch 1/30 loss=0.812"
+          },
+          {
+            "file": "run.log",
+            "line": 6,
+            "kind": "log",
+            "quote": "[run] epoch 30/30 loss=0.104"
+          }
+        ],
+        "source_kinds": [
+          "log"
+        ]
+      },
+      {
+        "parameter": "model.max_depth",
+        "label": "model.max_depth",
+        "scope": "其他",
+        "value": "6",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 8,
+            "kind": "config",
+            "quote": "model.max_depth: 6"
+          }
+        ],
+        "source_kinds": [
+          "config"
+        ]
+      },
+      {
+        "parameter": "model.n_estimators",
+        "label": "model.n_estimators",
+        "scope": "其他",
+        "value": "400",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 7,
+            "kind": "config",
+            "quote": "model.n_estimators: 400"
+          }
+        ],
+        "source_kinds": [
+          "config"
+        ]
+      },
+      {
+        "parameter": "model.name",
+        "label": "model.name",
+        "scope": "其他",
+        "value": "gradient_boosting",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 6,
+            "kind": "config",
+            "quote": "model.name: gradient_boosting"
+          }
+        ],
+        "source_kinds": [
+          "config"
+        ]
+      },
+      {
+        "parameter": "optimizer",
+        "label": "优化器",
+        "scope": "训练",
+        "value": "adamw",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 13,
+            "kind": "config",
+            "quote": "train.optimizer: adamw"
+          }
+        ],
+        "source_kinds": [
+          "config"
+        ]
+      },
+      {
+        "parameter": "random_seed",
+        "label": "随机种子",
+        "scope": "环境",
+        "value": "20260501",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 4,
+            "kind": "config",
+            "quote": "experiment.seed: 20260501"
+          },
+          {
+            "file": "run.log",
+            "line": 3,
+            "kind": "log",
+            "quote": "[run] random_seed=20260501"
+          },
+          {
+            "file": "train.py",
+            "line": 8,
+            "kind": "code",
+            "quote": "parser.add_argument(\"--seed\", type=int, default=20260501)"
+          }
+        ],
+        "source_kinds": [
+          "code",
+          "config",
+          "log"
+        ]
+      },
+      {
+        "parameter": "repeats",
+        "label": "重复次数",
+        "scope": "评测",
+        "value": "3",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "run.log",
+            "line": 8,
+            "kind": "log",
+            "quote": "[run] repeats=3 total_time=2.5 h"
+          }
+        ],
+        "source_kinds": [
+          "log"
+        ]
+      },
+      {
+        "parameter": "run_command",
+        "label": "run_command",
+        "scope": "其他",
+        "value": "train.py",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "DATA-NOTE.md",
+            "line": 9,
+            "kind": "data_note",
+            "quote": "Run command: python train.py --config config.yaml"
+          }
+        ],
+        "source_kinds": [
+          "data_note"
+        ]
+      },
+      {
+        "parameter": "split_ratio",
+        "label": "划分比例",
+        "scope": "数据",
+        "value": "70/15/15",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "config.yaml",
+            "line": 16,
+            "kind": "config",
+            "quote": "data.split: 70/15/15"
+          },
+          {
+            "file": "DATA-NOTE.md",
+            "line": 6,
+            "kind": "data_note",
+            "quote": "Split: 70/15/15 (train/validation/test), stratified by season."
+          }
+        ],
+        "source_kinds": [
+          "config",
+          "data_note"
+        ]
+      },
+      {
+        "parameter": "version.cuda",
+        "label": "version.cuda",
+        "scope": "其他",
+        "value": "12.1",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "run.log",
+            "line": 1,
+            "kind": "log",
+            "quote": "[run] torch 2.4.1 cuda 12.1 python 3.12.4"
+          }
+        ],
+        "source_kinds": [
+          "log"
+        ]
+      },
+      {
+        "parameter": "version.python",
+        "label": "version.python",
+        "scope": "其他",
+        "value": "3.12.4",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "run.log",
+            "line": 1,
+            "kind": "log",
+            "quote": "[run] torch 2.4.1 cuda 12.1 python 3.12.4"
+          }
+        ],
+        "source_kinds": [
+          "log"
+        ]
+      },
+      {
+        "parameter": "version.torch",
+        "label": "version.torch",
+        "scope": "其他",
+        "value": "2.4.1",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "run.log",
+            "line": 1,
+            "kind": "log",
+            "quote": "[run] torch 2.4.1 cuda 12.1 python 3.12.4"
+          }
+        ],
+        "source_kinds": [
+          "log"
+        ]
+      },
+      {
+        "parameter": "wall_time",
+        "label": "运行时长",
+        "scope": "环境",
+        "value": "2.5 h",
+        "unit": null,
+        "status": "single",
+        "sources": [
+          {
+            "file": "run.log",
+            "line": 8,
+            "kind": "log",
+            "quote": "[run] repeats=3 total_time=2.5 h"
+          }
+        ],
+        "source_kinds": [
+          "log"
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "group": "reproducibility",
+        "group_label": "可复现性与限制",
+        "element": "limitations",
+        "element_label": "限制条件",
+        "question": "方法在什么条件下失效，适用范围到哪里？",
+        "why": "材料中没有任何配置、日志、代码或数据说明提供该要素；正文不会代为编造，需作者补充或确认"
+      },
+      {
+        "group": "conflict",
+        "group_label": "材料冲突",
+        "element": "batch_size",
+        "element_label": "batch_size",
+        "question": "batch_size 在不同材料中取值不同，应以哪一个为准？（64 / 32）",
+        "why": "同一参数在配置/日志/代码中出现不一致取值；正文同时报出两处，需作者定夺"
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "c001",
+        "text": "实验在 A100 上完成，随机种子取 20260501，每组设置重复 3 次，cuda 版本为 12.1，python 版本为 3.12.4，torch 版本为 2.4.1〔run.log:2〕〔config.yaml:4〕〔run.log:3〕〔train.py:8〕〔run.log:8〕〔run.log:1〕。",
+        "facts": [
+          {
+            "parameter": "hardware",
+            "value": "A100",
+            "sources": [
+              {
+                "file": "run.log",
+                "line": 2
+              }
+            ]
+          },
+          {
+            "parameter": "random_seed",
+            "value": "20260501",
+            "sources": [
+              {
+                "file": "config.yaml",
+                "line": 4
+              },
+              {
+                "file": "run.log",
+                "line": 3
+              },
+              {
+                "file": "train.py",
+                "line": 8
+              }
+            ]
+          },
+          {
+            "parameter": "repeats",
+            "value": "3",
+            "sources": [
+              {
+                "file": "run.log",
+                "line": 8
+              }
+            ]
+          },
+          {
+            "parameter": "version.cuda",
+            "value": "12.1",
+            "sources": [
+              {
+                "file": "run.log",
+                "line": 1
+              }
+            ]
+          },
+          {
+            "parameter": "version.python",
+            "value": "3.12.4",
+            "sources": [
+              {
+                "file": "run.log",
+                "line": 1
+              }
+            ]
+          },
+          {
+            "parameter": "version.torch",
+            "value": "2.4.1",
+            "sources": [
+              {
+                "file": "run.log",
+                "line": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "claim_id": "c002",
+        "text": "实验使用 demo-thermal 数据集，版本为 3.1，48,000 个样本，按 70/15/15 划分〔config.yaml:15〕〔DATA-NOTE.md:3〕〔DATA-NOTE.md:4〕〔DATA-NOTE.md:5〕〔config.yaml:16〕〔DATA-NOTE.md:6〕。",
+        "facts": [
+          {
+            "parameter": "dataset_name",
+            "value": "demo-thermal",
+            "sources": [
+              {
+                "file": "config.yaml",
+                "line": 15
+              },
+              {
+                "file": "DATA-NOTE.md",
+                "line": 3
+              }
+            ]
+          },
+          {
+            "parameter": "dataset_version",
+            "value": "3.1",
+            "sources": [
+              {
+                "file": "DATA-NOTE.md",
+                "line": 4
+              }
+            ]
+          },
+          {
+            "parameter": "dataset_size",
+            "value": "48,000",
+            "sources": [
+              {
+                "file": "DATA-NOTE.md",
+                "line": 5
+              }
+            ]
+          },
+          {
+            "parameter": "split_ratio",
+            "value": "70/15/15",
+            "sources": [
+              {
+                "file": "config.yaml",
+                "line": 16
+              },
+              {
+                "file": "DATA-NOTE.md",
+                "line": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "claim_id": "c003",
+        "text": "批大小在材料中出现了不一致的取值：`64`（〔config.yaml:11〕、〔train.py:9〕）；`32`（〔run.log:4〕），此处并列报出，需作者确认采用哪一个。",
+        "facts": [
+          {
+            "parameter": "batch_size",
+            "value": "64; 32",
+            "sources": [
+              {
+                "file": "config.yaml",
+                "line": 11
+              },
+              {
+                "file": "run.log",
+                "line": 4
+              },
+              {
+                "file": "train.py",
+                "line": 9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "claim_id": "c004",
+        "text": "训练设置为：优化器 adamw，学习率 0.05，训练 30 轮〔config.yaml:13〕〔config.yaml:10〕〔run.log:4〕〔config.yaml:12〕〔run.log:5〕〔run.log:6〕。",
+        "facts": [
+          {
+            "parameter": "optimizer",
+            "value": "adamw",
+            "sources": [
+              {
+                "file": "config.yaml",
+                "line": 13
+              }
+            ]
+          },
+          {
+            "parameter": "learning_rate",
+            "value": "0.05",
+            "sources": [
+              {
+                "file": "config.yaml",
+                "line": 10
+              },
+              {
+                "file": "run.log",
+                "line": 4
+              }
+            ]
+          },
+          {
+            "parameter": "epochs",
+            "value": "30",
+            "sources": [
+              {
+                "file": "config.yaml",
+                "line": 12
+              },
+              {
+                "file": "run.log",
+                "line": 5
+              },
+              {
+                "file": "run.log",
+                "line": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "claim_id": "c005",
+        "text": "对照基线为 linear regression fitted on the same features.，对照条件为 same compute budget，评价指标为 0.913〔DATA-NOTE.md:7〕〔DATA-NOTE.md:8〕〔run.log:7〕。",
+        "facts": [
+          {
+            "parameter": "baseline_name",
+            "value": "linear regression fitted on the same features.",
+            "sources": [
+              {
+                "file": "DATA-NOTE.md",
+                "line": 7
+              }
+            ]
+          },
+          {
+            "parameter": "budget_condition",
+            "value": "same compute budget",
+            "sources": [
+              {
+                "file": "DATA-NOTE.md",
+                "line": 8
+              }
+            ]
+          },
+          {
+            "parameter": "metric.accuracy",
+            "value": "0.913",
+            "sources": [
+              {
+                "file": "run.log",
+                "line": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "claim_id": "c006",
+        "text": "复现入口命令为 `train.py`〔DATA-NOTE.md:9〕。",
+        "facts": [
+          {
+            "parameter": "run_command",
+            "value": "train.py",
+            "sources": [
+              {
+                "file": "DATA-NOTE.md",
+                "line": 9
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "verification": {
+      "status": "pass",
+      "numbers_checked": 38,
+      "citations_checked": 25,
+      "claim_count": 6,
+      "errors": [],
+      "warnings": [],
+      "counts": {
+        "errors": 0,
+        "by_kind": {},
+        "warnings": 0
+      }
+    }
+  },
+  "evidence": {
+    "convention": "every value in the section carries 〔file:line〕 pointing at the material it came from",
+    "claims": 6,
+    "numbers_checked": 38,
+    "citations_checked": 25,
+    "materials_read": 6,
+    "facts_harvested": 36
+  },
+  "uncertainty": [
+    {
+      "kind": "unreported_elements",
+      "detail": "2 required element(s) are not reported by the materials; each is listed in gaps.json with a question for the author",
+      "elements": [
+        "limitations",
+        "batch_size"
+      ]
+    },
+    {
+      "kind": "material_conflict",
+      "detail": "batch_size disagrees across materials: 64 / 32"
+    }
+  ],
+  "unresolved_fields": [],
+  "quality": {
+    "facts": 36,
+    "parameters": 26,
+    "conflicts": 1,
+    "element_coverage": 0.952,
+    "gaps": 2,
+    "claims": 6,
+    "verification_status": "pass"
+  },
+  "artifacts": {
+    "section_markdown": "section.md",
+    "params_markdown": "params.md",
+    "params_csv": "params.csv",
+    "claims": "claims.json",
+    "gaps": "gaps.json",
+    "verification": "verification.json"
+  },
+  "run": {
+    "command": "python src/run_case.py --input <case> --output <out>",
+    "seconds": 0.02
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic material bundle generated by examples/make_demo_materials.py; not an official case result"
+}

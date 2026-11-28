@@ -1,0 +1,2 @@
+# No third-party dependencies: this skill uses only the Python standard library.
+# Python 3.10 or newer.

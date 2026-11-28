@@ -1,0 +1,96 @@
+# Resource entry point for the mwrite skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: mwrite
+version: 1.0.0
+summary: >-
+  Write a Methods and Experiments section from experimental materials — configs,
+  run logs, training code and data notes — so every value in the prose traces to a
+  file and line. Disagreements between materials are reported rather than resolved,
+  missing elements become questions for the author, and a verifier proves no number
+  in the draft is invented.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the experimental materials (default /input)"
+    output: "output directory (default /app/output)"
+    materials: "extra material directories"
+    title: "heading for the drafted section"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  packages: []
+  standard_library_only: true
+  note: >-
+    No third-party packages. A YAML subset parser is included so a config does not
+    require PyYAML; nothing is installed at run time.
+
+conventions:
+  evidence: "every value in the draft is followed by 〔file:line〕 pointing at the material it came from"
+  conflicts: >-
+    a parameter that disagrees across materials is reported with both values and
+    both source locations; the draft never picks one silently
+  gaps: "an element the materials do not report becomes a specific question for the author, not a default"
+  task_files: "case.json / task.md are recognised and skipped: they define the task, they are not materials"
+
+element_groups:
+  steps: [data_preparation, training_procedure, evaluation_procedure]
+  setup: [hardware, software_version, random_seed, repeats]
+  parameters: [learning_rate, batch_size, epochs, optimizer]
+  data: [dataset_name, dataset_version, dataset_size, split_ratio]
+  baselines: [baseline_name, baseline_budget, metric]
+  reproducibility: [run_command, environment, limitations]
+
+sources_recognised:
+  config: ["*.yaml", "*.yml", "*.json", "*.toml", "*.ini", "*.cfg"]
+  log: ["*.log", "*.out", "text files that look like run logs"]
+  code: ["*.py", "*.sh", "*.bash"]
+  data_note: ["*.md", "*.txt"]
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "harvest -> parameters -> coverage/gaps -> draft -> verify -> export"
+  - path: ../src/harvest.py
+    kind: module
+    description: "fact harvesting from config/log/code/data notes, with file, line and quote; YAML subset parser"
+  - path: ../src/params.py
+    kind: module
+    description: "parameter table with source locations, conflict detection and base/qualified name handling"
+  - path: ../src/elements.py
+    kind: module
+    description: "six-group coverage and the questions implied by missing elements"
+  - path: ../src/draft.py
+    kind: module
+    description: "composes the section from harvested facts only, with per-sentence claim mapping"
+  - path: ../src/verify.py
+    kind: module
+    description: "invented-number, citation-resolution and unreported-conflict checks"
+  - path: ../examples/make_demo_materials.py
+    kind: example
+    description: "generates the synthetic material bundle (config, code, log, data note) — no binary shipped"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json showing how output_contract is declared"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean draft must verify; invented number, bad citation and hidden conflict must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+limits:
+  - "Rule-based, high precision: unusual log formats or prose-only facts are missed rather than guessed."
+  - "The YAML reader covers flat and one-level nested configs; deeper structures yield fewer facts, not errors."
+  - "Section prose is deliberately checklist-like: checkability is traded against flow."
+  - "Values are compared numerically and verbatim; semantically equivalent but differently spelled options may be reported as a conflict."

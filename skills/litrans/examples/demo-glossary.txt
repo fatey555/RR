@@ -1,0 +1,14 @@
+# Terminology locked for the demo document (source<TAB>target<TAB>note)
+# The enforcement step checks every unit whose source contains the term and
+# fails the unit if the locked target is missing from the translation.
+thin-film superconductors	薄膜超导体	标题与正文统一
+critical temperature	临界温度	缩写 Tc 保留原样
+transition temperature	转变温度	与 critical temperature 区分
+thickness	厚度	
+substrate	衬底	
+sapphire	蓝宝石	
+four-probe	四探针	测量装置名称
+magnetometry	磁强计测量	
+nanometre	纳米	单位量级保持
+cyclic loading	循环加载	
+fitted parameters	拟合参数	表格与正文统一

@@ -1,0 +1,5 @@
+# Required: text layer, bbox, font ids, table finder, page rendering
+pymupdf>=1.23
+# Optional: OCR fallback for pages with no text layer. The parser reports a
+# warning and continues when this is absent.
+rapidocr-onnxruntime>=1.3

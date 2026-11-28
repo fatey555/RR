@@ -1,0 +1,945 @@
+{
+  "case_id": "demo-nanopublications",
+  "status": "ok",
+  "source": {
+    "title": "Thickness-dependent thermal conductivity in niobium thin films",
+    "authors": [
+      "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+    ],
+    "year": 2026,
+    "doi": "10.5555/demo.np.2026",
+    "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+    "version": "v1",
+    "file": "demo-paper.pdf"
+  },
+  "outputs": {
+    "nanopublications": [
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19",
+        "claim": {
+          "text": "Thickness controls the thermal conductivity of niobium films below 30 nm.",
+          "subject": "Thickness controls the thermal conductivity of niobium films below",
+          "predicate": "affects",
+          "predicate_label": "影响/决定",
+          "object": "thermal conductivity of niobium films below 30 nm",
+          "conditions": [
+            "below 30 nm"
+          ],
+          "quantities": [
+            {
+              "value": "30",
+              "unit": "nm"
+            }
+          ],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "Thickness controls the thermal conductivity of niobium films below 30 nm.",
+          "section": "Abstract",
+          "page": 1,
+          "bbox": [
+            64.0,
+            175.0,
+            496.7,
+            202.6
+          ],
+          "char_start": 0,
+          "char_end": 73,
+          "evidence_type": "direct",
+          "rule": "relation:affects"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b",
+        "claim": {
+          "text": "We ask whether film thickness alone sets the thermal conductivity of niobium.",
+          "subject": "ask whether film thickness alone sets the thermal",
+          "predicate": "affects",
+          "predicate_label": "影响/决定",
+          "object": "thermal conductivity of niobium",
+          "conditions": [],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "We ask whether film thickness alone sets the thermal conductivity of niobium.",
+          "section": "Introduction",
+          "page": 1,
+          "bbox": [
+            64.0,
+            239.8,
+            523.1,
+            267.4
+          ],
+          "char_start": 0,
+          "char_end": 77,
+          "evidence_type": "direct",
+          "rule": "relation:affects"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb",
+        "claim": {
+          "text": "Thermal conductivity is defined as the heat flux per unit temperature gradient.",
+          "subject": "Thermal conductivity is defined as the heat flux",
+          "predicate": "is_defined_as",
+          "predicate_label": "定义为",
+          "object": "heat flux per unit temperature gradient",
+          "conditions": [],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "Thermal conductivity is defined as the heat flux per unit temperature gradient.",
+          "section": "Method",
+          "page": 1,
+          "bbox": [
+            64.0,
+            304.6,
+            494.5,
+            332.2
+          ],
+          "char_start": 0,
+          "char_end": 79,
+          "evidence_type": "direct",
+          "rule": "relation:is_defined_as"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a",
+        "claim": {
+          "text": "We collected 48 niobium films deposited on sapphire.",
+          "subject": "collected",
+          "predicate": "collected",
+          "predicate_label": "采集/构建",
+          "object": "48 niobium films deposited on sapphire",
+          "conditions": [],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "We collected 48 niobium films deposited on sapphire.",
+          "section": "Experiments",
+          "page": 1,
+          "bbox": [
+            64.0,
+            396.7,
+            497.3,
+            424.3
+          ],
+          "char_start": 0,
+          "char_end": 52,
+          "evidence_type": "direct",
+          "rule": "relation:collected"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98",
+        "claim": {
+          "text": "The dataset is split into 32 calibration samples and 16 validation samples.",
+          "subject": "dataset is split into",
+          "predicate": "split_into",
+          "predicate_label": "划分为",
+          "object": "32 calibration samples and 16 validation samples",
+          "conditions": [],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "The dataset is split into 32 calibration samples and 16 validation samples.",
+          "section": "Experiments",
+          "page": 1,
+          "bbox": [
+            64.0,
+            396.7,
+            497.3,
+            424.3
+          ],
+          "char_start": 0,
+          "char_end": 75,
+          "evidence_type": "direct",
+          "rule": "relation:split_into"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd",
+        "claim": {
+          "text": "All samples were measured at 300 K under vacuum.",
+          "subject": "All samples were measured at",
+          "predicate": "measured_at",
+          "predicate_label": "测量条件",
+          "object": "300 K under vacuum",
+          "conditions": [
+            "at 300 K under vacuum"
+          ],
+          "quantities": [
+            {
+              "value": "300",
+              "unit": "K"
+            }
+          ],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "All samples were measured at 300 K under vacuum.",
+          "section": "Experiments",
+          "page": 1,
+          "bbox": [
+            64.0,
+            437.6,
+            510.9,
+            450.9
+          ],
+          "char_start": 0,
+          "char_end": 48,
+          "evidence_type": "direct",
+          "rule": "relation:measured_at"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3",
+        "claim": {
+          "text": "The trend holds provided that the interface remains abrupt.",
+          "subject": "trend holds provided that the interface remains abrupt",
+          "predicate": "applies_to",
+          "predicate_label": "适用于",
+          "object": "that the interface remains abrupt",
+          "conditions": [
+            "provided that"
+          ],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "The trend holds provided that the interface remains abrupt.",
+          "section": "Experiments",
+          "page": 1,
+          "bbox": [
+            64.0,
+            437.6,
+            510.9,
+            450.9
+          ],
+          "char_start": 0,
+          "char_end": 59,
+          "evidence_type": "direct",
+          "rule": "relation:applies_to"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550",
+        "claim": {
+          "text": "The dataset consists of films across two substrate types.",
+          "subject": "dataset consists of films across two substrate types",
+          "predicate": "split_into",
+          "predicate_label": "划分为",
+          "object": "films across two substrate types",
+          "conditions": [],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "The dataset consists of films across two substrate types.",
+          "section": "Experiments",
+          "page": 1,
+          "bbox": [
+            64.0,
+            464.9,
+            490.3,
+            478.2
+          ],
+          "char_start": 0,
+          "char_end": 57,
+          "evidence_type": "direct",
+          "rule": "relation:split_into"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e",
+        "claim": {
+          "text": "Conductivity decreases with thickness below 30 nm in our samples.",
+          "subject": "Conductivity decreases with thickness below",
+          "predicate": "decreases_with",
+          "predicate_label": "随…减少",
+          "object": "thickness below 30 nm in our samples",
+          "conditions": [
+            "below 30 nm in our samples"
+          ],
+          "quantities": [
+            {
+              "value": "30",
+              "unit": "nm"
+            }
+          ],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "Conductivity decreases with thickness below 30 nm in our samples.",
+          "section": "Results",
+          "page": 1,
+          "bbox": [
+            64.0,
+            516.2,
+            526.7,
+            543.7
+          ],
+          "char_start": 0,
+          "char_end": 65,
+          "evidence_type": "direct",
+          "rule": "relation:decreases_with"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490",
+        "claim": {
+          "text": "The conductivity falls from 92 W to 61 W over that range.",
+          "subject": "conductivity falls from",
+          "predicate": "decreases_with",
+          "predicate_label": "随…减少",
+          "object": "from 92 W to 61 W over that range",
+          "conditions": [],
+          "quantities": [
+            {
+              "value": "92",
+              "unit": "W"
+            },
+            {
+              "value": "61",
+              "unit": "W"
+            }
+          ],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "The conductivity falls from 92 W to 61 W over that range.",
+          "section": "Results",
+          "page": 1,
+          "bbox": [
+            64.0,
+            516.2,
+            526.7,
+            543.7
+          ],
+          "char_start": 0,
+          "char_end": 57,
+          "evidence_type": "direct",
+          "rule": "relation:decreases_with"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a",
+        "claim": {
+          "text": "Samples on silicon are consistent with the sapphire trend within 3 %.",
+          "subject": "Samples on silicon are consistent with the sapphire trend",
+          "predicate": "consistent_with",
+          "predicate_label": "与…一致",
+          "object": "sapphire trend within 3 %",
+          "conditions": [],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "Samples on silicon are consistent with the sapphire trend within 3 %.",
+          "section": "Results",
+          "page": 1,
+          "bbox": [
+            64.0,
+            557.0,
+            340.1,
+            570.3
+          ],
+          "char_start": 0,
+          "char_end": 69,
+          "evidence_type": "direct",
+          "rule": "relation:consistent_with"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3",
+        "claim": {
+          "text": "Conductivity increases with temperature above 300 K in our samples.",
+          "subject": "Conductivity increases with temperature above",
+          "predicate": "increases_with",
+          "predicate_label": "随…增加",
+          "object": "temperature above 300 K in our samples",
+          "conditions": [
+            "above 300 K in our samples"
+          ],
+          "quantities": [
+            {
+              "value": "300",
+              "unit": "K"
+            }
+          ],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "Conductivity increases with temperature above 300 K in our samples.",
+          "section": "Results",
+          "page": 1,
+          "bbox": [
+            64.0,
+            584.3,
+            530.9,
+            611.9
+          ],
+          "char_start": 0,
+          "char_end": 67,
+          "evidence_type": "direct",
+          "rule": "relation:increases_with"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762",
+        "claim": {
+          "text": "Thin films show lower conductivity than thick films in our measurements.",
+          "subject": "Thin films show lower conductivity than thick",
+          "predicate": "decreases_with",
+          "predicate_label": "随…减少",
+          "object": "conductivity than thick films in our measurements",
+          "conditions": [],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "Thin films show lower conductivity than thick films in our measurements.",
+          "section": "Results",
+          "page": 1,
+          "bbox": [
+            64.0,
+            584.3,
+            530.9,
+            611.9
+          ],
+          "char_start": 0,
+          "char_end": 72,
+          "evidence_type": "direct",
+          "rule": "relation:decreases_with"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7",
+        "claim": {
+          "text": "Our trend contradicts the earlier report of a constant conductivity.",
+          "subject": "trend contradicts the earlier report of a constant conductivity",
+          "predicate": "contradicts",
+          "predicate_label": "与…矛盾",
+          "object": "earlier report of a constant conductivity",
+          "conditions": [],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "Our trend contradicts the earlier report of a constant conductivity.",
+          "section": "Discussion",
+          "page": 1,
+          "bbox": [
+            64.0,
+            649.1,
+            500.0,
+            676.7
+          ],
+          "char_start": 0,
+          "char_end": 68,
+          "evidence_type": "direct",
+          "rule": "relation:contradicts"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e",
+        "claim": {
+          "text": "The difference is consistent with boundary scattering at the interface.",
+          "subject": "difference is consistent with boundary scattering at the interface",
+          "predicate": "consistent_with",
+          "predicate_label": "与…一致",
+          "object": "boundary scattering at the interface",
+          "conditions": [],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "The difference is consistent with boundary scattering at the interface.",
+          "section": "Discussion",
+          "page": 1,
+          "bbox": [
+            64.0,
+            649.1,
+            500.0,
+            676.7
+          ],
+          "char_start": 0,
+          "char_end": 71,
+          "evidence_type": "direct",
+          "rule": "relation:consistent_with"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f",
+        "claim": {
+          "text": "The boundary scattering model governs the observed slope in our samples.",
+          "subject": "boundary scattering model governs the observed slope in our",
+          "predicate": "reports_value",
+          "predicate_label": "报告数值",
+          "object": "slope in our samples",
+          "conditions": [],
+          "quantities": [],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "The boundary scattering model governs the observed slope in our samples.",
+          "section": "Discussion",
+          "page": 1,
+          "bbox": [
+            64.0,
+            689.9,
+            363.1,
+            703.2
+          ],
+          "char_start": 0,
+          "char_end": 72,
+          "evidence_type": "direct",
+          "rule": "relation:reports_value"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7",
+        "claim": {
+          "text": "The conclusion does not apply to films thinner than 5 nm.",
+          "subject": "conclusion does not apply to films thinner",
+          "predicate": "does_not_apply_to",
+          "predicate_label": "不适用于",
+          "object": "films thinner than 5 nm",
+          "conditions": [],
+          "quantities": [
+            {
+              "value": "5",
+              "unit": "nm"
+            }
+          ],
+          "polarity": "negative"
+        },
+        "evidence": {
+          "quote": "The conclusion does not apply to films thinner than 5 nm.",
+          "section": "Limitations",
+          "page": 2,
+          "bbox": [
+            64.0,
+            81.0,
+            509.8,
+            94.3
+          ],
+          "char_start": 0,
+          "char_end": 57,
+          "evidence_type": "direct",
+          "rule": "relation:does_not_apply_to"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#pubinfo"
+        }
+      },
+      {
+        "nanopub_id": "https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec",
+        "claim": {
+          "text": "Thickness sets the thermal conductivity of niobium films below 30 nm in our measurements.",
+          "subject": "Thickness sets the thermal conductivity of niobium films below",
+          "predicate": "affects",
+          "predicate_label": "影响/决定",
+          "object": "thermal conductivity of niobium films below 30 nm in our measurements",
+          "conditions": [
+            "below 30 nm in our measurem"
+          ],
+          "quantities": [
+            {
+              "value": "30",
+              "unit": "nm"
+            }
+          ],
+          "polarity": "positive"
+        },
+        "evidence": {
+          "quote": "Thickness sets the thermal conductivity of niobium films below 30 nm in our measurements.",
+          "section": "Conclusion",
+          "page": 2,
+          "bbox": [
+            64.0,
+            132.3,
+            529.0,
+            159.9
+          ],
+          "char_start": 0,
+          "char_end": 89,
+          "evidence_type": "direct",
+          "rule": "relation:affects"
+        },
+        "source": {
+          "title": "Thickness-dependent thermal conductivity in niobium thin films",
+          "authors": [
+            "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+          ],
+          "year": 2026,
+          "doi": "10.5555/demo.np.2026",
+          "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+          "version": "v1"
+        },
+        "created": "2026-11-28T13:31:35Z",
+        "graphs": {
+          "head": "https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#head",
+          "assertion": "https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion",
+          "provenance": "https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance",
+          "pubinfo": "https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#pubinfo"
+        }
+      }
+    ],
+    "nquads": "<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> .\n<https://w3id.org/nanopub-lite/activity/extraction> <http://www.w3.org/ns/prov#used> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> .\n<https://w3id.org/nanopub-lite/entity/all-samples-were-measured-at> <https://w3id.org/nanopub-lite/vocab#measured_at> \"300 K under vacuum\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> .\n<https://w3id.org/nanopub-lite/entity/ask-whether-film-thickness-alone-sets-the-therma> <https://w3id.org/nanopub-lite/vocab#affects> \"thermal conductivity of niobium\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> .\n<https://w3id.org/nanopub-lite/entity/boundary-scattering-model-governs-the-observed-s> <https://w3id.org/nanopub-lite/vocab#reports_value> \"slope in our samples\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> .\n<https://w3id.org/nanopub-lite/entity/collected> <https://w3id.org/nanopub-lite/vocab#collected> \"48 niobium films deposited on sapphire\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> .\n<https://w3id.org/nanopub-lite/entity/conclusion-does-not-apply-to-films-thinner> <https://w3id.org/nanopub-lite/vocab#does_not_apply_to> \"films thinner than 5 nm\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> .\n<https://w3id.org/nanopub-lite/entity/conductivity-decreases-with-thickness-below> <https://w3id.org/nanopub-lite/vocab#decreases_with> \"thickness below 30 nm in our samples\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> .\n<https://w3id.org/nanopub-lite/entity/conductivity-falls-from> <https://w3id.org/nanopub-lite/vocab#decreases_with> \"from 92 W to 61 W over that range\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> .\n<https://w3id.org/nanopub-lite/entity/conductivity-increases-with-temperature-above> <https://w3id.org/nanopub-lite/vocab#increases_with> \"temperature above 300 K in our samples\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> .\n<https://w3id.org/nanopub-lite/entity/dataset-consists-of-films-across-two-substrate-t> <https://w3id.org/nanopub-lite/vocab#split_into> \"films across two substrate types\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> .\n<https://w3id.org/nanopub-lite/entity/dataset-is-split-into> <https://w3id.org/nanopub-lite/vocab#split_into> \"32 calibration samples and 16 validation samples\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> .\n<https://w3id.org/nanopub-lite/entity/difference-is-consistent-with-boundary-scatterin> <https://w3id.org/nanopub-lite/vocab#consistent_with> \"boundary scattering at the interface\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> .\n<https://w3id.org/nanopub-lite/entity/samples-on-silicon-are-consistent-with-the-sapph> <https://w3id.org/nanopub-lite/vocab#consistent_with> \"sapphire trend within 3 %\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> .\n<https://w3id.org/nanopub-lite/entity/thermal-conductivity-is-defined-as-the-heat-flux> <https://w3id.org/nanopub-lite/vocab#is_defined_as> \"heat flux per unit temperature gradient\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> .\n<https://w3id.org/nanopub-lite/entity/thickness-controls-the-thermal-conductivity-of-n> <https://w3id.org/nanopub-lite/vocab#affects> \"thermal conductivity of niobium films below 30 nm\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> .\n<https://w3id.org/nanopub-lite/entity/thickness-sets-the-thermal-conductivity-of-niobi> <https://w3id.org/nanopub-lite/vocab#affects> \"thermal conductivity of niobium films below 30 nm in our measurements\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> .\n<https://w3id.org/nanopub-lite/entity/thin-films-show-lower-conductivity-than-thick> <https://w3id.org/nanopub-lite/vocab#decreases_with> \"conductivity than thick films in our measurements\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> .\n<https://w3id.org/nanopub-lite/entity/trend-contradicts-the-earlier-report-of-a-consta> <https://w3id.org/nanopub-lite/vocab#contradicts> \"earlier report of a constant conductivity\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> .\n<https://w3id.org/nanopub-lite/entity/trend-holds-provided-that-the-interface-remains-> <https://w3id.org/nanopub-lite/vocab#applies_to> \"that the interface remains abrupt\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"Conductivity decreases with thickness below 30 nm in our samples.\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> <https://w3id.org/nanopub-lite/vocab#condition> \"below 30 nm in our samples\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"thickness below 30 nm in our samples\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#decreases_with> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/conductivity-decreases-with-thickness-below> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> <https://w3id.org/nanopub-lite/vocab#quantity> \"30 nm\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#assertion> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#head> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#head> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#pubinfo> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#head> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:decreases_with\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,516.2,526.7,543.7\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-65\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"Conductivity decreases with thickness below 30 nm in our samples.\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Results\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#provenance> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/00f98636dcbef9fb2bedbf1e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"We ask whether film thickness alone sets the thermal conductivity of niobium.\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"thermal conductivity of niobium\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#affects> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/ask-whether-film-thickness-alone-sets-the-therma> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#pubinfo> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#pubinfo> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#assertion> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#head> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#head> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#pubinfo> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#head> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#pubinfo> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#pubinfo> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#pubinfo> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#pubinfo> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:affects\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,239.8,523.1,267.4\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-77\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"We ask whether film thickness alone sets the thermal conductivity of niobium.\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Introduction\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#provenance> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#pubinfo> .\n<https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/022e68bb11a160f86589ef6b#pubinfo> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"The conclusion does not apply to films thinner than 5 nm.\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"films thinner than 5 nm\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#does_not_apply_to> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/conclusion-does-not-apply-to-films-thinner> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"negative\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> <https://w3id.org/nanopub-lite/vocab#quantity> \"5 nm\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#assertion> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#head> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#head> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#pubinfo> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#head> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:does_not_apply_to\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,81.0,509.8,94.3\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-57\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"The conclusion does not apply to films thinner than 5 nm.\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#hasPage> \"2\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Limitations\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#provenance> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/0c96d4a147ad57aa95a0cda7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"Thin films show lower conductivity than thick films in our measurements.\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"conductivity than thick films in our measurements\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#decreases_with> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/thin-films-show-lower-conductivity-than-thick> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#pubinfo> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#pubinfo> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#assertion> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#head> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#head> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#pubinfo> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#head> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#pubinfo> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#pubinfo> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#pubinfo> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#pubinfo> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:decreases_with\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,584.3,530.9,611.9\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-72\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"Thin films show lower conductivity than thick films in our measurements.\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Results\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#provenance> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#pubinfo> .\n<https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/1143e097da2e03b1c6190762#pubinfo> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"Thickness sets the thermal conductivity of niobium films below 30 nm in our measurements.\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> <https://w3id.org/nanopub-lite/vocab#condition> \"below 30 nm in our measurem\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"thermal conductivity of niobium films below 30 nm in our measurements\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#affects> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/thickness-sets-the-thermal-conductivity-of-niobi> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> <https://w3id.org/nanopub-lite/vocab#quantity> \"30 nm\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#pubinfo> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#pubinfo> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#assertion> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#head> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#head> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#pubinfo> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#head> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#pubinfo> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#pubinfo> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#pubinfo> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#pubinfo> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:affects\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,132.3,529.0,159.9\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-89\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"Thickness sets the thermal conductivity of niobium films below 30 nm in our measurements.\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#hasPage> \"2\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Conclusion\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#provenance> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#pubinfo> .\n<https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/220b75a4ff2710db630a70ec#pubinfo> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"The conductivity falls from 92 W to 61 W over that range.\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"from 92 W to 61 W over that range\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#decreases_with> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/conductivity-falls-from> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> <https://w3id.org/nanopub-lite/vocab#quantity> \"61 W\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> <https://w3id.org/nanopub-lite/vocab#quantity> \"92 W\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#pubinfo> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#pubinfo> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#assertion> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#head> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#head> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#pubinfo> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#head> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#pubinfo> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#pubinfo> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#pubinfo> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#pubinfo> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:decreases_with\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,516.2,526.7,543.7\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-57\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"The conductivity falls from 92 W to 61 W over that range.\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Results\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#provenance> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#pubinfo> .\n<https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/25380106462dd216a1a30490#pubinfo> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"We collected 48 niobium films deposited on sapphire.\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"48 niobium films deposited on sapphire\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#collected> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/collected> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#assertion> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#head> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#head> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#pubinfo> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#head> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:collected\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,396.7,497.3,424.3\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-52\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"We collected 48 niobium films deposited on sapphire.\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Experiments\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#provenance> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/3390868d0560efddd5069c9a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"The dataset consists of films across two substrate types.\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"films across two substrate types\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#split_into> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/dataset-consists-of-films-across-two-substrate-t> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#pubinfo> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#pubinfo> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#assertion> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#head> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#head> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#pubinfo> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#head> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#pubinfo> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#pubinfo> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#pubinfo> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#pubinfo> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:split_into\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,464.9,490.3,478.2\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-57\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"The dataset consists of films across two substrate types.\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Experiments\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#provenance> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#pubinfo> .\n<https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/36a6ac5bb71e0aa8d95f2550#pubinfo> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"Thermal conductivity is defined as the heat flux per unit temperature gradient.\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"heat flux per unit temperature gradient\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#is_defined_as> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/thermal-conductivity-is-defined-as-the-heat-flux> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#pubinfo> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#pubinfo> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#assertion> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#head> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#head> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#pubinfo> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#head> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#pubinfo> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#pubinfo> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#pubinfo> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#pubinfo> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:is_defined_as\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,304.6,494.5,332.2\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-79\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"Thermal conductivity is defined as the heat flux per unit temperature gradient.\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Method\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#provenance> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#pubinfo> .\n<https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/5b3dca84311c7cd20e5111eb#pubinfo> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"Thickness controls the thermal conductivity of niobium films below 30 nm.\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> <https://w3id.org/nanopub-lite/vocab#condition> \"below 30 nm\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"thermal conductivity of niobium films below 30 nm\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#affects> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/thickness-controls-the-thermal-conductivity-of-n> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> <https://w3id.org/nanopub-lite/vocab#quantity> \"30 nm\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#pubinfo> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#pubinfo> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#assertion> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#head> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#head> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#pubinfo> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#head> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#pubinfo> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#pubinfo> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#pubinfo> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#pubinfo> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:affects\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,175.0,496.7,202.6\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-73\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"Thickness controls the thermal conductivity of niobium films below 30 nm.\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Abstract\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#provenance> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#pubinfo> .\n<https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/7ecc98b80c625efb2a665b19#pubinfo> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"Our trend contradicts the earlier report of a constant conductivity.\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"earlier report of a constant conductivity\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#contradicts> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/trend-contradicts-the-earlier-report-of-a-consta> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#assertion> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#head> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#head> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#pubinfo> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#head> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:contradicts\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,649.1,500.0,676.7\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-68\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"Our trend contradicts the earlier report of a constant conductivity.\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Discussion\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#provenance> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/82da61d564e9afa009fa07e7#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"The boundary scattering model governs the observed slope in our samples.\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"slope in our samples\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#reports_value> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/boundary-scattering-model-governs-the-observed-s> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#assertion> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#head> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#head> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#pubinfo> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#head> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:reports_value\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,689.9,363.1,703.2\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-72\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"The boundary scattering model governs the observed slope in our samples.\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Discussion\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#provenance> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/a1a2f240ee8ac3bc98fbc46f#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"The trend holds provided that the interface remains abrupt.\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> <https://w3id.org/nanopub-lite/vocab#condition> \"provided that\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"that the interface remains abrupt\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#applies_to> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/trend-holds-provided-that-the-interface-remains-> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#assertion> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#head> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#head> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#pubinfo> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#head> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:applies_to\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,437.6,510.9,450.9\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-59\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"The trend holds provided that the interface remains abrupt.\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Experiments\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#provenance> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/a468d9c5f751aee765b870e3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"Conductivity increases with temperature above 300 K in our samples.\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> <https://w3id.org/nanopub-lite/vocab#condition> \"above 300 K in our samples\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"temperature above 300 K in our samples\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#increases_with> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/conductivity-increases-with-temperature-above> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> <https://w3id.org/nanopub-lite/vocab#quantity> \"300 K\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#assertion> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#head> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#head> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#pubinfo> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#head> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:increases_with\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,584.3,530.9,611.9\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-67\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"Conductivity increases with temperature above 300 K in our samples.\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Results\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#provenance> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/ab226aaebdba01693a0949a3#pubinfo> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"The difference is consistent with boundary scattering at the interface.\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"boundary scattering at the interface\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#consistent_with> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/difference-is-consistent-with-boundary-scatterin> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#assertion> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#head> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#head> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#pubinfo> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#head> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:consistent_with\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,649.1,500.0,676.7\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-71\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"The difference is consistent with boundary scattering at the interface.\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Discussion\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#provenance> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/b873d1ee53b891ba295ac77e#pubinfo> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"All samples were measured at 300 K under vacuum.\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> <https://w3id.org/nanopub-lite/vocab#condition> \"at 300 K under vacuum\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"300 K under vacuum\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#measured_at> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/all-samples-were-measured-at> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> <https://w3id.org/nanopub-lite/vocab#quantity> \"300 K\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#pubinfo> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#pubinfo> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#assertion> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#head> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#head> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#pubinfo> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#head> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#pubinfo> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#pubinfo> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#pubinfo> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#pubinfo> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:measured_at\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,437.6,510.9,450.9\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-48\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"All samples were measured at 300 K under vacuum.\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Experiments\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#provenance> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#pubinfo> .\n<https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/cada5f40856e5cb861ab38dd#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"Samples on silicon are consistent with the sapphire trend within 3 %.\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"sapphire trend within 3 %\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#consistent_with> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/samples-on-silicon-are-consistent-with-the-sapph> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#assertion> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#head> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#head> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#pubinfo> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#head> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:consistent_with\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,557.0,340.1,570.3\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-69\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"Samples on silicon are consistent with the sapphire trend within 3 %.\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Results\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#provenance> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/ec457ee09def65b904be4e2a#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> <https://w3id.org/nanopub-lite/vocab#claimText> \"The dataset is split into 32 calibration samples and 16 validation samples.\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> <https://w3id.org/nanopub-lite/vocab#hasObject> \"32 calibration samples and 16 validation samples\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> <https://w3id.org/nanopub-lite/vocab#hasPredicate> <https://w3id.org/nanopub-lite/vocab#split_into> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> <https://w3id.org/nanopub-lite/vocab#hasSubject> <https://w3id.org/nanopub-lite/entity/dataset-is-split-into> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> <https://w3id.org/nanopub-lite/vocab#polarity> \"positive\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <http://purl.org/dc/terms/issued> \"2026\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <http://purl.org/dc/terms/title> \"Thickness-dependent thermal conductivity in niobium thin films\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <http://www.nanopub.org/nschema#hasAssertion> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#assertion> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#head> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <http://www.nanopub.org/nschema#hasProvenance> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#head> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <http://www.nanopub.org/nschema#hasPublicationInfo> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#pubinfo> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#head> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <http://www.w3.org/ns/prov#generatedAtTime> \"2026-11-28T13:31:35Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <http://www.w3.org/ns/prov#wasAttributedTo> <https://w3id.org/nanopub-lite/agent/nanopub-lite> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/nanopub-lite/paper/17e586f3c377959e> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/nanopub-lite/activity/extraction> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#author> \"Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#doi> \"10.5555/demo.np.2026\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#evidenceType> \"direct\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#extractionRule> \"relation:split_into\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#hasBBox> \"64.0,396.7,497.3,424.3\"^^<http://www.w3.org/2001/XMLSchema#string> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#hasCharSpan> \"0-75\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#hasEvidenceQuote> \"The dataset is split into 32 calibration samples and 16 validation samples.\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#hasPage> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#hasSection> \"Experiments\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#provenance> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#paperSha256> \"17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#pubinfo> .\n<https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98> <https://w3id.org/nanopub-lite/vocab#paperVersion> \"v1\" <https://w3id.org/nanopub-lite/np/ffcddb803b9c0575d76f2e98#pubinfo> .\n",
+    "verification": {
+      "status": "pass",
+      "nanopublications": 18,
+      "atomic": 18,
+      "atomicity_rate": 1.0,
+      "nquad_lines": 500,
+      "errors": [],
+      "warnings": [],
+      "counts": {
+        "errors": 0,
+        "by_kind": {},
+        "warnings": 0
+      }
+    },
+    "source": {
+      "title": "Thickness-dependent thermal conductivity in niobium thin films",
+      "authors": [
+        "Journal of Synthetic Results 12 (2026) 1-4 doi:10.5555/demo.np.2026 Thickness controls the thermal conductivity of niobium films below 30 nm. The measured slope is 12 % per nanometre in our samples. We ask whether film thickness alone sets the thermal conductivity of niobium. This question matters for cryogenic"
+      ],
+      "year": 2026,
+      "doi": "10.5555/demo.np.2026",
+      "sha256": "17e586f3c377959e0c57a4d24bfa83eff40e0f0c70ac7b3ae6a06c9b5621d876",
+      "version": "v1",
+      "file": "demo-paper.pdf"
+    }
+  },
+  "evidence": {
+    "convention": "every nanopublication carries page, bbox and character span for its quote",
+    "nanopublications": 18,
+    "atomic": 18,
+    "nquad_lines": 500
+  },
+  "uncertainty": [],
+  "unresolved_fields": [],
+  "quality": {
+    "nanopublications": 18,
+    "atomicity_rate": 1.0,
+    "nquad_lines": 500,
+    "relationships_used": [
+      "affects",
+      "applies_to",
+      "collected",
+      "consistent_with",
+      "contradicts",
+      "decreases_with",
+      "does_not_apply_to",
+      "increases_with",
+      "is_defined_as",
+      "measured_at",
+      "reports_value",
+      "split_into"
+    ]
+  },
+  "artifacts": {
+    "nquads": "nanopubs.nq",
+    "trig": "nanopubs.trig",
+    "jsonl": "nanopubs.jsonl",
+    "assertions_csv": "assertions.csv",
+    "verification": "verification.json"
+  },
+  "run": {
+    "command": "python src/run_case.py --input <case> --output <out>",
+    "seconds": 0.05
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic paper generated by examples/make_demo_pdf.py; not an official case result"
+}

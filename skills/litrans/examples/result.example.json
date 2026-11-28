@@ -1,0 +1,827 @@
+{
+  "case_id": "demo-synthetic-translation",
+  "status": "ok",
+  "document": {
+    "file": "demo-paper.pdf",
+    "path": "C:\\dsh work\\build\\litrans\\out\\demo-paper.pdf",
+    "sha256": "7c72e7f072a501d507720e99e8b6730bf4d47267a266753b61b3a03c7dc6a2c7",
+    "pages": 2
+  },
+  "outputs": {
+    "title": "Thermal stability of thin-film superconductors under cyclic loading",
+    "translation": [
+      {
+        "unit_id": "u0000",
+        "kind": "title",
+        "page": 1,
+        "bbox": [
+          90.4,
+          64.0,
+          521.6,
+          84.8
+        ],
+        "section": "",
+        "source": "Thermal stability of thin-film superconductors under cyclic loading",
+        "target": "循环加载下薄膜超导体的热稳定性",
+        "target_raw": "循环加载下薄膜超导体的热稳定性",
+        "protected_tokens": [],
+        "sentences": 1,
+        "words": 8,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0001",
+        "kind": "heading",
+        "page": 1,
+        "bbox": [
+          60.0,
+          139.0,
+          99.1,
+          153.6
+        ],
+        "section": "Abstract",
+        "source": "Abstract",
+        "target": "摘要",
+        "target_raw": "摘要",
+        "protected_tokens": [],
+        "sentences": 1,
+        "words": 1,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0002",
+        "kind": "body",
+        "page": 1,
+        "bbox": [
+          60.0,
+          164.0,
+          551.0,
+          186.5
+        ],
+        "section": "Abstract",
+        "source": "We report a reproducible measurement of the transition temperature of thin films as a function of thickness. The data are consistent with a linear shift of 0.42 K per nanometre, in disagreement with [3].",
+        "target": "我们报告了薄膜转变温度随厚度变化的一次可复现测量。数据与每纳米 0.42 K 的线性偏移一致，与 [3] 的结果不一致。",
+        "target_raw": "我们报告了薄膜转变温度随厚度变化的一次可复现测量。数据与每纳米 ⟦UNIT1⟧ 的线性偏移一致，与 ⟦CIT1⟧ 的结果不一致。",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦UNIT1⟧",
+            "kind": "UNIT",
+            "original": "0.42 K"
+          },
+          {
+            "placeholder": "⟦CIT1⟧",
+            "kind": "CIT",
+            "original": "[3]"
+          }
+        ],
+        "sentences": 2,
+        "words": 34,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0003",
+        "kind": "heading",
+        "page": 1,
+        "bbox": [
+          60.0,
+          202.5,
+          130.9,
+          217.8
+        ],
+        "section": "1 Introduction",
+        "source": "1 Introduction",
+        "target": "1 引言",
+        "target_raw": "⟦NUM1⟧ 引言",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦NUM1⟧",
+            "kind": "NUM",
+            "original": "1"
+          }
+        ],
+        "sentences": 1,
+        "words": 2,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0004",
+        "kind": "body",
+        "page": 1,
+        "bbox": [
+          60.0,
+          230.0,
+          543.9,
+          255.7
+        ],
+        "section": "1 Introduction",
+        "source": "Thin-film superconductors are widely used in sensitive magnetometry [12]. The critical temperature Tc of these films is known to depend on thickness and on the substrate, although the mechanism remains debated [3, 7].",
+        "target": "薄膜超导体广泛用于灵敏磁强计测量 [12]。已知这些薄膜的临界温度 Tc 取决于厚度与衬底，尽管其机理仍有争议 [3, 7]。",
+        "target_raw": "薄膜超导体广泛用于灵敏磁强计测量 ⟦CIT1⟧。已知这些薄膜的临界温度 Tc 取决于厚度与衬底，尽管其机理仍有争议 ⟦CIT2⟧。",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦CIT1⟧",
+            "kind": "CIT",
+            "original": "[12]"
+          },
+          {
+            "placeholder": "⟦CIT2⟧",
+            "kind": "CIT",
+            "original": "[3, 7]"
+          }
+        ],
+        "sentences": 2,
+        "words": 33,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0005",
+        "kind": "body",
+        "page": 1,
+        "bbox": [
+          60.0,
+          267.4,
+          498.5,
+          293.1
+        ],
+        "section": "1 Introduction",
+        "source": "Previous work reported a shift of 0.42 K per nanometre for films below 30 nm. That result has not been reproduced independently, and its sign is disputed.",
+        "target": "此前工作报告了厚度低于 30 nm 的薄膜每纳米 0.42 K 的偏移。该结果尚未被独立复现，且其符号存在争议。",
+        "target_raw": "此前工作报告了厚度低于 ⟦UNIT2⟧ 的薄膜每纳米 ⟦UNIT1⟧ 的偏移。该结果尚未被独立复现，且其符号存在争议。",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦UNIT1⟧",
+            "kind": "UNIT",
+            "original": "0.42 K"
+          },
+          {
+            "placeholder": "⟦UNIT2⟧",
+            "kind": "UNIT",
+            "original": "30 nm"
+          }
+        ],
+        "sentences": 2,
+        "words": 27,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0006",
+        "kind": "heading",
+        "page": 1,
+        "bbox": [
+          60.0,
+          293.3,
+          111.9,
+          308.5
+        ],
+        "section": "2 Methods",
+        "source": "2 Methods",
+        "target": "2 方法",
+        "target_raw": "⟦NUM1⟧ 方法",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦NUM1⟧",
+            "kind": "NUM",
+            "original": "2"
+          }
+        ],
+        "sentences": 1,
+        "words": 2,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0007",
+        "kind": "body",
+        "page": 1,
+        "bbox": [
+          60.0,
+          320.7,
+          546.2,
+          346.4
+        ],
+        "section": "2 Methods",
+        "source": "Samples were grown on sapphire and annealed at 850 K for 2 h. The transition was measured with a four-probe arrangement, as described in Section 3.1 of the supplementary material.",
+        "target": "样品生长于蓝宝石上，并在 850 K 下退火 2 h。转变温度采用四探针装置测量，如补充材料 Section 3.1 所述。",
+        "target_raw": "样品生长于蓝宝石上，并在 ⟦UNIT1⟧ 下退火 ⟦UNIT2⟧。转变温度采用四探针装置测量，如补充材料 ⟦REF1⟧ 所述。",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦UNIT1⟧",
+            "kind": "UNIT",
+            "original": "850 K"
+          },
+          {
+            "placeholder": "⟦UNIT2⟧",
+            "kind": "UNIT",
+            "original": "2 h"
+          },
+          {
+            "placeholder": "⟦REF1⟧",
+            "kind": "REF",
+            "original": "Section 3.1"
+          }
+        ],
+        "sentences": 2,
+        "words": 30,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0008",
+        "kind": "caption",
+        "page": 1,
+        "bbox": [
+          60.0,
+          546.0,
+          433.7,
+          557.3
+        ],
+        "section": "2 Methods",
+        "source": "Figure 1: Transition temperature against thickness for two substrates. The solid line is the fit given by Eq. (1).",
+        "target": "Figure 1：两种衬底上转变温度随厚度的变化。实线为 Eq. (1) 给出的拟合。",
+        "target_raw": "⟦REF1⟧：两种衬底上转变温度随厚度的变化。实线为 ⟦REF2⟧ 给出的拟合。",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦REF1⟧",
+            "kind": "REF",
+            "original": "Figure 1"
+          },
+          {
+            "placeholder": "⟦REF2⟧",
+            "kind": "REF",
+            "original": "Eq. (1)"
+          }
+        ],
+        "sentences": 2,
+        "words": 19,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0009",
+        "kind": "footnote",
+        "page": 1,
+        "bbox": [
+          60.0,
+          706.0,
+          214.0,
+          715.3
+        ],
+        "section": "2 Methods",
+        "source": "1 Present address: Institute of Examples, Sample City.",
+        "target": "1 现地址：样例研究所，样本市。",
+        "target_raw": "⟦NUM1⟧ 现地址：样例研究所，样本市。",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦NUM1⟧",
+            "kind": "NUM",
+            "original": "1"
+          }
+        ],
+        "sentences": 1,
+        "words": 8,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0010",
+        "kind": "heading",
+        "page": 2,
+        "bbox": [
+          60.0,
+          78.5,
+          105.2,
+          93.8
+        ],
+        "section": "3 Results",
+        "source": "3 Results",
+        "target": "3 结果",
+        "target_raw": "⟦NUM1⟧ 结果",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦NUM1⟧",
+            "kind": "NUM",
+            "original": "3"
+          }
+        ],
+        "sentences": 1,
+        "words": 2,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0011",
+        "kind": "body",
+        "page": 2,
+        "bbox": [
+          60.0,
+          106.0,
+          531.2,
+          131.7
+        ],
+        "section": "3 Results",
+        "source": "Table 1 lists the fitted parameters. Only the 12 nm and 24 nm samples reached the required stability, and a third sample was excluded because it did not.",
+        "target": "Table 1 列出了拟合参数。只有 12 nm 与 24 nm 样品达到了所需稳定性，第三个样品因未达到而被排除。",
+        "target_raw": "⟦REF1⟧ 列出了拟合参数。只有 ⟦UNIT1⟧ 与 ⟦UNIT2⟧ 样品达到了所需稳定性，第三个样品因未达到而被排除。",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦REF1⟧",
+            "kind": "REF",
+            "original": "Table 1"
+          },
+          {
+            "placeholder": "⟦UNIT1⟧",
+            "kind": "UNIT",
+            "original": "12 nm"
+          },
+          {
+            "placeholder": "⟦UNIT2⟧",
+            "kind": "UNIT",
+            "original": "24 nm"
+          }
+        ],
+        "sentences": 2,
+        "words": 28,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0012",
+        "kind": "body",
+        "page": 2,
+        "bbox": [
+          64.0,
+          175.1,
+          227.8,
+          186.9
+        ],
+        "section": "3 Results",
+        "source": "Thickness (nm) Tc (K)",
+        "target": "厚度 (nm) Tc (K)",
+        "target_raw": "厚度 (nm) Tc (K)",
+        "protected_tokens": [],
+        "sentences": 1,
+        "words": 4,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0013",
+        "kind": "body",
+        "page": 2,
+        "bbox": [
+          204.0,
+          195.1,
+          218.9,
+          206.4
+        ],
+        "section": "3 Results",
+        "source": "12 88.4",
+        "target": "12 88.4",
+        "target_raw": "⟦NUM1⟧ ⟦NUM2⟧",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦NUM1⟧",
+            "kind": "NUM",
+            "original": "12"
+          },
+          {
+            "placeholder": "⟦NUM2⟧",
+            "kind": "NUM",
+            "original": "88.4"
+          }
+        ],
+        "sentences": 1,
+        "words": 2,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0014",
+        "kind": "body",
+        "page": 2,
+        "bbox": [
+          204.0,
+          215.1,
+          218.9,
+          226.4
+        ],
+        "section": "3 Results",
+        "source": "24 83.1",
+        "target": "24 83.1",
+        "target_raw": "⟦NUM1⟧ ⟦NUM2⟧",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦NUM1⟧",
+            "kind": "NUM",
+            "original": "24"
+          },
+          {
+            "placeholder": "⟦NUM2⟧",
+            "kind": "NUM",
+            "original": "83.1"
+          }
+        ],
+        "sentences": 1,
+        "words": 2,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0015",
+        "kind": "caption",
+        "page": 2,
+        "bbox": [
+          60.0,
+          260.0,
+          198.3,
+          271.3
+        ],
+        "section": "3 Results",
+        "source": "Table 1: Fitted parameters per thickness.",
+        "target": "Table 1：各厚度的拟合参数。",
+        "target_raw": "⟦REF1⟧：各厚度的拟合参数。",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦REF1⟧",
+            "kind": "REF",
+            "original": "Table 1"
+          }
+        ],
+        "sentences": 1,
+        "words": 6,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0016",
+        "kind": "body",
+        "page": 2,
+        "bbox": [
+          344.0,
+          175.1,
+          376.8,
+          186.9
+        ],
+        "section": "3 Results",
+        "source": "a (K/nm)",
+        "target": "a (K/nm)",
+        "target_raw": "a (K/nm)",
+        "protected_tokens": [],
+        "sentences": 1,
+        "words": 2,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0017",
+        "kind": "body",
+        "page": 2,
+        "bbox": [
+          344.0,
+          195.1,
+          358.9,
+          206.4
+        ],
+        "section": "3 Results",
+        "source": "0.42",
+        "target": "0.42",
+        "target_raw": "⟦NUM1⟧",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦NUM1⟧",
+            "kind": "NUM",
+            "original": "0.42"
+          }
+        ],
+        "sentences": 1,
+        "words": 1,
+        "status": "translated"
+      },
+      {
+        "unit_id": "u0018",
+        "kind": "body",
+        "page": 2,
+        "bbox": [
+          344.0,
+          215.1,
+          358.9,
+          226.4
+        ],
+        "section": "3 Results",
+        "source": "0.39",
+        "target": "0.39",
+        "target_raw": "⟦NUM1⟧",
+        "protected_tokens": [
+          {
+            "placeholder": "⟦NUM1⟧",
+            "kind": "NUM",
+            "original": "0.39"
+          }
+        ],
+        "sentences": 1,
+        "words": 1,
+        "status": "translated"
+      }
+    ],
+    "bilingual": [
+      {
+        "unit_id": "u0000",
+        "source": "Thermal stability of thin-film superconductors under cyclic loading",
+        "target": "循环加载下薄膜超导体的热稳定性",
+        "page": 1,
+        "section": ""
+      },
+      {
+        "unit_id": "u0001",
+        "source": "Abstract",
+        "target": "摘要",
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "unit_id": "u0002",
+        "source": "We report a reproducible measurement of the transition temperature of thin films as a function of thickness. The data are consistent with a linear shift of 0.42 K per nanometre, in disagreement with [3].",
+        "target": "我们报告了薄膜转变温度随厚度变化的一次可复现测量。数据与每纳米 0.42 K 的线性偏移一致，与 [3] 的结果不一致。",
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "unit_id": "u0003",
+        "source": "1 Introduction",
+        "target": "1 引言",
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "unit_id": "u0004",
+        "source": "Thin-film superconductors are widely used in sensitive magnetometry [12]. The critical temperature Tc of these films is known to depend on thickness and on the substrate, although the mechanism remains debated [3, 7].",
+        "target": "薄膜超导体广泛用于灵敏磁强计测量 [12]。已知这些薄膜的临界温度 Tc 取决于厚度与衬底，尽管其机理仍有争议 [3, 7]。",
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "unit_id": "u0005",
+        "source": "Previous work reported a shift of 0.42 K per nanometre for films below 30 nm. That result has not been reproduced independently, and its sign is disputed.",
+        "target": "此前工作报告了厚度低于 30 nm 的薄膜每纳米 0.42 K 的偏移。该结果尚未被独立复现，且其符号存在争议。",
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "unit_id": "u0006",
+        "source": "2 Methods",
+        "target": "2 方法",
+        "page": 1,
+        "section": "2 Methods"
+      },
+      {
+        "unit_id": "u0007",
+        "source": "Samples were grown on sapphire and annealed at 850 K for 2 h. The transition was measured with a four-probe arrangement, as described in Section 3.1 of the supplementary material.",
+        "target": "样品生长于蓝宝石上，并在 850 K 下退火 2 h。转变温度采用四探针装置测量，如补充材料 Section 3.1 所述。",
+        "page": 1,
+        "section": "2 Methods"
+      },
+      {
+        "unit_id": "u0008",
+        "source": "Figure 1: Transition temperature against thickness for two substrates. The solid line is the fit given by Eq. (1).",
+        "target": "Figure 1：两种衬底上转变温度随厚度的变化。实线为 Eq. (1) 给出的拟合。",
+        "page": 1,
+        "section": "2 Methods"
+      },
+      {
+        "unit_id": "u0009",
+        "source": "1 Present address: Institute of Examples, Sample City.",
+        "target": "1 现地址：样例研究所，样本市。",
+        "page": 1,
+        "section": "2 Methods"
+      },
+      {
+        "unit_id": "u0010",
+        "source": "3 Results",
+        "target": "3 结果",
+        "page": 2,
+        "section": "3 Results"
+      },
+      {
+        "unit_id": "u0011",
+        "source": "Table 1 lists the fitted parameters. Only the 12 nm and 24 nm samples reached the required stability, and a third sample was excluded because it did not.",
+        "target": "Table 1 列出了拟合参数。只有 12 nm 与 24 nm 样品达到了所需稳定性，第三个样品因未达到而被排除。",
+        "page": 2,
+        "section": "3 Results"
+      },
+      {
+        "unit_id": "u0012",
+        "source": "Thickness (nm) Tc (K)",
+        "target": "厚度 (nm) Tc (K)",
+        "page": 2,
+        "section": "3 Results"
+      },
+      {
+        "unit_id": "u0013",
+        "source": "12 88.4",
+        "target": "12 88.4",
+        "page": 2,
+        "section": "3 Results"
+      },
+      {
+        "unit_id": "u0014",
+        "source": "24 83.1",
+        "target": "24 83.1",
+        "page": 2,
+        "section": "3 Results"
+      },
+      {
+        "unit_id": "u0015",
+        "source": "Table 1: Fitted parameters per thickness.",
+        "target": "Table 1：各厚度的拟合参数。",
+        "page": 2,
+        "section": "3 Results"
+      },
+      {
+        "unit_id": "u0016",
+        "source": "a (K/nm)",
+        "target": "a (K/nm)",
+        "page": 2,
+        "section": "3 Results"
+      },
+      {
+        "unit_id": "u0017",
+        "source": "0.42",
+        "target": "0.42",
+        "page": 2,
+        "section": "3 Results"
+      },
+      {
+        "unit_id": "u0018",
+        "source": "0.39",
+        "target": "0.39",
+        "page": 2,
+        "section": "3 Results"
+      }
+    ],
+    "glossary": [
+      {
+        "source": "critical temperature",
+        "target": "临界温度",
+        "note": "缩写 Tc 保留原样",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      },
+      {
+        "source": "cyclic loading",
+        "target": "循环加载",
+        "note": "",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      },
+      {
+        "source": "fitted parameters",
+        "target": "拟合参数",
+        "note": "表格与正文统一",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      },
+      {
+        "source": "four-probe",
+        "target": "四探针",
+        "note": "测量装置名称",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      },
+      {
+        "source": "magnetometry",
+        "target": "磁强计测量",
+        "note": "",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      },
+      {
+        "source": "nanometre",
+        "target": "纳米",
+        "note": "单位量级保持",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      },
+      {
+        "source": "sapphire",
+        "target": "蓝宝石",
+        "note": "",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      },
+      {
+        "source": "substrate",
+        "target": "衬底",
+        "note": "",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      },
+      {
+        "source": "thickness",
+        "target": "厚度",
+        "note": "",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      },
+      {
+        "source": "thin-film superconductors",
+        "target": "薄膜超导体",
+        "note": "标题与正文统一",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      },
+      {
+        "source": "transition temperature",
+        "target": "转变温度",
+        "note": "与 critical temperature 区分",
+        "kind": "supplied",
+        "count": 0,
+        "pages": [],
+        "unit_ids": [],
+        "origin": "supplied"
+      }
+    ],
+    "verification": {
+      "status": "pass",
+      "coverage": {
+        "units": 19,
+        "translated": 19,
+        "missing": 0,
+        "unknown": 0,
+        "empty": 0,
+        "coverage": 1.0
+      },
+      "glossary": {
+        "locked_terms": 11,
+        "checks": 20,
+        "compliance": 1.0,
+        "violations": 0
+      },
+      "counts": {
+        "errors": 0,
+        "review": 0,
+        "errors_by_issue": {},
+        "review_by_issue": {}
+      },
+      "errors": [],
+      "needs_human_review": [],
+      "unlisted_term_notes": []
+    },
+    "page_count": 2
+  },
+  "evidence": {
+    "units_with_locator": 19,
+    "units_total": 19,
+    "bbox_source": "document.json / units.json carry page + bbox for every unit",
+    "verification": {
+      "errors": 0,
+      "review": 0,
+      "glossary_compliance": 1.0
+    }
+  },
+  "uncertainty": [],
+  "unresolved_fields": [],
+  "warnings": [],
+  "quality": {
+    "units": 19,
+    "translated": 19,
+    "coverage": 1.0,
+    "glossary_terms": 11,
+    "locked_terms": 11,
+    "verification_status": "pass"
+  },
+  "artifacts": {
+    "units": "units.json",
+    "glossary_tsv": "glossary.tsv",
+    "work_order": "WORK-ORDER.md",
+    "document_model": "document.json",
+    "bilingual_markdown": "bilingual.md",
+    "glossary_markdown": "glossary.md",
+    "translations": "translations.json",
+    "verification": "verification.json"
+  },
+  "run": {
+    "command": "python src/run_case.py --input <case> --output <out> [--translations <file>]",
+    "seconds": 0.03,
+    "target_language": "zh"
+  },
+  "_note": "EXAMPLE ONLY - produced from the synthetic demo paper generated by examples/make_demo_pdf.py; not an official case result"
+}

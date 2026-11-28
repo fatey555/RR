@@ -1,0 +1,172 @@
+{
+  "case_id": "demo-latex",
+  "status": "partial",
+  "input": {
+    "main": "main.tex"
+  },
+  "outputs": {
+    "source": "\\documentclass[11pt]{article}\n\\usepackage{amsmath}\n\\usepackage{graphicx}\n\n\\title{Thickness-dependent thermal conductivity: a demo manuscript}\n\\author{A. Author \\and B. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nWe study how film thickness controls thermal conductivity below 30 nm.\n\\end{abstract}\n\n\\section{Introduction}\n\\label{sec:intro}\nThermal transport in thin films has been measured many times, but the thickness\ndependence below 30 nm remains unsettled. Our samples are 3_nm and 12 nm thick.\nThe measured accuracy reaches 91.3\\% on the held-out split.\n\n\\section{Method}\n\\label{sec:method}\nThe heat flux follows $q = -k \\nabla T$, so the conductivity is\n\\begin{equation}\n  k = \\frac{1}{3} C v l\n  \\label{eq:k}\n\\end{equation}\nand the fit gives $R^2 = 0.94$. Combining terms yields\n\\begin{align}\n  a &= b + c \\\\\n  d &= e + f\n\\end{align}\n\n\\begin{figure}\n  \n  \\includegraphics[width=0.8\\linewidth]{setup}\n  \\caption{Experimental setup used for all samples.}\n  \\label{fig:setup}\n\\end{figure}\n\nFigure~\\ref{fig:setup} shows the setup, and the protocol of\nSection~\\ref{sec:protocol} was followed throughout.\n\n\\begin{table}\n  \\caption{Measured values for two samples.}\n  \\label{tab:values}\n  \\begin{tabular}{lcc}\n    \\hline\n    Sample & Thickness (nm) & Conductivity (W/mK) \\\\\n    \\hline\n    A & 12 & 92 \\\\\n    B & 20 & 78 \\\\\n    \\hline\n  \\end{tabular}\n\\end{table}\n\nTable~\\ref{tab:values} lists the values. We compare with earlier work\n\\cite{lee2019} and with a dataset that is not in our bibliography\n\\cite{wang2020}.\n\n\\end{document}\n",
+    "diagnostics": [
+      {
+        "file": "main.tex",
+        "line": 7,
+        "kind": "duplicate_package",
+        "severity": "warning",
+        "message": "宏包 amsmath 被重复加载",
+        "root_cause": "重复加载通常无害但会掩盖真正的冲突；Options clash 时常来自这里"
+      },
+      {
+        "file": "main.tex",
+        "line": 37,
+        "kind": "unescaped_special",
+        "severity": "error",
+        "message": "未转义的 _",
+        "root_cause": "_ 是 TeX 的命令字符，正文中必须写成 \\_，否则报 Missing $ inserted 等错误"
+      },
+      {
+        "file": "main.tex",
+        "line": 71,
+        "kind": "label_before_caption",
+        "severity": "error",
+        "message": "figure 环境中的 \\label 出现在 \\caption 之前",
+        "root_cause": "\\label 取的是最近一次编号，放在 caption 之前会指向上一节或错误编号"
+      },
+      {
+        "file": "main.tex",
+        "line": 83,
+        "kind": "undefined_reference",
+        "severity": "error",
+        "message": "\\ref{sec:protocol} 没有对应的 \\label",
+        "root_cause": "引用目标不存在或标签拼写不一致，编译后显示为 ??"
+      },
+      {
+        "file": "main.tex",
+        "line": 117,
+        "kind": "undefined_citation",
+        "severity": "error",
+        "message": "\\cite{wang2020} 在 .bib 中不存在",
+        "root_cause": "文献键拼写错误或该条目未导出，编译后显示为 [?]"
+      },
+      {
+        "file": "main.tex",
+        "line": 119,
+        "kind": "missing_end_document",
+        "severity": "error",
+        "message": "缺少 \\end{document}",
+        "root_cause": "正文没有正常结束；追加内容或缺少收尾都会这样"
+      },
+      {
+        "file": "(bibliography)",
+        "line": 0,
+        "kind": "uncited_bib_entry",
+        "severity": "warning",
+        "message": ".bib 条目 patel2022 未被引用",
+        "root_cause": "未引用的条目在部分样式中仍会进入参考文献表，或被审稿人视为冗余"
+      }
+    ],
+    "repairs": [
+      {
+        "file": "main.tex",
+        "kind": "label_before_caption",
+        "before": "\\label{fig:setup} … \\caption{…}",
+        "after": "\\caption{…}\n  \\label{fig:setup}",
+        "reason": "\\label 必须紧跟 \\caption 才能取到该图表的编号，否则 \\ref 指向错误编号"
+      },
+      {
+        "file": "main.tex",
+        "kind": "duplicate_package",
+        "before": "\\usepackage{amsmath}",
+        "after": "(已删除)",
+        "reason": "amsmath 已在导言区加载过；重复加载会在选项冲突时产生难查的报错"
+      },
+      {
+        "file": "main.tex",
+        "kind": "missing_end_document",
+        "before": "(文件结束)",
+        "after": "\\end{document}",
+        "reason": "补上正文结束标记；缺少它时 TeX 会报 Emergency stop 且不产生 PDF"
+      }
+    ],
+    "build": {
+      "attempted": false,
+      "engine": null,
+      "reason": "PATH 中没有 latexmk/pdflatex/xelatex/lualatex/tectonic，本次未执行真实编译；静态诊断已覆盖首轮编译失败的常见成因",
+      "passes": 0,
+      "errors": [],
+      "warnings": [],
+      "pdf": null
+    },
+    "verification": {
+      "status": "pass",
+      "diagnostics_before": 7,
+      "diagnostics_after": 4,
+      "repaired": 3,
+      "deferred": 3,
+      "compiled": false,
+      "errors": [],
+      "warnings": [
+        {
+          "kind": "compile_not_attempted",
+          "detail": "PATH 中没有 latexmk/pdflatex/xelatex/lualatex/tectonic，本次未执行真实编译；静态诊断已覆盖首轮编译失败的常见成因"
+        }
+      ],
+      "counts": {
+        "errors": 0,
+        "by_kind": {},
+        "warnings": 1
+      }
+    }
+  },
+  "evidence": {
+    "convention": "每条诊断带 file/line/kind/root_cause；每条修复带 before/after/理由；编译记录引擎与轮次，未编译时明确说明",
+    "diagnostics": 7,
+    "repaired": 3,
+    "by_kind": {
+      "duplicate_package": 1,
+      "label_before_caption": 1,
+      "missing_end_document": 1,
+      "uncited_bib_entry": 1,
+      "undefined_citation": 1,
+      "undefined_reference": 1,
+      "unescaped_special": 1
+    },
+    "compiled": false
+  },
+  "uncertainty": [
+    {
+      "kind": "compile_not_attempted",
+      "detail": "PATH 中没有 latexmk/pdflatex/xelatex/lualatex/tectonic，本次未执行真实编译；静态诊断已覆盖首轮编译失败的常见成因",
+      "consequence": "编译通过只能由有 TeX 引擎的环境确认；本结果只保证静态诊断覆盖的问题已定位/修复"
+    },
+    {
+      "kind": "diagnostics_left_for_author",
+      "detail": "3 类问题被刻意保留，未自动修复",
+      "kinds": [
+        "undefined_reference",
+        "undefined_citation",
+        "unescaped_special"
+      ]
+    }
+  ],
+  "unresolved_fields": [],
+  "quality": {
+    "diagnostics": 7,
+    "repaired": 3,
+    "deferred_kinds": 3,
+    "compiled": false,
+    "pdf_produced": false,
+    "verification_status": "pass"
+  },
+  "artifacts": {
+    "source": "main.tex",
+    "diagnostics": "diagnostics.json",
+    "repairs": "repairs.json",
+    "build": "build.json",
+    "verification": "verification.json"
+  },
+  "run": {
+    "command": "python src/run_case.py --input <case> --output <out>",
+    "seconds": 0.06
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic project generated by examples/make_demo_project.py; not an official case result"
+}
