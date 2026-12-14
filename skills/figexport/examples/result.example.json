@@ -1,0 +1,547 @@
+{
+  "case_id": "demo-export-tiff",
+  "status": "ok",
+  "format": "TIFF",
+  "preflight": {
+    "all_pass": true,
+    "checks": {
+      "file_name": true,
+      "format": true,
+      "width_inches": true,
+      "dpi": true,
+      "color_mode": true,
+      "compression": true,
+      "font_family": true,
+      "transparent": true,
+      "line_width": true,
+      "max_file_mb": true,
+      "readable": true,
+      "content": true
+    },
+    "file": "Figure1.tiff"
+  },
+  "outputs": {
+    "file": {
+      "name": "Figure1.tiff",
+      "path": "Figure1.tiff",
+      "format": "TIFF",
+      "exists": true,
+      "bytes": 157374,
+      "readable": true,
+      "fields": {
+        "file_name": "Figure1.tiff",
+        "format": "TIFF",
+        "width_in": 6.5,
+        "height_in": 4.0,
+        "dpi": 300.0,
+        "color_mode": "RGB",
+        "compression": "LZW",
+        "font_family": "DejaVu Sans",
+        "transparent": false,
+        "line_width": 0.75,
+        "max_file_bytes": 8388608
+      }
+    },
+    "preflight": {
+      "preflight_version": "1.0",
+      "file": "Figure1.tiff",
+      "format": "TIFF",
+      "checks": [
+        {
+          "name": "file_name",
+          "metric": "file_name",
+          "required": "Figure1.tiff",
+          "measured": "Figure1.tiff",
+          "pass": true,
+          "method": "输出文件名",
+          "note": ""
+        },
+        {
+          "name": "format",
+          "metric": "format",
+          "required": "TIFF",
+          "measured": "TIFF",
+          "pass": true,
+          "method": "文件 magic bytes",
+          "note": ""
+        },
+        {
+          "name": "width_inches",
+          "metric": "size",
+          "required": 6.5,
+          "measured": {
+            "width_in": 6.5,
+            "height_in": 4.0
+          },
+          "pass": true,
+          "method": "TIFF: 像素数/dpi；PDF: MediaBox/72；EPS: BoundingBox/72",
+          "note": "要求换算为 6.5 × 4.0 in"
+        },
+        {
+          "name": "dpi",
+          "metric": "dpi",
+          "required": 300,
+          "measured": [
+            300.0,
+            300.0
+          ],
+          "pass": true,
+          "method": "PIL image.info['dpi']（TIFF）",
+          "note": ""
+        },
+        {
+          "name": "color_mode",
+          "metric": "color_mode",
+          "required": "RGB",
+          "measured": "RGB",
+          "pass": true,
+          "method": "PIL mode（TIFF）/ 内容流色彩算子（PDF、EPS）",
+          "note": ""
+        },
+        {
+          "name": "compression",
+          "metric": "compression",
+          "required": "LZW",
+          "measured": "lzw",
+          "pass": true,
+          "method": "PIL TIFF compression tag / PDF Filter / EPS 文本",
+          "note": ""
+        },
+        {
+          "name": "font_family",
+          "metric": "font_family",
+          "required": "DejaVu Sans",
+          "measured": {
+            "file_fonts": [],
+            "model_fonts": [
+              "DejaVu Sans"
+            ]
+          },
+          "pass": true,
+          "method": "PDF/EPS: 文件字体表；TIFF: 作图模型（栅格无字体表）",
+          "note": ""
+        },
+        {
+          "name": "transparent",
+          "metric": "transparent",
+          "required": false,
+          "measured": false,
+          "pass": true,
+          "method": "PIL alpha 通道（TIFF）/ ExtGState CA·ca 与 SMask（PDF）",
+          "note": ""
+        },
+        {
+          "name": "line_width",
+          "metric": "line_width",
+          "required": 0.75,
+          "measured": {
+            "file_widths": [],
+            "marker_widths": [],
+            "model_widths": [
+              0.75
+            ]
+          },
+          "pass": true,
+          "method": "PDF: get_drawings().width / 内容流 w；EPS: 页面内容 setlinewidth（刻度标记 /o 过程单列）；TIFF: 作图模型",
+          "note": "所有正线宽应与要求一致"
+        },
+        {
+          "name": "max_file_mb",
+          "metric": "file_size",
+          "required": 8,
+          "measured": {
+            "bytes": 157374,
+            "limit_bytes": 8388608
+          },
+          "pass": true,
+          "method": "os.stat 实测字节数",
+          "note": ""
+        },
+        {
+          "name": "readable",
+          "metric": "readable",
+          "required": true,
+          "measured": {
+            "readable": true,
+            "format": "TIFF",
+            "errors": []
+          },
+          "pass": true,
+          "method": "PIL 12.3.0",
+          "note": ""
+        },
+        {
+          "name": "content",
+          "metric": "content",
+          "required": "figure text present and inside the page",
+          "measured": {
+            "expected_text_count": 22,
+            "missing_texts": null,
+            "overflow_any": false,
+            "overflow_in": {
+              "left": 0.0,
+              "bottom": 0.0,
+              "right": 0.0,
+              "top": 0.0
+            },
+            "outside_texts": [],
+            "text_check": "not_possible_for_this_format"
+          },
+          "pass": true,
+          "method": "该格式无法可靠回读文字；只校验布局溢出与文件可读",
+          "note": "文字存在性未回读（格式限制），仅校验了布局溢出"
+        }
+      ],
+      "metrics": {
+        "file_name": {
+          "required": "Figure1.tiff",
+          "measured": "Figure1.tiff",
+          "pass": true,
+          "method": "输出文件名",
+          "note": ""
+        },
+        "format": {
+          "required": "TIFF",
+          "measured": "TIFF",
+          "pass": true,
+          "method": "文件 magic bytes",
+          "note": ""
+        },
+        "size": {
+          "required": 6.5,
+          "measured": {
+            "width_in": 6.5,
+            "height_in": 4.0
+          },
+          "pass": true,
+          "method": "TIFF: 像素数/dpi；PDF: MediaBox/72；EPS: BoundingBox/72",
+          "note": "要求换算为 6.5 × 4.0 in"
+        },
+        "dpi": {
+          "required": 300,
+          "measured": [
+            300.0,
+            300.0
+          ],
+          "pass": true,
+          "method": "PIL image.info['dpi']（TIFF）",
+          "note": ""
+        },
+        "color_mode": {
+          "required": "RGB",
+          "measured": "RGB",
+          "pass": true,
+          "method": "PIL mode（TIFF）/ 内容流色彩算子（PDF、EPS）",
+          "note": ""
+        },
+        "compression": {
+          "required": "LZW",
+          "measured": "lzw",
+          "pass": true,
+          "method": "PIL TIFF compression tag / PDF Filter / EPS 文本",
+          "note": ""
+        },
+        "font_family": {
+          "required": "DejaVu Sans",
+          "measured": {
+            "file_fonts": [],
+            "model_fonts": [
+              "DejaVu Sans"
+            ]
+          },
+          "pass": true,
+          "method": "PDF/EPS: 文件字体表；TIFF: 作图模型（栅格无字体表）",
+          "note": ""
+        },
+        "transparent": {
+          "required": false,
+          "measured": false,
+          "pass": true,
+          "method": "PIL alpha 通道（TIFF）/ ExtGState CA·ca 与 SMask（PDF）",
+          "note": ""
+        },
+        "line_width": {
+          "required": 0.75,
+          "measured": {
+            "file_widths": [],
+            "marker_widths": [],
+            "model_widths": [
+              0.75
+            ]
+          },
+          "pass": true,
+          "method": "PDF: get_drawings().width / 内容流 w；EPS: 页面内容 setlinewidth（刻度标记 /o 过程单列）；TIFF: 作图模型",
+          "note": "所有正线宽应与要求一致"
+        },
+        "file_size": {
+          "required": 8,
+          "measured": {
+            "bytes": 157374,
+            "limit_bytes": 8388608
+          },
+          "pass": true,
+          "method": "os.stat 实测字节数",
+          "note": ""
+        },
+        "readable": {
+          "required": true,
+          "measured": {
+            "readable": true,
+            "format": "TIFF",
+            "errors": []
+          },
+          "pass": true,
+          "method": "PIL 12.3.0",
+          "note": ""
+        },
+        "content": {
+          "required": "figure text present and inside the page",
+          "measured": {
+            "expected_text_count": 22,
+            "missing_texts": null,
+            "overflow_any": false,
+            "overflow_in": {
+              "left": 0.0,
+              "bottom": 0.0,
+              "right": 0.0,
+              "top": 0.0
+            },
+            "outside_texts": [],
+            "text_check": "not_possible_for_this_format"
+          },
+          "pass": true,
+          "method": "该格式无法可靠回读文字；只校验布局溢出与文件可读",
+          "note": "文字存在性未回读（格式限制），仅校验了布局溢出"
+        }
+      },
+      "required": {
+        "file_name": "Figure1.tiff",
+        "format": "TIFF",
+        "size": 6.5,
+        "dpi": 300,
+        "color_mode": "RGB",
+        "compression": "LZW",
+        "font_family": "DejaVu Sans",
+        "transparent": false,
+        "line_width": 0.75,
+        "file_size": 8,
+        "readable": true,
+        "content": "figure text present and inside the page"
+      },
+      "measured": {
+        "file_name": "Figure1.tiff",
+        "format": "TIFF",
+        "size": {
+          "width_in": 6.5,
+          "height_in": 4.0
+        },
+        "dpi": [
+          300.0,
+          300.0
+        ],
+        "color_mode": "RGB",
+        "compression": "lzw",
+        "font_family": {
+          "file_fonts": [],
+          "model_fonts": [
+            "DejaVu Sans"
+          ]
+        },
+        "transparent": false,
+        "line_width": {
+          "file_widths": [],
+          "marker_widths": [],
+          "model_widths": [
+            0.75
+          ]
+        },
+        "file_size": {
+          "bytes": 157374,
+          "limit_bytes": 8388608
+        },
+        "readable": {
+          "readable": true,
+          "format": "TIFF",
+          "errors": []
+        },
+        "content": {
+          "expected_text_count": 22,
+          "missing_texts": null,
+          "overflow_any": false,
+          "overflow_in": {
+            "left": 0.0,
+            "bottom": 0.0,
+            "right": 0.0,
+            "top": 0.0
+          },
+          "outside_texts": [],
+          "text_check": "not_possible_for_this_format"
+        }
+      },
+      "pass": {
+        "file_name": true,
+        "format": true,
+        "size": true,
+        "dpi": true,
+        "color_mode": true,
+        "compression": true,
+        "font_family": true,
+        "transparent": true,
+        "line_width": true,
+        "file_size": true,
+        "readable": true,
+        "content": true
+      },
+      "all_pass": true,
+      "readable": true,
+      "unrecognized_requirements": [],
+      "measured_facts": {
+        "path": "C:\\dsh work\\build\\figexport\\execution\\results\\export_tiff\\Figure1.tiff",
+        "exists": true,
+        "bytes": 157374,
+        "format": "TIFF",
+        "readable": true,
+        "dpi": [
+          300.0,
+          300.0
+        ],
+        "width_in": 6.5,
+        "height_in": 4.0,
+        "pixels": [
+          1950,
+          1200
+        ],
+        "color_mode": "RGB",
+        "compression": "lzw",
+        "alpha": false,
+        "fonts": [],
+        "fonts_embedded": null,
+        "images": 1,
+        "line_widths": [],
+        "content": {},
+        "corner_color": "#ffffff",
+        "background_alpha": 255
+      },
+      "layout": {
+        "overflow_in": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "overflow_any": false,
+        "outside_texts": [],
+        "texts_checked": 52
+      },
+      "method": {
+        "raster": "PIL 12.3.0",
+        "alpha": "角像素 alpha（背景是否透明）",
+        "dpi": "PIL image.info['dpi']（TIFF/PNG 标签）"
+      },
+      "generated_at": "2026-12-14T23:02:15+08:00"
+    }
+  },
+  "evidence": {
+    "convention": "preflight.json 的 required/measured/pass 全部来自对导出文件的重新读取；checks 里的 method 写明讀取方式",
+    "measured": {
+      "file_name": "Figure1.tiff",
+      "format": "TIFF",
+      "size": {
+        "width_in": 6.5,
+        "height_in": 4.0
+      },
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "color_mode": "RGB",
+      "compression": "lzw",
+      "font_family": {
+        "file_fonts": [],
+        "model_fonts": [
+          "DejaVu Sans"
+        ]
+      },
+      "transparent": false,
+      "line_width": {
+        "file_widths": [],
+        "marker_widths": [],
+        "model_widths": [
+          0.75
+        ]
+      },
+      "file_size": {
+        "bytes": 157374,
+        "limit_bytes": 8388608
+      },
+      "readable": {
+        "readable": true,
+        "format": "TIFF",
+        "errors": []
+      },
+      "content": {
+        "expected_text_count": 22,
+        "missing_texts": null,
+        "overflow_any": false,
+        "overflow_in": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "outside_texts": [],
+        "text_check": "not_possible_for_this_format"
+      }
+    },
+    "all_pass": true,
+    "export": {
+      "path": "C:\\dsh work\\build\\figexport\\execution\\results\\export_tiff\\Figure1.tiff",
+      "changes": {
+        "figsize": [
+          6.5,
+          4.0
+        ],
+        "font_family": "DejaVu Sans",
+        "text_artists": 52,
+        "line_width": 0.75,
+        "line_artists": 75,
+        "transparent": false,
+        "embed_fonts": false
+      },
+      "settings": {
+        "dpi": 300.0,
+        "compression": "LZW",
+        "transparent": false,
+        "embed_fonts": null,
+        "pdf.fonttype": 3,
+        "ps.fonttype": 3
+      }
+    }
+  },
+  "uncertainty": [
+    {
+      "kind": "format_limitation",
+      "detail": "content: 文字存在性未回读（格式限制），仅校验了布局溢出"
+    },
+    {
+      "kind": "text_presence_scope",
+      "detail": "文字存在性的回读范围见 content 检查的 method：PDF 可回读；TIFF/EPS 仅校验布局溢出"
+    }
+  ],
+  "unresolved_fields": [],
+  "quality": {
+    "checks": 12,
+    "failed": [],
+    "all_pass": true
+  },
+  "artifacts": {
+    "preflight": "preflight.json",
+    "result": "result.json",
+    "export": "Figure1.tiff"
+  },
+  "run": {
+    "command": "python3 src/export_artwork.py <requirements.json> <figure_script.py> <output_dir>",
+    "generated_at": "2026-12-14T23:02:15+08:00"
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic figure generated by examples/make_demo_case.py; not an official case result"
+}

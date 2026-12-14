@@ -1,0 +1,116 @@
+# Resource entry point for the figexport skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that reads the skill and processes the fixed cases. Paths are relative to
+# this file's directory (environment/).
+
+name: figexport
+version: 1.0.0
+summary: >-
+  Export a matplotlib figure to a technical specification (TIFF/PDF/EPS: physical
+  size, dpi, colour mode, compression, font embedding, transparency, line width,
+  file-size limit) and preflight the real file: re-open it, measure it, and write
+  preflight.json with required/measured/pass per requirement field plus all_pass.
+  Unverifiable facts are reported as such, never passed.
+
+entrypoint:
+  command: python3 src/export_artwork.py <requirements.json> <figure_script.py> <output_dir>
+  from: ..
+  args:
+    requirements: "requirements JSON (file_name, format, size, dpi, colour mode, compression, font, transparency, line width, size limit)"
+    figure_script: "python file defining make_figure() -> matplotlib Figure"
+    output_dir: "directory for the exported file, preflight.json, result.json"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  required_packages:
+    - name: matplotlib
+      used_for: "import the figure script, draw and save (PDF/EPS/PNG)"
+    - name: pillow
+      used_for: "TIFF/PNG writing (colour mode, compression, dpi) and reading labels"
+  optional_packages:
+    - name: pymupdf
+      used_for: "PDF measurement (page size, fonts, drawings, text, render)"
+    - name: pypdf
+      used_for: "alternative PDF reader if PyMuPDF is absent"
+  standard_library_core: "requirements parsing, EPS measurement, preflight, result.json; a stdlib PDF fallback exists"
+  external_commands_optional: []
+  note: >-
+    No Ghostscript / ImageMagick / Acrobat is assumed; the skill never claims a
+    compatibility check in external software it did not run.
+
+inputs:
+  case: ["case.json (case_id / output_contract), requirements_*.json, figure script"]
+  requirements: "{file_name, format, width_inches/height_inches, dpi, color_mode, compression, font_family, embed_fonts, transparent, line_width, max_file_mb, vector, ...}"
+  figure_script: "def make_figure(): return matplotlib.figure.Figure"
+
+exports:
+  TIFF: "render at dpi -> convert to requested colour mode -> save with compression and matching dpi tag"
+  PDF: "vector; pdf.fonttype 42 embeds TrueType, 3 uses Type 3; physical size = figsize"
+  EPS: "vector PostScript; ps.fonttype; EPS has no alpha channel"
+  PNG: "raster, same size/dpi/transparent"
+
+measure:
+  TIFF: "PIL: pixels, info['dpi'], mode, info['compression'], corner pixel alpha"
+  PDF: "PyMuPDF: page rect, get_fonts + extract_font, get_drawings().width, get_images, get_text, get_pixmap(alpha=True); stdlib fallback (MediaBox, FontFile, zlib streams)"
+  EPS: "BoundingBox, /FamilyName, setlinewidth after %%EndProlog, color operators, colorimage count"
+
+checks:
+  required_fields: ["format", "file_name", "size", "dpi", "color_mode", "compression", "font_family", "embed_fonts", "transparent", "line_width", "file_size", "vector", "background", "min_dpi", "unrecognized"]
+  supplementary: ["readable", "content"]
+  report_fields: ["required", "measured", "pass", "all_pass", "checks", "metrics", "method", "note"]
+
+resources:
+  - path: ../src/export_artwork.py
+    kind: entrypoint
+    description: "CLI: export + measure + preflight + result.json"
+  - path: ../src/requirements.py
+    kind: module
+    description: "requirement JSON adapter: aliases, unit conversion, metadata filtering"
+  - path: ../src/exporter.py
+    kind: module
+    description: "load make_figure(), apply size/font/line width/transparency, save TIFF/PDF/EPS/PNG, layout check, drawn texts"
+  - path: ../src/measure.py
+    kind: module
+    description: "independent read-back for TIFF/PNG/PDF/EPS; format detection by magic bytes"
+  - path: ../src/preflight.py
+    kind: module
+    description: "per-field required/measured/pass, all_pass, readable/content checks, verify_consistency"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates the synthetic figure script + three requirements (TIFF/PDF/EPS)"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json"
+  - path: ../examples/requirements.example.json
+    kind: example
+    description: "example requirements JSON"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "conforming exports preflight clean; nine deviations must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the text-file-only submission rule"
+
+provided_by_runtime:
+  - name: official-deepseek-harness
+    used_for: "评测镜像的 Agent 运行时"
+
+submission_rules:
+  text_only: "提交包只收文本类文件；png/pdf/tiff/eps/docx/pptx 不合法"
+  submission_md: "包根目录 SUBMISSION.md：好任务 / 好作品 / 好效果"
+  github_url: "包根目录 GITHUB_URL.txt，第一行仓库/目录链接，第二行可选相对文件"
+
+limits:
+  - "Only matplotlib make_figure() figures."
+  - "CMYK conversion is implemented for TIFF only; PDF/EPS colour mode is read from content operators."
+  - "EPS has no alpha channel; a transparency requirement is reported as unmet."
+  - "No external software compatibility is claimed; none was run."
+  - "No pixel-diff rendering check; content is layout + readable text where the format allows."
+  - "The four fixed case inputs (wenyon dataset) could not be pulled without a bohr/wenyon login; the skill was validated on a synthetic case only."

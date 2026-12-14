@@ -1,0 +1,5 @@
+# Python 3.10+; matplotlib and Pillow are required.
+# PyMuPDF is optional (PDF measurement); without it a stdlib fallback is used.
+matplotlib>=3.6
+Pillow>=9
+# pymupdf>=1.24  # optional

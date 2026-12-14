@@ -1,0 +1,15 @@
+{
+  "_note": "EXAMPLE ONLY — synthetic requirement; not an official case",
+  "file_name": "Figure1.tiff",
+  "format": "TIFF",
+  "width_inches": 6.5,
+  "height_inches": 4.0,
+  "dpi": 300,
+  "color_mode": "RGB",
+  "compression": "LZW",
+  "font_family": "DejaVu Sans",
+  "transparent": false,
+  "line_width": 0.75,
+  "max_file_mb": 8,
+  "output_contract": {"fields": ["file", "preflight"]}
+}
