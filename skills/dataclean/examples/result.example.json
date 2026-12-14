@@ -1,0 +1,359 @@
+{
+  "case_id": "demo-dataclean",
+  "status": "ok",
+  "input": {
+    "table": "measurements.csv",
+    "sha256": "639ac753ee3ac4c7ea0fa3e4c77452a7eb4bf4bc8c7c518d9926709f3a099c7e"
+  },
+  "outputs": {
+    "cleaned": {
+      "header": [
+        "sample_id",
+        "sampled_at",
+        "site",
+        "NO3_mg/L",
+        "PO4_µg/mL",
+        "T_°C",
+        "note"
+      ],
+      "rows": [
+        [
+          "S-001",
+          "2020-03-01",
+          "River A",
+          "12.5",
+          "0.8",
+          "8.2",
+          "ok"
+        ],
+        [
+          "S-002",
+          "",
+          "River B",
+          "",
+          "0.6",
+          "9.1",
+          ""
+        ],
+        [
+          "S-003",
+          "2020-03-02",
+          "River A",
+          "",
+          "",
+          "7.8",
+          ""
+        ],
+        [
+          "S-004",
+          "2020-03-03",
+          "River B",
+          "15",
+          "1.2",
+          "10",
+          ""
+        ],
+        [
+          "S-005",
+          "2020-03-04",
+          "River A",
+          "",
+          "0.5",
+          "8",
+          ""
+        ],
+        [
+          "S-006",
+          "2020-03-05",
+          "River B",
+          "45",
+          "0.7",
+          "",
+          ""
+        ],
+        [
+          "S-007",
+          "2020-03-06",
+          "River A",
+          "",
+          "0.9",
+          "7.5",
+          ""
+        ],
+        [
+          "S-008",
+          "2020-03-07",
+          "River B",
+          "22",
+          "0.7",
+          "9",
+          ""
+        ],
+        [
+          "S-009",
+          "2020-03-08",
+          "River A",
+          "3",
+          "0.5",
+          "9.5",
+          ""
+        ],
+        [
+          "S-010",
+          "2020-03-09",
+          "River B",
+          "480",
+          "0.6",
+          "9.2",
+          ""
+        ],
+        [
+          "",
+          "2020-03-10",
+          "River A",
+          "8",
+          "0.4",
+          "8.8",
+          ""
+        ]
+      ],
+      "file": "cleaned.csv"
+    },
+    "cell_status": {
+      "rows": 91,
+      "file": "cell_status.csv"
+    },
+    "qc_report": {
+      "rows_in": 13,
+      "rows_out": 11,
+      "fields": {
+        "sample_id": {
+          "total": 11,
+          "ok": 10,
+          "missing": 1,
+          "not_detected": 0,
+          "below_lod": 0,
+          "invalid": 0,
+          "ambiguous": 0,
+          "empty": 1,
+          "non_empty": 10,
+          "outlier_flagged": 0,
+          "unit_converted": 0
+        },
+        "sampled_at": {
+          "total": 11,
+          "ok": 10,
+          "missing": 0,
+          "not_detected": 0,
+          "below_lod": 0,
+          "invalid": 0,
+          "ambiguous": 1,
+          "empty": 1,
+          "non_empty": 10,
+          "outlier_flagged": 0,
+          "unit_converted": 0
+        },
+        "site": {
+          "total": 11,
+          "ok": 11,
+          "missing": 0,
+          "not_detected": 0,
+          "below_lod": 0,
+          "invalid": 0,
+          "ambiguous": 0,
+          "empty": 0,
+          "non_empty": 11,
+          "outlier_flagged": 0,
+          "unit_converted": 0
+        },
+        "NO3_mg/L": {
+          "total": 11,
+          "ok": 7,
+          "missing": 2,
+          "not_detected": 1,
+          "below_lod": 0,
+          "invalid": 1,
+          "ambiguous": 0,
+          "empty": 4,
+          "non_empty": 7,
+          "outlier_flagged": 1,
+          "unit_converted": 0
+        },
+        "PO4_µg/mL": {
+          "total": 11,
+          "ok": 10,
+          "missing": 0,
+          "not_detected": 0,
+          "below_lod": 1,
+          "invalid": 0,
+          "ambiguous": 0,
+          "empty": 1,
+          "non_empty": 10,
+          "outlier_flagged": 0,
+          "unit_converted": 1
+        },
+        "T_°C": {
+          "total": 11,
+          "ok": 10,
+          "missing": 0,
+          "not_detected": 0,
+          "below_lod": 0,
+          "invalid": 1,
+          "ambiguous": 0,
+          "empty": 1,
+          "non_empty": 10,
+          "outlier_flagged": 0,
+          "unit_converted": 0
+        },
+        "note": {
+          "total": 11,
+          "ok": 1,
+          "missing": 10,
+          "not_detected": 0,
+          "below_lod": 0,
+          "invalid": 0,
+          "ambiguous": 0,
+          "empty": 10,
+          "non_empty": 1,
+          "outlier_flagged": 0,
+          "unit_converted": 0
+        }
+      },
+      "duplicates": {
+        "key_fields": [
+          "sample_id"
+        ],
+        "groups": 2,
+        "merged_identical": 1,
+        "conflicts_need_review": 1,
+        "conflict_rows": 1,
+        "merged_rows": 1,
+        "key_missing_rows": 1,
+        "candidates": 0
+      },
+      "outliers": {
+        "NO3_mg/L": {
+          "low": "-30.25",
+          "high": "71.75",
+          "q1": "8",
+          "q3": "33.5",
+          "iqr": "25.5",
+          "n": "7"
+        },
+        "PO4_µg/mL": {
+          "low": "0.05",
+          "high": "1.25",
+          "q1": "0.5",
+          "q3": "0.8",
+          "iqr": "0.3",
+          "n": "10"
+        },
+        "T_°C": {
+          "low": "6.20",
+          "high": "11.00",
+          "q1": "8",
+          "q3": "9.2",
+          "iqr": "1.2",
+          "n": "10"
+        }
+      },
+      "source": {
+        "file": "measurements.csv",
+        "sha256": "639ac753ee3ac4c7ea0fa3e4c77452a7eb4bf4bc8c7c518d9926709f3a099c7e",
+        "bytes": 569,
+        "encoding": "utf-8-sig",
+        "bom": "utf-8",
+        "mojibake_repaired": true,
+        "delimiter": ";",
+        "note": "UTF-8 BOM stripped，并修复了 utf-8 被当作 latin-1 读取的乱码",
+        "ragged_rows": 0
+      }
+    },
+    "verification": {
+      "status": "pass",
+      "rows_in": 13,
+      "rows_out": 11,
+      "checks": {
+        "no_imputation": true,
+        "values_rederived": true,
+        "report_matches_table": true,
+        "rows_accounted": true,
+        "rules_recorded": true,
+        "snapshot_intact": true,
+        "keys_unique": true
+      },
+      "errors": [],
+      "warnings": [],
+      "counts": {
+        "errors": 0,
+        "by_kind": {}
+      }
+    }
+  },
+  "evidence": {
+    "convention": "每个单元格：原始值、规范化值、状态、规则、理由都写入 cell_status.csv；报告数字由 cleaned.csv 复核一致",
+    "rows_in": 13,
+    "rows_out": 11,
+    "encoding": "utf-8-sig",
+    "delimiter": ";",
+    "row_dispositions": {
+      "0": "kept",
+      "3": "merged_identical",
+      "1": "kept",
+      "2": "kept",
+      "4": "kept",
+      "5": "conflict_dropped",
+      "6": "kept",
+      "7": "kept",
+      "8": "kept",
+      "9": "kept",
+      "10": "kept",
+      "11": "kept",
+      "12": "key_missing"
+    }
+  },
+  "uncertainty": [
+    {
+      "kind": "key_conflict_needs_review",
+      "detail": "1 组记录主键相同但字段值不一致，已保留非空字段最多的一条并逐字段记录差异",
+      "keys": [
+        [
+          "s-004"
+        ]
+      ]
+    },
+    {
+      "kind": "key_missing_rows",
+      "detail": "1 行主键为空，已保留并标记"
+    },
+    {
+      "kind": "ambiguous_dates",
+      "detail": "1 个日期无法判断日/月顺序，保留原值待确认"
+    }
+  ],
+  "unresolved_fields": [],
+  "quality": {
+    "rows_in": 13,
+    "rows_out": 11,
+    "rows_merged_identical": 1,
+    "conflict_groups": 1,
+    "key_missing_rows": 1,
+    "conversions": 1,
+    "verification_status": "pass"
+  },
+  "artifacts": {
+    "cleaned": "cleaned.csv",
+    "cell_status": "cell_status.csv",
+    "qc_report": "qc_report.json",
+    "qc_report_md": "qc_report.md",
+    "duplicates": "duplicates.json",
+    "unit_conversions": "unit_conversions.json",
+    "provenance": "provenance.json",
+    "verification": "verification.json"
+  },
+  "run": {
+    "command": "python3 src/run_case.py --input <case> --output <out>",
+    "seconds": 0.04
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic table generated by examples/make_demo_case.py; not an official case result"
+}

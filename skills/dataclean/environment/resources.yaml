@@ -1,0 +1,110 @@
+# Resource entry point for the dataclean skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: dataclean
+version: 1.0.0
+summary: >-
+  Clean a scientific table without inventing values. Repairs storage faults (BOM,
+  mojibake, delimiter, thousands separators), classifies every cell as ok, missing,
+  not_detected, below_lod, invalid or ambiguous, converts units with a recorded
+  factor, flags statistical outliers without deleting them, groups duplicates by the
+  declared primary key with an explicit keep/drop basis, and builds a field-level QC
+  report whose numbers are re-checked against the written table.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json, the table, the dictionary and rules (default /input)"
+    output: "output directory (default /app/output)"
+    table: "explicit table path, if the case does not name one"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  packages:
+    - name: PyYAML
+      version: ">=5"
+      required: false
+      install: "pip install pyyaml"
+      used_for: "YAML data dictionaries; a small built-in parser is used when absent"
+  standard_library_core: true
+  note: "No network access. Core uses csv, decimal, hashlib, re and statistics only."
+
+inputs:
+  table: [".csv", ".tsv", ".txt", ".dat"]
+  dictionary: ["dictionary.json", "schema.json", "*.yaml", "Markdown table", "any JSON with fields/columns"]
+  workorder: ["workorder.md", "any .md mentioning 清洗/工单/动作"]
+  case: ["case.json with case_id and output_contract"]
+
+cell_statuses:
+  ok: "parsed and inside the dictionary range; value is written"
+  missing: "empty or a declared missing code; no value written"
+  not_detected: "'未检测' / 'ND'; no value written (not the same as zero)"
+  below_lod: "'<0.05' / '<LOD'; no value written"
+  invalid: "unparseable or outside [min, max]; no value written"
+  ambiguous: "a date whose day/month order cannot be resolved; raw text kept, no value"
+
+checks:
+  - no_imputation        # value_invented
+  - values_rederived     # value_not_derived
+  - report_matches_table # report_mismatch
+  - rows_accounted       # row_unaccounted
+  - rules_recorded       # rules_not_recorded
+  - snapshot_intact      # snapshot_changed
+  - keys_unique          # duplicate_key_left
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "read -> match dictionary -> classify cells -> dedupe -> flags -> write -> report -> verify"
+  - path: ../src/io_snapshot.py
+    kind: module
+    description: "byte snapshot + sha256, encoding detection, word-level mojibake repair, delimiter sniffing"
+  - path: ../src/spec.py
+    kind: module
+    description: "data dictionary / QC rules / workorder loading and unit conversion table"
+  - path: ../src/dispose.py
+    kind: module
+    description: "cell classification into six statuses, number/date parsing, Tukey fences"
+  - path: ../src/dedupe.py
+    kind: module
+    description: "primary-key grouping, keep/drop decisions, conflict recording, candidate duplicates"
+  - path: ../src/verify.py
+    kind: module
+    description: "seven consistency checks"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates the synthetic dirty table, dictionary and workorder"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean pass verifies; six tamperings must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+provided_by_runtime:
+  # Declared by the challenge; the skill uses these when present.
+  - name: scientific-python
+    used_for: "运行与数值环境"
+  - name: official-deepseek-harness
+    used_for: "评测镜像的 Agent 运行时"
+  - name: office-renderer
+    used_for: "若输入表为 Office 格式，可在渲染后读取（当前仅支持文本表格）"
+
+limits:
+  - "Rule-based and conservative: no range check unless the dictionary states one."
+  - "Missing / not-detected codes have a common default set; a dictionary can extend it."
+  - "Ambiguous dates (both parts <= 12) are preserved and flagged, never guessed."
+  - "Key conflicts keep the most complete row and record the differences; the final choice belongs to the author."
+  - "No statistical modelling, chart styling or database access."
