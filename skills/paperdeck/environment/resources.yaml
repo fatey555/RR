@@ -1,0 +1,132 @@
+# Resource entry point for the paperdeck skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that reads the skill and processes the fixed cases. Paths are relative to
+# this file's directory (environment/).
+
+name: paperdeck
+version: 1.0.0
+summary: >-
+  Turn a research paper PDF into an editable academic presentation with a page-level
+  evidence trail: extract sections, figure/table captions and page numbers; plan a
+  narrative (title, problem, approach, one evidence slide per figure/table,
+  limitations, takeaways, sources); build a PPTX on the case template without
+  changing its theme; write speaker notes; map every slide to paper page/section/
+  figure/quote/numbers; render PDF+PNG previews; verify slide count, template
+  preservation, notes, quotes on their cited page, number traceability, figure
+  references, text fit, editability and previews.
+
+entrypoint:
+  command: python3 src/run_case.py ${INPUT_DIR:-/input} ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input_dir: "directory with case.json, task.md, the paper PDF and optional template/deck"
+    output_dir: "output directory for the PPTX, PDF, previews, JSON results"
+
+runtime:
+  python: ">=3.10"
+  required_packages:
+    - name: python-pptx
+      used_for: "read the template/master, add slides on its layouts, fill placeholders, notes, pictures"
+    - name: pymupdf
+      used_for: "read PDF pages, section lines, captions, image rects; crop evidence regions; render PDF previews"
+  optional:
+    - name: LibreOffice (soffice)
+      used_for: "PPTX to PDF conversion and PNG previews when available"
+    - name: PowerPoint COM (Windows)
+      used_for: "PPTX to PDF conversion when PowerPoint is installed"
+    - name: office renderer tool (harness)
+      used_for: "PPTX to PDF conversion; place presentation.pdf then run src/verify_output.py"
+  note: "No fake previews: a PDF/PNG preview is recorded only when a real converter produced it."
+
+inputs:
+  case: "case.json: paper, template/starting_deck, max_slides/min_slides, language, audience, duration_min, title, output_contract"
+  files: "*.pdf (paper), *.pptx (template or starting deck)"
+  constraints: "{max_slides, min_slides, language, audience, duration_min}"
+
+outputs:
+  presentation: "presentation.pptx (editable; template master/layouts/theme kept)"
+  previews: "presentation.pdf + previews/slide-XX.png (only when rendered)"
+  outline: "outline.json — per-slide title, bullets, image, notes, sources"
+  evidence_map: "evidence_map.json — per slide: paper page, section, figure/table label, verbatim quote, numbers"
+  manifest: "manifest.json — layout names, written shapes, text, font size, box geometry, images, template path"
+  render_record: "render_record.json — converter, pdf, previews, pages, availability"
+  verification: "verification.json — 13 checks against the saved PPTX and the paper text"
+  result: "result.json — output_contract fields, status, uncertainty, artifacts"
+
+checks:
+  - file_opens
+  - slide_count
+  - template_preserved
+  - placeholders_filled
+  - notes_present
+  - notes_not_repeated
+  - evidence_complete
+  - numbers_traceable
+  - figure_refs_valid
+  - text_fits
+  - editable
+  - render
+  - language_labels
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "paper -> plan -> deck -> evidence map -> render -> verify -> result.json"
+  - path: ../src/paper.py
+    kind: module
+    description: "PDF parsing: pages, sections, figure/table captions with page, evidence crops, sentence splitter"
+  - path: ../src/outline.py
+    kind: module
+    description: "narrative and page plan: bullets quoted from the paper, notes, per-slide sources"
+  - path: ../src/deck.py
+    kind: module
+    description: "template-based PPTX build: layout by placeholder types, placeholder fill, adaptive font size, notes, pictures, manifest, theme fingerprint"
+  - path: ../src/render.py
+    kind: module
+    description: "PPTX -> PDF via soffice or PowerPoint COM; PDF -> page PNGs; honest 'unavailable'"
+  - path: ../src/verify.py
+    kind: module
+    description: "13 checks reading the saved PPTX back"
+  - path: ../src/verify_output.py
+    kind: entrypoint
+    description: "re-render previews from an externally produced presentation.pdf and re-verify"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates a synthetic 3-page paper (Fig. 1, Table 1) and a PPTX template"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean deck verifies; ten wrong outcomes must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the text-file-only submission rule"
+
+provided_by_runtime:
+  - name: official-deepseek-harness
+    used_for: "评测镜像的 Agent 运行时"
+  - name: pdf-text-tool / pdf-render-tool / ocr-tool
+    used_for: "读取与渲染论文；本技能默认用 pymupdf，需要时可用这些工具"
+  - name: office-renderer
+    used_for: "把生成的可编辑 PPTX 导出为 PDF 预览（脚本无转换器时）；之后运行 verify_output.py"
+  - name: scientific-python
+    used_for: "可选：重新出图或分析（本技能不重新设计图形）"
+
+submission_rules:
+  text_only: "提交包只收文本类文件；pptx/pdf/png 等二进制文件不合法，由运行时生成"
+  submission_md: "包根目录 SUBMISSION.md：好任务 / 好作品 / 好效果"
+  github_url: "包根目录 GITHUB_URL.txt，第一行仓库/目录链接，第二行可选相对文件"
+
+limits:
+  - "Needs a text layer in the paper PDF; scanned PDFs yield little content and are reported."
+  - "Section and figure/table recognition is heuristic (regex + layout); unusual journal layouts may need adjustment."
+  - "Authors/year/venue are not fabricated; the title slide subtitle uses only the case audience."
+  - "Language: slide titles and notes follow the requested language; quoted bullets stay in the paper's language."
+  - "Special template features (table placeholders, SmartArt) are not handled."
+  - "Rendering needs LibreOffice, PowerPoint COM or the harness office renderer; otherwise previews are honestly absent."
+  - "The three fixed platform cases were not available; validation used a synthetic paper and template."
