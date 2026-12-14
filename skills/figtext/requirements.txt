@@ -1,0 +1,4 @@
+# Python 3.10+; core uses only the standard library.
+# Optional for PNG previews: Pillow (rasteriser), fontTools (glyph coverage).
+Pillow>=9
+fonttools>=4

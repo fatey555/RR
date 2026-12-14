@@ -1,0 +1,123 @@
+# Resource entry point for the figtext skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that reads the skill and processes the fixed cases. Paths are relative to
+# this file's directory (environment/).
+
+name: figtext
+version: 1.0.0
+summary: >-
+  Correct the text in a scientific figure and typeset it in the required language:
+  match target labels in the SVG, replace them with the exact case-provided wording
+  (zh / en / bilingual, never translated), wrap long labels and keep a legible font
+  size without overlap, preserve every other element and label, and emit the updated
+  SVG, a PNG preview, a per-label check and result.json.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json, the figure SVG and the label table"
+    output: "output directory (default /app/output)"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  standard_library_core: true
+  optional_packages:
+    - name: pillow
+      used_for: "built-in SVG→PNG rasteriser"
+    - name: fonttools
+      used_for: "glyph-coverage font choice so µ/°C/subscripts render"
+    - name: cairosvg
+      used_for: "preferred SVG→PNG renderer when installed"
+  external_commands_optional: ["rsvg-convert", "inkscape", "magick"]
+  note: >-
+    Core (read case, match labels, wrap/place text, verify, export) uses only the
+    Python standard library. Without a renderer the SVG deliverables still exist and
+    the missing previews are reported honestly.
+
+inputs:
+  case: ["case.json with labels / language / font / symbols / figures / output_contract"]
+  figure: ["*.svg in the input directory"]
+  label_entry: "{id, old, zh?, en?, new?, bbox?, max_width?, font_size?, anchor?}"
+  language: ["zh", "en", "bilingual"]
+  font: "{family, min_size, max_size}"
+  symbols: "{wrong form: correct form}"
+
+rules:
+  text: "replacement text is exactly the case-provided text; no translation, no dropped qualifier"
+  language: "zh / en / bilingual exactly as requested; en-only must contain no Chinese"
+  matching: "by element id, then original old text (exact → substring), then bbox"
+  width: "CJK ≈ 1em, Latin ≈ 0.56em; wrap Latin at words, CJK at characters"
+  placement: "one <tspan> per line with absolute x/y; multi-line block centred on the original baseline"
+  preservation: "only target <text> elements change; all other elements untouched"
+
+checks:
+  - graphics_preserved
+  - non_target_text_preserved
+  - target_text_correct
+  - old_text_removed
+  - language_mode
+  - no_overlap
+  - inside_canvas
+  - font_floor
+  - lines_fit
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "read case -> match labels -> replace text -> wrap/place -> verify -> export"
+  - path: ../src/caseio.py
+    kind: module
+    description: "case schema adapter: labels, language mode, font rules, symbol map, figure files"
+  - path: ../src/svgtext.py
+    kind: module
+    description: "text matching/content, width estimate, wrapping, tspan placement, bboxes"
+  - path: ../src/verify.py
+    kind: module
+    description: "nine checks; target and old text are re-read from the output SVG"
+  - path: ../src/render.py
+    kind: module
+    description: "SVG→PNG preview: cairosvg/rsvg/inkscape/magick, else built-in PIL rasteriser"
+  - path: ../src/svgtools.py
+    kind: module
+    description: "SVG parsing helpers used by the preview rasteriser"
+  - path: ../prompts.md
+    kind: document
+    description: "image-model prompt template and acceptance checklist (bitmap-figure route)"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates the synthetic figure with typo, formula, unit and temperature labels"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json with a zh/en label table"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean figure verifies; eight wrong outcomes must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the text-file-only submission rule"
+
+provided_by_runtime:
+  - name: official-deepseek-harness
+    used_for: "评测镜像的 Agent 运行时"
+  - name: image-model (optional)
+    used_for: "位图图稿或环境要求时的改字路线；提示词与验收见 prompts.md"
+
+submission_rules:
+  text_only: "提交包只收文本类文件；.png/.pdf/.docx/.pptx 不合法"
+  submission_md: "包根目录 SUBMISSION.md：好任务 / 好作品 / 好效果"
+  github_url: "包根目录 GITHUB_URL.txt，第一行仓库/目录链接，第二行可选相对文件"
+
+limits:
+  - "Only SVG text elements are edited; bitmap figures are reported, not altered."
+  - "Without a bbox the multi-line block is centred on the original baseline (no obstacle avoidance)."
+  - "Bilingual output is Chinese line above English line; order is fixed."
+  - "Subscripts are Unicode characters, not tspan baseline shifts."
+  - "The four fixed case inputs (wenyon dataset) could not be pulled without a bohr/wenyon login; the skill was validated on a synthetic figure only."
