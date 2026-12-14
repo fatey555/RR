@@ -1,0 +1,124 @@
+# Resource entry point for the plotkit skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: plotkit
+version: 1.0.0
+summary: >-
+  Publication-grade scientific figures with a data-linked manifest: choose the chart
+  from the data shape (boxplot by group, histogram, Spearman heatmap, scatter with a
+  least-squares line), draw at 183 mm / 300 dpi as PNG plus vector PDF and SVG, write
+  captions that carry n and mark definitions, and record every visual element's
+  statistics, encoding, axis, palette contrast and font size so the verifier can
+  re-compute them from the source data.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the data table(s) or SQLite database"
+    output: "output directory (default /app/output)"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  packages:
+    - name: numpy
+      version: ">=1.24"
+      required: true
+      used_for: "histogram, percentile, least squares"
+    - name: matplotlib
+      version: ">=3.6"
+      required: true
+      used_for: "rendering PNG/PDF/SVG"
+    - name: scipy
+      version: ">=1.10"
+      required: true
+      used_for: "Spearman correlation"
+    - name: pillow
+      version: ">=9"
+      required: true
+      used_for: "reading PNG pixel size"
+  fonts:
+    cjk: ["Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "SimHei",
+          "WenQuanYi Micro Hei", "Source Han Sans SC", "PingFang SC", "Arial Unicode MS"]
+    fallback: "DejaVu Sans; labels switch to English when no CJK font is found"
+  note: "No network access."
+
+chart_selection:
+  grouped_numeric: "boxplot by group (bar+error rejected: hides distribution; pie rejected: angle exaggerates)"
+  numeric_only: "histogram (pie rejected for continuous data)"
+  many_numeric: "Spearman heatmap (scatter matrix unreadable above ~4 variables; Pearson sensitive to skew)"
+  two_numeric: "scatter + least-squares line (line chart implies an order; bar loses resolution)"
+  group_cap: "more than 5 categories: no grouped colours (grayscale not separable) -> ungrouped figure with a note"
+
+readability:
+  palette: "Okabe-Ito 5-colour subset: #000000 #E69F00 #F0E442 #0072B2 #CC79A7"
+  min_delta_e: 15.0
+  min_gray_luminance_diff: 0.08
+  min_font_pt: 7.0
+  width_mm: 183.0
+  dpi: 300
+  pdf_fonttype: 42
+  axis_rule: "boxplot y-axis follows the data (not zero-based) and is flagged; histogram y-axis starts at 0"
+
+checks:
+  - panels_match_data
+  - axis_covers_data
+  - palette_contrast
+  - font_floor
+  - export_spec
+  - labels_present
+  - chart_type_valid
+  - files_readable
+  - captions_present
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "load -> plan -> render -> manifest -> captions -> verify -> export"
+  - path: ../src/dataio.py
+    kind: module
+    description: "CSV/TSV and SQLite loading, missing/sentinel/duplicate profiling"
+  - path: ../src/charts.py
+    kind: module
+    description: "chart plan, rendering (PNG/PDF/SVG), manifest with per-element statistics"
+  - path: ../src/captions.py
+    kind: module
+    description: "self-contained captions and the recommendation/rejection notes"
+  - path: ../src/verify.py
+    kind: module
+    description: "nine checks: elements vs data, axes, palette contrast, font, export, labels, chart type, files"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates the synthetic CSV + SQLite demo"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean figures verify; eight wrong figures must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+provided_by_runtime:
+  - name: scientific-python
+    used_for: "matplotlib / numpy / scipy / pillow 绘图环境"
+  - name: SQLite
+    used_for: "读取 .db/.sqlite 数据表"
+  - name: official-deepseek-harness
+    used_for: "评测镜像的 Agent 运行时"
+
+limits:
+  - "Wide tables only; long (key/value) tables are not reshaped."
+  - "No time-series line chart: a date column is not auto-detected as a trend."
+  - "Units are not invented: without a data dictionary the axis label carries no unit and the gap is recorded."
+  - "Statistical tests and significance markers are not embedded; only correlation and regression lines are drawn."
+  - "More than 5 groups are not colour-coded (grayscale separation would fail); the ungrouped figure is drawn and the reason recorded."
