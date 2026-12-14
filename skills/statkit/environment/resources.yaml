@@ -1,0 +1,123 @@
+# Resource entry point for the statkit skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: statkit
+version: 1.0.0
+summary: >-
+  Statistical analysis with reproducible evidence: profile columns, missing and
+  duplicates; test normality and variance homogeneity; choose the test from the data
+  (Student/Welch/Mann-Whitney, ANOVA/Welch ANOVA/Kruskal-Wallis with Holm post-hoc,
+  Spearman, OLS); report effect sizes with confidence intervals; guard the
+  interpretation; re-run every test to check its p-value. Reads CSV/TSV and SQLite.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the data table(s) or SQLite database"
+    output: "output directory (default /app/output)"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  packages:
+    - name: numpy
+      version: ">=1.24"
+      install: "pip install numpy"
+      required: true
+      used_for: "least squares, bootstrap resampling"
+    - name: scipy
+      version: ">=1.10"
+      install: "pip install scipy"
+      required: true
+      used_for: "distributions, Shapiro-Wilk, Levene, t/F/chi-square tests, noncentral t"
+  note: "No network access. Without numpy/scipy the skill still profiles the data and reports status=partial."
+
+inputs:
+  data: [".csv", ".tsv", ".txt", ".dat", ".db", ".sqlite", ".sqlite3"]
+  request_keys: ["outcome", "target", "dependent", "response", "group", "groups", "by",
+                 "treatment", "class", "factor", "compare"]
+  auto_plan: >-
+    a categorical column with 2-12 levels becomes the group column; every numeric column
+    (identifier columns excluded) is compared across groups; with no group column the
+    plan is Spearman correlations plus OLS for a declared outcome
+
+method_selection:
+  two_groups: ["Student t (normal + equal variance)", "Welch t (normal, unequal variance)",
+               "Mann-Whitney U (small group non-normal)"]
+  multi_groups: ["ANOVA + Holm pairwise Welch t", "Welch ANOVA + Holm pairwise Welch t",
+                 "Kruskal-Wallis + Holm pairwise Mann-Whitney"]
+  no_group: ["Spearman correlation matrix (Holm)", "OLS regression"]
+
+effect_sizes:
+  t: "Hedges g (with Cohen's d and the small-sample correction J)"
+  mann_whitney: "rank-biserial"
+  anova: "eta squared and omega squared"
+  kruskal: "epsilon squared"
+  correlation: "Spearman rho"
+  regression: "R squared and adjusted R squared"
+  categorical: "Cramer's V"
+
+checks:
+  - method_matched
+  - p_reproducible
+  - ci_consistent
+  - effects_present
+  - multiplicity_applied
+  - n_reported
+  - interpretation_guarded
+  - duplicates_reported
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "load -> profile -> plan -> assumptions -> tests -> effects -> interpret -> verify -> export"
+  - path: ../src/datasets.py
+    kind: module
+    description: "CSV/TSV and SQLite loading, column profiling, missing/sentinel/duplicate counts"
+  - path: ../src/stats_core.py
+    kind: module
+    description: "distributions-driven tests, effect sizes, confidence intervals, OLS"
+  - path: ../src/analyze.py
+    kind: module
+    description: "test choice from assumptions, pairwise post-hoc with Holm, correlation family"
+  - path: ../src/interpret.py
+    kind: module
+    description: "guarded statements with significance/direction/magnitude/caveat"
+  - path: ../src/verify.py
+    kind: module
+    description: "eight machine checks on the statistics"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates the synthetic CSV + SQLite demo"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean analysis verifies; seven wrong statistics must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+provided_by_runtime:
+  - name: scientific-python
+    used_for: "numpy / scipy 统计计算环境"
+  - name: SQLite
+    used_for: "读取 .db/.sqlite 数据表"
+  - name: official-deepseek-harness
+    used_for: "评测镜像的 Agent 运行时"
+
+limits:
+  - "Independent samples only; paired/repeated-measures designs are treated as independent."
+  - "No ANCOVA, mixed models or Q-Q plots."
+  - "Effect-size intervals use different methods per effect (bootstrap / noncentral t / approximation), each labelled."
+  - "Identifier columns are excluded from analysis; sentinel values are treated as missing only when far outside the bulk."
+  - "Correlation and regression are reported as association, never as causation."

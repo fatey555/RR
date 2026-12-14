@@ -1,0 +1,1334 @@
+{
+  "case_id": "demo-statkit",
+  "status": "ok",
+  "dataset": {
+    "primary": "study.db:plants",
+    "names": [
+      "measurements.csv",
+      "study.db:plants"
+    ]
+  },
+  "outputs": {
+    "analyses": [
+      {
+        "dataset": "measurements.csv",
+        "id": "measurements.csv::value1~site",
+        "kind": "group_comparison",
+        "outcome": "value1",
+        "group": "site",
+        "unit": null,
+        "groups": [
+          "A",
+          "B",
+          "C"
+        ],
+        "n_by_group": {
+          "A": 19,
+          "B": 20,
+          "C": 19
+        },
+        "missing_rows": 15,
+        "assumption": {
+          "normality": [
+            {
+              "group": "A",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9562891968694709,
+              "p": 0.5016922594379185,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "B",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9422385510994009,
+              "p": 0.2642230238226191,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "C",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.8401354893622415,
+              "p": 0.00465522679036588,
+              "normal": false,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            }
+          ],
+          "variance": {
+            "available": true,
+            "test": "Levene (median)",
+            "statistic": 1.0716988850657254,
+            "p": 0.34946791356615087,
+            "equal": true,
+            "alpha": 0.05
+          },
+          "variance_ratio": 1.7255012747762681,
+          "min_group_n": 19,
+          "rule": "有组偏离正态 → Kruskal-Wallis，事后两两 Mann-Whitney（Holm）"
+        },
+        "test": {
+          "name": "Kruskal-Wallis",
+          "test": "kruskal_wallis",
+          "statistic": 5.862739549047973,
+          "p": 0.05332394631378218,
+          "k": 3,
+          "n": 58,
+          "effect": {
+            "name": "epsilon squared",
+            "value": 0.07023162816450859,
+            "ci": [
+              -0.0213668271383784,
+              0.2730355928360914
+            ]
+          },
+          "summary": [
+            {
+              "n": 19,
+              "median": 10.899,
+              "iqr": 3.0715000000000003
+            },
+            {
+              "n": 20,
+              "median": 12.4765,
+              "iqr": 3.899750000000001
+            },
+            {
+              "n": 19,
+              "median": 10.175,
+              "iqr": 2.168000000000001
+            }
+          ],
+          "assumption_rule": "有组偏离正态 → Kruskal-Wallis，事后两两 Mann-Whitney（Holm）"
+        },
+        "posthoc": [
+          {
+            "pair": [
+              "A",
+              "B"
+            ],
+            "test": "mann_whitney_u",
+            "statistic": 118.0,
+            "df": null,
+            "p": 0.04453961901813972,
+            "difference": null,
+            "ci": null,
+            "n1": 19,
+            "n2": 20,
+            "effect": {
+              "name": "rank-biserial",
+              "value": -0.3789473684210526,
+              "ci": [
+                -0.7460890065610766,
+                -0.011805730281028548
+              ]
+            },
+            "p_holm": 0.10167282474013364
+          },
+          {
+            "pair": [
+              "A",
+              "C"
+            ],
+            "test": "mann_whitney_u",
+            "statistic": 177.0,
+            "df": null,
+            "p": 0.9302071274953657,
+            "difference": null,
+            "ci": null,
+            "n1": 19,
+            "n2": 19,
+            "effect": {
+              "name": "rank-biserial",
+              "value": -0.01939058171745156,
+              "ci": [
+                -0.3913316606600526,
+                0.3525504972251495
+              ]
+            },
+            "p_holm": 0.9302071274953657
+          },
+          {
+            "pair": [
+              "B",
+              "C"
+            ],
+            "test": "mann_whitney_u",
+            "statistic": 266.0,
+            "df": null,
+            "p": 0.03389094158004455,
+            "difference": null,
+            "ci": null,
+            "n1": 20,
+            "n2": 19,
+            "effect": {
+              "name": "rank-biserial",
+              "value": 0.3999999999999999,
+              "ci": [
+                0.03285836185997587,
+                0.767141638140024
+              ]
+            },
+            "p_holm": 0.10167282474013364
+          }
+        ],
+        "posthoc_adjustment": "Holm within this outcome's pairwise family",
+        "meets_alpha": false,
+        "status": "tested"
+      },
+      {
+        "dataset": "measurements.csv",
+        "id": "measurements.csv::value2~site",
+        "kind": "group_comparison",
+        "outcome": "value2",
+        "group": "site",
+        "unit": null,
+        "groups": [
+          "A",
+          "B",
+          "C"
+        ],
+        "n_by_group": {
+          "A": 25,
+          "B": 24,
+          "C": 23
+        },
+        "missing_rows": 1,
+        "assumption": {
+          "normality": [
+            {
+              "group": "A",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9326328898535088,
+              "p": 0.09997992377539566,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "B",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.8576747152795551,
+              "p": 0.003044973990981192,
+              "normal": false,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "C",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.8403944356881288,
+              "p": 0.0018309122664191297,
+              "normal": false,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            }
+          ],
+          "variance": {
+            "available": true,
+            "test": "Levene (median)",
+            "statistic": 1.0507375009809474,
+            "p": 0.35520704927133817,
+            "equal": true,
+            "alpha": 0.05
+          },
+          "variance_ratio": 2.315437946286955,
+          "min_group_n": 23,
+          "rule": "有组偏离正态 → Kruskal-Wallis，事后两两 Mann-Whitney（Holm）"
+        },
+        "test": {
+          "name": "Kruskal-Wallis",
+          "test": "kruskal_wallis",
+          "statistic": 3.9996220792248836,
+          "p": 0.13536085866047828,
+          "k": 3,
+          "n": 72,
+          "effect": {
+            "name": "epsilon squared",
+            "value": 0.028980030133693966,
+            "ci": [
+              -0.023967688765691327,
+              0.21174901925464684
+            ]
+          },
+          "summary": [
+            {
+              "n": 25,
+              "median": 2.387,
+              "iqr": 3.36
+            },
+            {
+              "n": 24,
+              "median": 1.706,
+              "iqr": 1.706
+            },
+            {
+              "n": 23,
+              "median": 1.856,
+              "iqr": 2.209
+            }
+          ],
+          "assumption_rule": "有组偏离正态 → Kruskal-Wallis，事后两两 Mann-Whitney（Holm）"
+        },
+        "posthoc": [
+          {
+            "pair": [
+              "A",
+              "B"
+            ],
+            "test": "mann_whitney_u",
+            "statistic": 399.0,
+            "df": null,
+            "p": 0.04883261100964648,
+            "difference": null,
+            "ci": null,
+            "n1": 25,
+            "n2": 24,
+            "effect": {
+              "name": "rank-biserial",
+              "value": 0.33000000000000007,
+              "ci": [
+                0.0033333333333334103,
+                0.6566666666666667
+              ]
+            },
+            "p_holm": 0.14649783302893946
+          },
+          {
+            "pair": [
+              "A",
+              "C"
+            ],
+            "test": "mann_whitney_u",
+            "statistic": 327.0,
+            "df": null,
+            "p": 0.42088473994637876,
+            "difference": null,
+            "ci": null,
+            "n1": 25,
+            "n2": 23,
+            "effect": {
+              "name": "rank-biserial",
+              "value": 0.1373913043478261,
+              "ci": [
+                -0.1929474765195246,
+                0.4677300852151768
+              ]
+            },
+            "p_holm": 0.5097771040768633
+          },
+          {
+            "pair": [
+              "B",
+              "C"
+            ],
+            "test": "mann_whitney_u",
+            "statistic": 222.0,
+            "df": null,
+            "p": 0.25488855203843164,
+            "difference": null,
+            "ci": null,
+            "n1": 24,
+            "n2": 23,
+            "effect": {
+              "name": "rank-biserial",
+              "value": -0.19565217391304346,
+              "ci": [
+                -0.5293447339704729,
+                0.13804038614438596
+              ]
+            },
+            "p_holm": 0.5097771040768633
+          }
+        ],
+        "posthoc_adjustment": "Holm within this outcome's pairwise family",
+        "meets_alpha": false,
+        "status": "tested"
+      },
+      {
+        "dataset": "study.db:plants",
+        "id": "study.db:plants::sepal_len~species",
+        "kind": "group_comparison",
+        "outcome": "sepal_len",
+        "group": "species",
+        "unit": null,
+        "groups": [
+          "setosa",
+          "versicolor",
+          "virginica"
+        ],
+        "n_by_group": {
+          "setosa": 50,
+          "versicolor": 50,
+          "virginica": 50
+        },
+        "missing_rows": 0,
+        "assumption": {
+          "normality": [
+            {
+              "group": "setosa",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9835839710093257,
+              "p": 0.7094449458814444,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "versicolor",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9846606009383627,
+              "p": 0.7569195823480223,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "virginica",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9776324155758357,
+              "p": 0.45700767922835717,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            }
+          ],
+          "variance": {
+            "available": true,
+            "test": "Levene (median)",
+            "statistic": 0.16925533856331593,
+            "p": 0.8444575949812407,
+            "equal": true,
+            "alpha": 0.05
+          },
+          "variance_ratio": 1.0592644123212012,
+          "min_group_n": 50,
+          "rule": "各组正态且方差齐 → 单因素 ANOVA，事后两两 Welch t（Holm）"
+        },
+        "test": {
+          "name": "one-way ANOVA",
+          "test": "anova",
+          "statistic": 218.09826811484865,
+          "p": 1.024297974558036e-44,
+          "df_between": 2,
+          "df_within": 147,
+          "k": 3,
+          "n": 150,
+          "effect": {
+            "name": "eta squared",
+            "value": 0.747940889789334,
+            "omega_squared": 0.7432370945434326,
+            "ci": [
+              0.68624514447864,
+              0.8052068205963556
+            ]
+          },
+          "summary": [
+            {
+              "n": 50,
+              "mean": 4.9918000000000005,
+              "sd": 0.3890002360840793
+            },
+            {
+              "n": 50,
+              "mean": 5.9298,
+              "sd": 0.39825379048121196
+            },
+            {
+              "n": 50,
+              "mean": 6.6206000000000005,
+              "sd": 0.3869525626149615
+            }
+          ],
+          "assumption_rule": "各组正态且方差齐 → 单因素 ANOVA，事后两两 Welch t（Holm）"
+        },
+        "posthoc": [
+          {
+            "pair": [
+              "setosa",
+              "versicolor"
+            ],
+            "test": "welch_t",
+            "statistic": -11.914009675008925,
+            "df": 97.94588550943344,
+            "p": 9.217953691301977e-21,
+            "difference": -0.9379999999999997,
+            "ci": [
+              -1.094239870286758,
+              -0.7817601297132415
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": -2.3645195672140473,
+              "cohens_d": -2.382801935001785,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.2615123807915053,
+              "ci": [
+                -2.8713877242915675,
+                -1.8504224545745616
+              ],
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 1.8435907382603954e-20
+          },
+          {
+            "pair": [
+              "setosa",
+              "virginica"
+            ],
+            "test": "welch_t",
+            "statistic": -20.99089443820353,
+            "df": 97.99727027611338,
+            "p": 4.849836762916855e-38,
+            "difference": -1.6288,
+            "ci": [
+              -1.7827858973010473,
+              -1.4748141026989527
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": -4.165967796431186,
+              "cohens_d": -4.198178887640705,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.35794347299980306,
+              "ci": [
+                -4.862688259043359,
+                -3.4620258339949364
+              ],
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 1.4549510288750567e-37
+          },
+          {
+            "pair": [
+              "versicolor",
+              "virginica"
+            ],
+            "test": "welch_t",
+            "statistic": -8.796776274058798,
+            "df": 97.9188982446148,
+            "p": 4.9518439080337503e-14,
+            "difference": -0.6908000000000003,
+            "ci": [
+              -0.8466393968603136,
+              -0.534960603139687
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": -1.7458563653886514,
+              "cohens_d": -1.7593552548117595,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.23553482664601588,
+              "ci": null,
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 4.9518439080337503e-14
+          }
+        ],
+        "posthoc_adjustment": "Holm within this outcome's pairwise family",
+        "meets_alpha": true,
+        "status": "tested"
+      },
+      {
+        "dataset": "study.db:plants",
+        "id": "study.db:plants::sepal_wid~species",
+        "kind": "group_comparison",
+        "outcome": "sepal_wid",
+        "group": "species",
+        "unit": null,
+        "groups": [
+          "setosa",
+          "versicolor",
+          "virginica"
+        ],
+        "n_by_group": {
+          "setosa": 50,
+          "versicolor": 50,
+          "virginica": 50
+        },
+        "missing_rows": 0,
+        "assumption": {
+          "normality": [
+            {
+              "group": "setosa",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9563447769723339,
+              "p": 0.06250409560133795,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "versicolor",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9865813800632028,
+              "p": 0.8368845986851075,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "virginica",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9782413834318006,
+              "p": 0.48041648953452215,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            }
+          ],
+          "variance": {
+            "available": true,
+            "test": "Levene (median)",
+            "statistic": 0.14644561458097338,
+            "p": 0.8638985683932539,
+            "equal": true,
+            "alpha": 0.05
+          },
+          "variance_ratio": 1.1595274794468144,
+          "min_group_n": 50,
+          "rule": "各组正态且方差齐 → 单因素 ANOVA，事后两两 Welch t（Holm）"
+        },
+        "test": {
+          "name": "one-way ANOVA",
+          "test": "anova",
+          "statistic": 47.5155543913039,
+          "p": 1.211411274178929e-16,
+          "df_between": 2,
+          "df_within": 147,
+          "k": 3,
+          "n": 150,
+          "effect": {
+            "name": "eta squared",
+            "value": 0.3926400587949407,
+            "omega_squared": 0.3827950637620819,
+            "ci": [
+              0.3022030343179933,
+              0.4916704899948207
+            ]
+          },
+          "summary": [
+            {
+              "n": 50,
+              "mean": 3.445,
+              "sd": 0.34836205655751257
+            },
+            {
+              "n": 50,
+              "mean": 2.8026,
+              "sd": 0.3243568833169755
+            },
+            {
+              "n": 50,
+              "mean": 2.9764,
+              "sd": 0.3492718957243155
+            }
+          ],
+          "assumption_rule": "各组正态且方差齐 → 单因素 ANOVA，事后两两 Welch t（Holm）"
+        },
+        "posthoc": [
+          {
+            "pair": [
+              "setosa",
+              "versicolor"
+            ],
+            "test": "welch_t",
+            "statistic": 9.543233543782124,
+            "df": 97.50463839041005,
+            "p": 1.241493564261966e-15,
+            "difference": 0.6423999999999999,
+            "ci": [
+              0.508807665751133,
+              0.7759923342488667
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": 1.8940023606073983,
+              "cohens_d": 1.9086467087564247,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.24127714623277868,
+              "ci": [
+                1.4200693837865697,
+                2.361199135687275
+              ],
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 3.724480692785898e-15
+          },
+          {
+            "pair": [
+              "setosa",
+              "virginica"
+            ],
+            "test": "welch_t",
+            "statistic": 6.716983884618703,
+            "df": 97.99933326128355,
+            "p": 1.22462010884845e-09,
+            "difference": 0.4685999999999999,
+            "ci": [
+              0.3301566831436674,
+              0.6070433168563324
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": 1.3330893847734304,
+              "cohens_d": 1.3433967769237405,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.22141267917905125,
+              "ci": [
+                0.8989629500392788,
+                1.7616324858738828
+              ],
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 2.4492402176969e-09
+          },
+          {
+            "pair": [
+              "versicolor",
+              "virginica"
+            ],
+            "test": "welch_t",
+            "statistic": -2.578293111000618,
+            "df": 97.4681169956562,
+            "p": 0.011424976387013758,
+            "difference": -0.17379999999999995,
+            "ci": [
+              -0.3075799675829082,
+              -0.04002003241709173
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": -0.5117021621832427,
+              "cohens_d": -0.5156586222001235,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.20329662828794443,
+              "ci": [
+                -0.9059491587673998,
+                -0.11492914235697552
+              ],
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "medium"
+            },
+            "p_holm": 0.011424976387013758
+          }
+        ],
+        "posthoc_adjustment": "Holm within this outcome's pairwise family",
+        "meets_alpha": true,
+        "status": "tested"
+      },
+      {
+        "dataset": "study.db:plants",
+        "id": "study.db:plants::petal_len~species",
+        "kind": "group_comparison",
+        "outcome": "petal_len",
+        "group": "species",
+        "unit": null,
+        "groups": [
+          "setosa",
+          "versicolor",
+          "virginica"
+        ],
+        "n_by_group": {
+          "setosa": 50,
+          "versicolor": 50,
+          "virginica": 50
+        },
+        "missing_rows": 0,
+        "assumption": {
+          "normality": [
+            {
+              "group": "setosa",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9631392969668062,
+              "p": 0.12033870031420352,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "versicolor",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.975857427028325,
+              "p": 0.3932603290197559,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "virginica",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9739358433100257,
+              "p": 0.3320870526168528,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            }
+          ],
+          "variance": {
+            "available": true,
+            "test": "Levene (median)",
+            "statistic": 2.8004884138085426,
+            "p": 0.06402676396249428,
+            "equal": true,
+            "alpha": 0.05
+          },
+          "variance_ratio": 1.5039125953996342,
+          "min_group_n": 50,
+          "rule": "各组正态且方差齐 → 单因素 ANOVA，事后两两 Welch t（Holm）"
+        },
+        "test": {
+          "name": "one-way ANOVA",
+          "test": "anova",
+          "statistic": 1009.9345117783888,
+          "p": 1.3005393818967332e-86,
+          "df_between": 2,
+          "df_within": 147,
+          "k": 3,
+          "n": 150,
+          "effect": {
+            "name": "eta squared",
+            "value": 0.9321601820867285,
+            "omega_squared": 0.930807627965504,
+            "ci": [
+              0.9203797055296727,
+              0.9476980356074263
+            ]
+          },
+          "summary": [
+            {
+              "n": 50,
+              "mean": 1.5794,
+              "sd": 0.5263327495656204
+            },
+            {
+              "n": 50,
+              "mean": 4.3538,
+              "sd": 0.4291895066902979
+            },
+            {
+              "n": 50,
+              "mean": 5.702999999999999,
+              "sd": 0.44191720528457656
+            }
+          ],
+          "assumption_rule": "各组正态且方差齐 → 单因素 ANOVA，事后两两 Welch t（Holm）"
+        },
+        "posthoc": [
+          {
+            "pair": [
+              "setosa",
+              "versicolor"
+            ],
+            "test": "welch_t",
+            "statistic": -28.88653166258602,
+            "df": 94.18534360957297,
+            "p": 1.3592574863731816e-48,
+            "difference": -2.7744,
+            "ci": [
+              -2.9650942301638916,
+              -2.5837057698361083
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": -5.732979173955691,
+              "cohens_d": -5.777306332517204,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.4548476033780072,
+              "ci": null,
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 2.7185149727463633e-48
+          },
+          {
+            "pair": [
+              "setosa",
+              "virginica"
+            ],
+            "test": "welch_t",
+            "statistic": -42.427237373880395,
+            "df": 95.15053110577648,
+            "p": 1.289565330436355e-63,
+            "difference": -4.1236,
+            "ci": [
+              -4.316547137371335,
+              -3.9306528626286648
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": -8.420341739675495,
+              "cohens_d": -8.485447474776079,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.6324666744073704,
+              "ci": null,
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 3.868695991309065e-63
+          },
+          {
+            "pair": [
+              "versicolor",
+              "virginica"
+            ],
+            "test": "welch_t",
+            "statistic": -15.486690562137394,
+            "df": 97.9164229248449,
+            "p": 4.4766786518005205e-28,
+            "difference": -1.3491999999999997,
+            "ci": [
+              -1.5220885873029668,
+              -1.1763114126970327
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": -3.0735733698768835,
+              "cohens_d": -3.097338112427478,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.2965931841992986,
+              "ci": [
+                -3.6494548866712835,
+                -2.4902421439082736
+              ],
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 4.4766786518005205e-28
+          }
+        ],
+        "posthoc_adjustment": "Holm within this outcome's pairwise family",
+        "meets_alpha": true,
+        "status": "tested"
+      },
+      {
+        "dataset": "study.db:plants",
+        "id": "study.db:plants::petal_wid~species",
+        "kind": "group_comparison",
+        "outcome": "petal_wid",
+        "group": "species",
+        "unit": null,
+        "groups": [
+          "setosa",
+          "versicolor",
+          "virginica"
+        ],
+        "n_by_group": {
+          "setosa": 50,
+          "versicolor": 50,
+          "virginica": 50
+        },
+        "missing_rows": 0,
+        "assumption": {
+          "normality": [
+            {
+              "group": "setosa",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9120403665513135,
+              "p": 0.0012304312764840426,
+              "normal": false,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "versicolor",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9816400880679361,
+              "p": 0.6228970067976076,
+              "normal": true,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            },
+            {
+              "group": "virginica",
+              "available": true,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9384308198582189,
+              "p": 0.011683880564908659,
+              "normal": false,
+              "alpha": 0.05,
+              "note": "p < 0.05 视为偏离正态"
+            }
+          ],
+          "variance": {
+            "available": true,
+            "test": "Levene (median)",
+            "statistic": 0.5244383462144722,
+            "p": 0.5929909102774014,
+            "equal": true,
+            "alpha": 0.05
+          },
+          "variance_ratio": 1.2669756059029196,
+          "min_group_n": 50,
+          "rule": "各组正态且方差齐 → 单因素 ANOVA，事后两两 Welch t（Holm）"
+        },
+        "test": {
+          "name": "one-way ANOVA",
+          "test": "anova",
+          "statistic": 1159.9410396573192,
+          "p": 9.438814151404852e-91,
+          "df_between": 2,
+          "df_within": 147,
+          "k": 3,
+          "n": 150,
+          "effect": {
+            "name": "eta squared",
+            "value": 0.940410609314232,
+            "omega_squared": 0.9392191380385336,
+            "ci": [
+              0.9273415512496317,
+              0.9545127342642815
+            ]
+          },
+          "summary": [
+            {
+              "n": 50,
+              "mean": 0.2558,
+              "sd": 0.1716200121530953
+            },
+            {
+              "n": 50,
+              "mean": 1.278,
+              "sd": 0.18528521863575073
+            },
+            {
+              "n": 50,
+              "mean": 2.0166,
+              "sd": 0.19317550442590822
+            }
+          ],
+          "assumption_rule": "各组正态且方差齐 → 单因素 ANOVA，事后两两 Welch t（Holm）"
+        },
+        "posthoc": [
+          {
+            "pair": [
+              "setosa",
+              "versicolor"
+            ],
+            "test": "welch_t",
+            "statistic": -28.61968597940441,
+            "df": 97.43034957540654,
+            "p": 3.2267563122053823e-49,
+            "difference": -1.0222,
+            "ci": [
+              -1.0930837573989973,
+              -0.9513162426010026
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": -5.680019519186144,
+              "cohens_d": -5.723937195880882,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.4514612775332381,
+              "ci": [
+                -6.560820740642064,
+                -4.7925483986557404
+              ],
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 6.453512624410765e-49
+          },
+          {
+            "pair": [
+              "setosa",
+              "virginica"
+            ],
+            "test": "welch_t",
+            "statistic": -48.18409205647837,
+            "df": 96.65941720858532,
+            "p": 2.1802506089548512e-69,
+            "difference": -1.7608,
+            "ci": [
+              -1.8333313262481346,
+              -1.6882686737518653
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": -9.5628786280888,
+              "cohens_d": -9.636818411295673,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.7101699412545115,
+              "ci": [
+                -10.952024575878594,
+                -8.167874862168295
+              ],
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 6.540751826864554e-69
+          },
+          {
+            "pair": [
+              "versicolor",
+              "virginica"
+            ],
+            "test": "welch_t",
+            "statistic": -19.511655755295326,
+            "df": 97.83005879621287,
+            "p": 1.6986738544638972e-35,
+            "difference": -0.7385999999999999,
+            "ci": [
+              -0.8137222501904574,
+              -0.6634777498095424
+            ],
+            "n1": 50,
+            "n2": 50,
+            "effect": {
+              "name": "Hedges g",
+              "value": -3.8723899913322692,
+              "cohens_d": -3.902331151059065,
+              "correction_j": 0.9923273657289002,
+              "se_approx": 0.3407945745792175,
+              "ci": [
+                -4.535333331322374,
+                -3.202130976900617
+              ],
+              "ci_method": "noncentral-t inversion",
+              "direction": "positive means group 1 > group 2",
+              "interpretation": "large"
+            },
+            "p_holm": 1.6986738544638972e-35
+          }
+        ],
+        "posthoc_adjustment": "Holm within this outcome's pairwise family",
+        "meets_alpha": true,
+        "status": "tested"
+      }
+    ],
+    "interpretation": {
+      "statements": [
+        {
+          "id": "measurements.csv::value1~site",
+          "text": "变量 value1 按 site 分组：未达到统计显著差异（p ≥ 0.05）；检验 Kruskal-Wallis 的统计量 5.863，p=0.05332，各组样本量 A=19、B=20、C=19；epsilon squared=0.07023（95% CI -0.02137–0.273，按经验阈值属中）；注意：部分组正态性检验 p<0.05（C p=0.004655）；最小组样本量 19 < 30；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。",
+          "significant": false,
+          "p": 0.05332394631378218,
+          "effect": {
+            "name": "epsilon squared",
+            "value": 0.07023162816450859,
+            "ci": [
+              -0.0213668271383784,
+              0.2730355928360914
+            ]
+          },
+          "caveats": [
+            "部分组正态性检验 p<0.05（C p=0.004655）",
+            "最小组样本量 19 < 30"
+          ]
+        },
+        {
+          "id": "measurements.csv::value2~site",
+          "text": "变量 value2 按 site 分组：未达到统计显著差异（p ≥ 0.05）；检验 Kruskal-Wallis 的统计量 4，p=0.1354，各组样本量 A=25、B=24、C=23；epsilon squared=0.02898（95% CI -0.02397–0.2117，按经验阈值属小）；注意：部分组正态性检验 p<0.05（B p=0.003045、C p=0.001831）；最小组样本量 23 < 30；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。",
+          "significant": false,
+          "p": 0.13536085866047828,
+          "effect": {
+            "name": "epsilon squared",
+            "value": 0.028980030133693966,
+            "ci": [
+              -0.023967688765691327,
+              0.21174901925464684
+            ]
+          },
+          "caveats": [
+            "部分组正态性检验 p<0.05（B p=0.003045、C p=0.001831）",
+            "最小组样本量 23 < 30"
+          ]
+        },
+        {
+          "id": "study.db:plants::sepal_len~species",
+          "text": "变量 sepal_len 按 species 分组：存在统计显著差异；检验 one-way ANOVA 的统计量 218.1，p=1.024e-44，各组样本量 setosa=50、versicolor=50、virginica=50；eta squared=0.7479（95% CI 0.6862–0.8052，按经验阈值属大）；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。",
+          "significant": true,
+          "p": 1.024297974558036e-44,
+          "effect": {
+            "name": "eta squared",
+            "value": 0.747940889789334,
+            "omega_squared": 0.7432370945434326,
+            "ci": [
+              0.68624514447864,
+              0.8052068205963556
+            ]
+          },
+          "caveats": []
+        },
+        {
+          "id": "study.db:plants::sepal_wid~species",
+          "text": "变量 sepal_wid 按 species 分组：存在统计显著差异；检验 one-way ANOVA 的统计量 47.52，p=1.211e-16，各组样本量 setosa=50、versicolor=50、virginica=50；eta squared=0.3926（95% CI 0.3022–0.4917，按经验阈值属大）；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。",
+          "significant": true,
+          "p": 1.211411274178929e-16,
+          "effect": {
+            "name": "eta squared",
+            "value": 0.3926400587949407,
+            "omega_squared": 0.3827950637620819,
+            "ci": [
+              0.3022030343179933,
+              0.4916704899948207
+            ]
+          },
+          "caveats": []
+        },
+        {
+          "id": "study.db:plants::petal_len~species",
+          "text": "变量 petal_len 按 species 分组：存在统计显著差异；检验 one-way ANOVA 的统计量 1010，p=1.301e-86，各组样本量 setosa=50、versicolor=50、virginica=50；eta squared=0.9322（95% CI 0.9204–0.9477，按经验阈值属大）；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。",
+          "significant": true,
+          "p": 1.3005393818967332e-86,
+          "effect": {
+            "name": "eta squared",
+            "value": 0.9321601820867285,
+            "omega_squared": 0.930807627965504,
+            "ci": [
+              0.9203797055296727,
+              0.9476980356074263
+            ]
+          },
+          "caveats": []
+        },
+        {
+          "id": "study.db:plants::petal_wid~species",
+          "text": "变量 petal_wid 按 species 分组：存在统计显著差异；检验 one-way ANOVA 的统计量 1160，p=9.439e-91，各组样本量 setosa=50、versicolor=50、virginica=50；eta squared=0.9404（95% CI 0.9273–0.9545，按经验阈值属大）；注意：部分组正态性检验 p<0.05（setosa p=0.00123、virginica p=0.01168）；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。",
+          "significant": true,
+          "p": 9.438814151404852e-91,
+          "effect": {
+            "name": "eta squared",
+            "value": 0.940410609314232,
+            "omega_squared": 0.9392191380385336,
+            "ci": [
+              0.9273415512496317,
+              0.9545127342642815
+            ]
+          },
+          "caveats": [
+            "部分组正态性检验 p<0.05（setosa p=0.00123、virginica p=0.01168）"
+          ]
+        }
+      ],
+      "markdown": "# 统计分析与结果解读\n\n> 下列每句都绑定其统计量；统计显著不等同于实际重要性，置信区间描述估计精度而非个体范围。\n\n- 变量 value1 按 site 分组：未达到统计显著差异（p ≥ 0.05）；检验 Kruskal-Wallis 的统计量 5.863，p=0.05332，各组样本量 A=19、B=20、C=19；epsilon squared=0.07023（95% CI -0.02137–0.273，按经验阈值属中）；注意：部分组正态性检验 p<0.05（C p=0.004655）；最小组样本量 19 < 30；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。\n- 变量 value2 按 site 分组：未达到统计显著差异（p ≥ 0.05）；检验 Kruskal-Wallis 的统计量 4，p=0.1354，各组样本量 A=25、B=24、C=23；epsilon squared=0.02898（95% CI -0.02397–0.2117，按经验阈值属小）；注意：部分组正态性检验 p<0.05（B p=0.003045、C p=0.001831）；最小组样本量 23 < 30；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。\n- 变量 sepal_len 按 species 分组：存在统计显著差异；检验 one-way ANOVA 的统计量 218.1，p=1.024e-44，各组样本量 setosa=50、versicolor=50、virginica=50；eta squared=0.7479（95% CI 0.6862–0.8052，按经验阈值属大）；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。\n- 变量 sepal_wid 按 species 分组：存在统计显著差异；检验 one-way ANOVA 的统计量 47.52，p=1.211e-16，各组样本量 setosa=50、versicolor=50、virginica=50；eta squared=0.3926（95% CI 0.3022–0.4917，按经验阈值属大）；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。\n- 变量 petal_len 按 species 分组：存在统计显著差异；检验 one-way ANOVA 的统计量 1010，p=1.301e-86，各组样本量 setosa=50、versicolor=50、virginica=50；eta squared=0.9322（95% CI 0.9204–0.9477，按经验阈值属大）；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。\n- 变量 petal_wid 按 species 分组：存在统计显著差异；检验 one-way ANOVA 的统计量 1160，p=9.439e-91，各组样本量 setosa=50、versicolor=50、virginica=50；eta squared=0.9404（95% CI 0.9273–0.9545，按经验阈值属大）；注意：部分组正态性检验 p<0.05（setosa p=0.00123、virginica p=0.01168）；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。\n\n## 方法与限制\n\n- 检验按数据分布与方差选择：正态且方差齐 → Student t / ANOVA；方差不齐 → Welch；偏态 → Mann-Whitney / Kruskal-Wallis。\n- 多组两两比较与相关矩阵的 p 值经 Holm 校正。\n- 效应量给出点估计与 95% 置信区间（bootstrap 固定随机种子）。\n- 缺失值按可用完整观测处理，各组样本量见 analyses.json；未做任何填补。\n- 相关与回归只描述关联，不构成因果结论。\n"
+    },
+    "verification": {
+      "status": "pass",
+      "checks": {
+        "method_matched": true,
+        "p_reproducible": true,
+        "ci_consistent": true,
+        "effects_present": true,
+        "multiplicity_applied": true,
+        "n_reported": true,
+        "interpretation_guarded": true,
+        "duplicates_reported": true
+      },
+      "errors": [],
+      "counts": {
+        "errors": 0,
+        "by_kind": {}
+      }
+    }
+  },
+  "evidence": {
+    "convention": "每个检验带 n、假设检验、检验统计量、p、效应量与 95% 置信区间；p 值经重算复核",
+    "analyses": 6,
+    "tested": 6,
+    "verification_checks": {
+      "method_matched": true,
+      "p_reproducible": true,
+      "ci_consistent": true,
+      "effects_present": true,
+      "multiplicity_applied": true,
+      "n_reported": true,
+      "interpretation_guarded": true,
+      "duplicates_reported": true
+    }
+  },
+  "uncertainty": [
+    {
+      "kind": "missing_values",
+      "detail": "measurements.csv 存在缺失值，按可用观测分析，未填补",
+      "dataset": "measurements.csv",
+      "by_column": {
+        "value1": 15,
+        "value2": 1
+      }
+    },
+    {
+      "kind": "duplicate_rows",
+      "detail": "measurements.csv 有 1 行完全重复，已报告但未自动删除",
+      "dataset": "measurements.csv"
+    }
+  ],
+  "unresolved_fields": [],
+  "quality": {
+    "datasets": 2,
+    "analyses": 6,
+    "tested": 6,
+    "verification_status": "pass"
+  },
+  "artifacts": {
+    "analyses": "analyses.json",
+    "descriptive": "descriptive.json",
+    "interpretation": "interpretation.md",
+    "verification": "verification.json",
+    "provenance": "provenance.json",
+    "plan": "plan.json"
+  },
+  "run": {
+    "command": "python3 src/run_case.py --input <case> --output <out>",
+    "seconds": 1.14
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic data generated by examples/make_demo_case.py; not an official case result"
+}
