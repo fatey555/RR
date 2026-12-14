@@ -1,0 +1,734 @@
+{
+  "case_id": "demo-deckstudio",
+  "status": "ok",
+  "outputs": {
+    "presentation": {
+      "file": "presentation.pptx",
+      "slide_count": 8,
+      "layout_names_used": [
+        "Deck Content",
+        "Deck Title"
+      ],
+      "editable": true,
+      "pdf": "presentation.pdf",
+      "previews": [
+        "previews/slide-01.png",
+        "previews/slide-02.png",
+        "previews/slide-03.png",
+        "previews/slide-04.png",
+        "previews/slide-05.png",
+        "previews/slide-06.png",
+        "previews/slide-07.png",
+        "previews/slide-08.png"
+      ],
+      "notes_on_every_slide": true,
+      "template": "C:\\dsh work\\build\\deckstudio\\execution\\results\\case\\template.pptx"
+    },
+    "evidence_map": {
+      "paper": {
+        "file": "paper.pdf",
+        "pages": 3,
+        "title": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts"
+      },
+      "slides": [
+        {
+          "slide": 1,
+          "kind": "title",
+          "title": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts",
+          "sources": [
+            {
+              "paper_page": 1,
+              "section": "title",
+              "label": null,
+              "quote": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts",
+              "numbers": []
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "kind": "problem",
+          "title": "Research question",
+          "sources": [
+            {
+              "paper_page": 1,
+              "section": "abstract",
+              "label": null,
+              "quote": "Lignocellulosic biomass is an abundant feedstock, yet the selective conversion of xylose to furfural remains limited by competing side reactions.",
+              "numbers": []
+            },
+            {
+              "paper_page": 1,
+              "section": "abstract",
+              "label": null,
+              "quote": "We report a bifunctional zeolite catalyst that combines Bronsted and Lewis acid sites.",
+              "numbers": []
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "kind": "approach",
+          "title": "Approach",
+          "sources": [
+            {
+              "paper_page": 2,
+              "section": "methods",
+              "label": null,
+              "quote": "Bifunctional HZSM-5 catalysts were prepared by ion exchange.",
+              "numbers": [
+                "5"
+              ]
+            },
+            {
+              "paper_page": 2,
+              "section": "methods",
+              "label": null,
+              "quote": "The Si/Al ratio was varied from 25 to 100, and the total acid site density was measured by ammonia temperature-programmed desorption.",
+              "numbers": [
+                "100",
+                "25"
+              ]
+            },
+            {
+              "paper_page": 2,
+              "section": "methods",
+              "label": null,
+              "quote": "Xylose dehydration was carried out in a batch reactor at 160 to 200 degC for 1 to 4 h.",
+              "numbers": [
+                "1",
+                "160",
+                "200",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "kind": "evidence",
+          "title": "Fig. 1: Yield reaches 87.4% at 180 degC",
+          "sources": [
+            {
+              "paper_page": 2,
+              "section": "results",
+              "label": null,
+              "quote": "Furfural yield and selectivity as a function of reaction time at 180 degC.",
+              "numbers": [
+                "180"
+              ]
+            },
+            {
+              "paper_page": 2,
+              "section": "results",
+              "label": null,
+              "quote": "As shown in Fig. 1, the furfural yield increased quickly and reached 87.4% at 180 degC in 2.5 h, while the selectivity remained above 90%.",
+              "numbers": [
+                "1",
+                "180",
+                "2.5",
+                "87.4%",
+                "90%"
+              ]
+            },
+            {
+              "paper_page": 2,
+              "section": "results",
+              "label": null,
+              "quote": "Extending the reaction to 4 h reduced the yield to 79.1% because of humin formation.",
+              "numbers": [
+                "4",
+                "79.1%"
+              ]
+            },
+            {
+              "paper_page": 2,
+              "section": "results",
+              "label": "Fig. 1",
+              "quote": "Furfural yield and selectivity as a function of reaction time at 180 degC.",
+              "numbers": [
+                "180"
+              ]
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "kind": "evidence",
+          "title": "Table 1: Catalytic performance of the catalysts after 2.5 h at...",
+          "sources": [
+            {
+              "paper_page": 3,
+              "section": "results",
+              "label": null,
+              "quote": "Catalytic performance of the catalysts after 2.5 h at 180 degC.",
+              "numbers": [
+                "180",
+                "2.5"
+              ]
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "kind": "limitations",
+          "title": "Limitations and next steps",
+          "sources": [
+            {
+              "paper_page": 3,
+              "section": "discussion",
+              "label": null,
+              "quote": "A limitation of this study is that the catalyst was tested only in a batch reactor, and the long-term stability under continuous flow remains unknown.",
+              "numbers": []
+            },
+            {
+              "paper_page": 3,
+              "section": "discussion",
+              "label": null,
+              "quote": "Future work will address the scale-up of the catalyst and the regeneration procedure.",
+              "numbers": []
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "kind": "conclusion",
+          "title": "Takeaways",
+          "sources": [
+            {
+              "paper_page": 3,
+              "section": "conclusion",
+              "label": null,
+              "quote": "A bifunctional zeolite catalyst delivered a furfural yield of 87.4% at 180 degC in 2.5 h.",
+              "numbers": [
+                "180",
+                "2.5",
+                "87.4%"
+              ]
+            },
+            {
+              "paper_page": 3,
+              "section": "conclusion",
+              "label": null,
+              "quote": "The site balance between Bronsted and Lewis acidity controls the selectivity.",
+              "numbers": []
+            },
+            {
+              "paper_page": 3,
+              "section": "conclusion",
+              "label": null,
+              "quote": "The catalyst retained 94.1% of its activity after five cycles.",
+              "numbers": [
+                "94.1%"
+              ]
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "kind": "sources",
+          "title": "Sources",
+          "sources": [
+            {
+              "paper_page": 1,
+              "section": "title",
+              "label": null,
+              "quote": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts",
+              "numbers": []
+            }
+          ]
+        }
+      ],
+      "evidence_index": [
+        {
+          "label": "Fig. 1",
+          "kind": "figure",
+          "number": 1,
+          "caption": "Furfural yield and selectivity as a function of reaction time at 180 degC.",
+          "page": 2
+        },
+        {
+          "label": "Table 1",
+          "kind": "table",
+          "number": 1,
+          "caption": "Catalytic performance of the catalysts after 2.5 h at 180 degC.",
+          "page": 3
+        }
+      ]
+    },
+    "versions": [
+      {
+        "version": "v001",
+        "label": "build",
+        "note": "initial deck from the paper",
+        "created_at": "2026-12-14T23:35:28+08:00",
+        "files": [
+          "presentation.pptx",
+          "outline.json",
+          "manifest.json",
+          "evidence_map.json"
+        ],
+        "changes": [],
+        "presentation_sha256": "5c12c83198378688792caafe926d187a53e600a1276011870829f2c6a6e8451d"
+      },
+      {
+        "version": "v002",
+        "label": "edit 1: compress",
+        "note": "保留前 1 条要点（抽取式，未改写）",
+        "created_at": "2026-12-14T23:35:29+08:00",
+        "files": [
+          "presentation.pptx",
+          "outline.json",
+          "manifest.json",
+          "evidence_map.json"
+        ],
+        "changes": [
+          {
+            "id": "e1",
+            "action": "compress",
+            "instruction": "",
+            "status": "applied",
+            "note": "保留前 1 条要点（抽取式，未改写）",
+            "slide": 2,
+            "before": {
+              "title": "Research question",
+              "bullets": [
+                "Lignocellulosic biomass is an abundant feedstock, yet the selective conversion of xylose to furfural remains limited by competing side reactions.",
+                "We report a bifunctional zeolite catalyst that combines Bronsted and Lewis acid sites.",
+                "The furfural yield reached 87.4% at 180 degC in 2.5 h with a selectivity of 91.2%."
+              ],
+              "notes": "Transition: motivate the gap before any method. Emphasise the first bullet; the abstract is on p. 1. Ask the audience whether this gap is familiar."
+            },
+            "after": {
+              "title": "Research question",
+              "bullets": [
+                "Lignocellulosic biomass is an abundant feedstock, yet the selective conversion of xylose to furfural remains limited by competing side reactions."
+              ],
+              "notes": "Transition: motivate the gap before any method. Emphasise the first bullet; the abstract is on p. 1. Ask the audience whether this gap is familiar."
+            }
+          }
+        ],
+        "presentation_sha256": "694999fe5f3b0f3317342349d05c3f4b2030b33d79739b82f1f40e7cf448c121"
+      },
+      {
+        "version": "v003",
+        "label": "edit 2: expand",
+        "note": "新增 1 条论文原句",
+        "created_at": "2026-12-14T23:35:29+08:00",
+        "files": [
+          "presentation.pptx",
+          "outline.json",
+          "manifest.json",
+          "evidence_map.json"
+        ],
+        "changes": [
+          {
+            "id": "e2",
+            "action": "expand",
+            "instruction": "",
+            "status": "applied",
+            "note": "新增 1 条论文原句",
+            "slide": 2,
+            "before": {
+              "title": "Research question",
+              "bullets": [
+                "Lignocellulosic biomass is an abundant feedstock, yet the selective conversion of xylose to furfural remains limited by competing side reactions."
+              ],
+              "notes": "Transition: motivate the gap before any method. Emphasise the first bullet; the abstract is on p. 1. Ask the audience whether this gap is familiar."
+            },
+            "after": {
+              "title": "Research question",
+              "bullets": [
+                "Lignocellulosic biomass is an abundant feedstock, yet the selective conversion of xylose to furfural remains limited by competing side reactions.",
+                "We report a bifunctional zeolite catalyst that combines Bronsted and Lewis acid sites."
+              ],
+              "notes": "Transition: motivate the gap before any method. Emphasise the first bullet; the abstract is on p. 1. Ask the audience whether this gap is familiar."
+            }
+          }
+        ],
+        "presentation_sha256": "96ffc8a25c98608a160f0cf696e8c3627bd758cfdbc7050fd7f9c86d58ad07f4"
+      },
+      {
+        "version": "v004",
+        "label": "edit 3: audience",
+        "note": "标题页副标题改为受众说明（要点原文不动）",
+        "created_at": "2026-12-14T23:35:30+08:00",
+        "files": [
+          "presentation.pptx",
+          "outline.json",
+          "manifest.json",
+          "evidence_map.json"
+        ],
+        "changes": [
+          {
+            "id": "e3",
+            "action": "audience",
+            "instruction": "",
+            "status": "applied",
+            "note": "标题页副标题改为受众说明（要点原文不动）",
+            "slide": null,
+            "before": null,
+            "after": {
+              "title_slide_bullets": [
+                "Academic presentation - review panel"
+              ]
+            }
+          }
+        ],
+        "presentation_sha256": "e4b2bcaa0e14c99fcac49c7ddb8040da9869d4833e14d81b56db8897f58850a3"
+      },
+      {
+        "version": "v005",
+        "label": "edit 4: set_title",
+        "note": "标题替换为给定文本",
+        "created_at": "2026-12-14T23:35:30+08:00",
+        "files": [
+          "presentation.pptx",
+          "outline.json",
+          "manifest.json",
+          "evidence_map.json"
+        ],
+        "changes": [
+          {
+            "id": "e4",
+            "action": "set_title",
+            "instruction": "",
+            "status": "applied",
+            "note": "标题替换为给定文本",
+            "slide": 4,
+            "before": {
+              "title": "Fig. 1: Furfural yield and selectivity as a function of...",
+              "bullets": [
+                "Furfural yield and selectivity as a function of reaction time at 180 degC.",
+                "As shown in Fig. 1, the furfural yield increased quickly and reached 87.4% at 180 degC in 2.5 h, while the selectivity remained above 90%.",
+                "Extending the reaction to 4 h reduced the yield to 79.1% because of humin formation."
+              ],
+              "notes": "This is the core slide: show Fig. 1 on p. 2 and state what it establishes. If asked about a number, point back to Fig. 1. Bridge to the next slide in one sentence."
+            },
+            "after": {
+              "title": "Fig. 1: Yield reaches 87.4% at 180 degC",
+              "bullets": [
+                "Furfural yield and selectivity as a function of reaction time at 180 degC.",
+                "As shown in Fig. 1, the furfural yield increased quickly and reached 87.4% at 180 degC in 2.5 h, while the selectivity remained above 90%.",
+                "Extending the reaction to 4 h reduced the yield to 79.1% because of humin formation."
+              ],
+              "notes": "This is the core slide: show Fig. 1 on p. 2 and state what it establishes. If asked about a number, point back to Fig. 1. Bridge to the next slide in one sentence."
+            }
+          }
+        ],
+        "presentation_sha256": "d96b42b39e3c361a1c82912ca3ddd3a25ecac8744056d50a82416c03845ca259"
+      },
+      {
+        "version": "v006",
+        "label": "edit 5: compress",
+        "note": "保留前 1 条要点（抽取式，未改写）",
+        "created_at": "2026-12-14T23:35:31+08:00",
+        "files": [
+          "presentation.pptx",
+          "outline.json",
+          "manifest.json",
+          "evidence_map.json"
+        ],
+        "changes": [
+          {
+            "id": "e5",
+            "action": "compress",
+            "instruction": "compress slide 5 to 1 bullet",
+            "status": "applied",
+            "note": "保留前 1 条要点（抽取式，未改写）",
+            "slide": 5,
+            "before": {
+              "title": "Table 1: Catalytic performance of the catalysts after 2.5 h at...",
+              "bullets": [
+                "Catalytic performance of the catalysts after 2.5 h at 180 degC.",
+                "Table 1 summarizes the performance of the catalysts.",
+                "The bifunctional catalyst reached 87.4% yield and 91.2% selectivity, compared with 61.2% yield for the parent HZSM-5."
+              ],
+              "notes": "This is the core slide: show Table 1 on p. 3 and state what it establishes. If asked about a number, point back to Table 1. Bridge to the next slide in one sentence."
+            },
+            "after": {
+              "title": "Table 1: Catalytic performance of the catalysts after 2.5 h at...",
+              "bullets": [
+                "Catalytic performance of the catalysts after 2.5 h at 180 degC."
+              ],
+              "notes": "This is the core slide: show Table 1 on p. 3 and state what it establishes. If asked about a number, point back to Table 1. Bridge to the next slide in one sentence."
+            }
+          }
+        ],
+        "presentation_sha256": "060bc968c76d3163362a884dc6262b4d372a897b900cd60c4b019b58ad7d039e"
+      }
+    ],
+    "diff": [
+      {
+        "slide": 1,
+        "changed_fields": [
+          "bullets"
+        ],
+        "before": {
+          "title": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts",
+          "bullets": [
+            "Academic presentation - lab meeting"
+          ],
+          "notes": "Open by naming the paper and its one-sentence question. Keep this slide on screen for a beat before moving on.",
+          "image": null,
+          "sources": 1
+        },
+        "after": {
+          "title": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts",
+          "bullets": [
+            "Academic presentation - review panel"
+          ],
+          "notes": "Open by naming the paper and its one-sentence question. Keep this slide on screen for a beat before moving on.",
+          "image": null,
+          "sources": 1
+        }
+      },
+      {
+        "slide": 2,
+        "changed_fields": [
+          "bullets",
+          "sources"
+        ],
+        "before": {
+          "title": "Research question",
+          "bullets": [
+            "Lignocellulosic biomass is an abundant feedstock, yet the selective conversion of xylose to furfural remains limited by competing side reactions.",
+            "We report a bifunctional zeolite catalyst that combines Bronsted and Lewis acid sites.",
+            "The furfural yield reached 87.4% at 180 degC in 2.5 h with a selectivity of 91.2%."
+          ],
+          "notes": "Transition: motivate the gap before any method. Emphasise the first bullet; the abstract is on p. 1. Ask the audience whether this gap is familiar.",
+          "image": null,
+          "sources": 3
+        },
+        "after": {
+          "title": "Research question",
+          "bullets": [
+            "Lignocellulosic biomass is an abundant feedstock, yet the selective conversion of xylose to furfural remains limited by competing side reactions.",
+            "We report a bifunctional zeolite catalyst that combines Bronsted and Lewis acid sites."
+          ],
+          "notes": "Transition: motivate the gap before any method. Emphasise the first bullet; the abstract is on p. 1. Ask the audience whether this gap is familiar.",
+          "image": null,
+          "sources": 2
+        }
+      },
+      {
+        "slide": 4,
+        "changed_fields": [
+          "title"
+        ],
+        "before": {
+          "title": "Fig. 1: Furfural yield and selectivity as a function of...",
+          "bullets": [
+            "Furfural yield and selectivity as a function of reaction time at 180 degC.",
+            "As shown in Fig. 1, the furfural yield increased quickly and reached 87.4% at 180 degC in 2.5 h, while the selectivity remained above 90%.",
+            "Extending the reaction to 4 h reduced the yield to 79.1% because of humin formation."
+          ],
+          "notes": "This is the core slide: show Fig. 1 on p. 2 and state what it establishes. If asked about a number, point back to Fig. 1. Bridge to the next slide in one sentence.",
+          "image": "C:\\dsh work\\build\\deckstudio\\execution\\results\\_paper\\figures\\figure_1.png",
+          "sources": 4
+        },
+        "after": {
+          "title": "Fig. 1: Yield reaches 87.4% at 180 degC",
+          "bullets": [
+            "Furfural yield and selectivity as a function of reaction time at 180 degC.",
+            "As shown in Fig. 1, the furfural yield increased quickly and reached 87.4% at 180 degC in 2.5 h, while the selectivity remained above 90%.",
+            "Extending the reaction to 4 h reduced the yield to 79.1% because of humin formation."
+          ],
+          "notes": "This is the core slide: show Fig. 1 on p. 2 and state what it establishes. If asked about a number, point back to Fig. 1. Bridge to the next slide in one sentence.",
+          "image": "C:\\dsh work\\build\\deckstudio\\execution\\results\\_paper\\figures\\figure_1.png",
+          "sources": 4
+        }
+      },
+      {
+        "slide": 5,
+        "changed_fields": [
+          "bullets",
+          "sources"
+        ],
+        "before": {
+          "title": "Table 1: Catalytic performance of the catalysts after 2.5 h at...",
+          "bullets": [
+            "Catalytic performance of the catalysts after 2.5 h at 180 degC.",
+            "Table 1 summarizes the performance of the catalysts.",
+            "The bifunctional catalyst reached 87.4% yield and 91.2% selectivity, compared with 61.2% yield for the parent HZSM-5."
+          ],
+          "notes": "This is the core slide: show Table 1 on p. 3 and state what it establishes. If asked about a number, point back to Table 1. Bridge to the next slide in one sentence.",
+          "image": "C:\\dsh work\\build\\deckstudio\\execution\\results\\_paper\\figures\\table_1.png",
+          "sources": 4
+        },
+        "after": {
+          "title": "Table 1: Catalytic performance of the catalysts after 2.5 h at...",
+          "bullets": [
+            "Catalytic performance of the catalysts after 2.5 h at 180 degC."
+          ],
+          "notes": "This is the core slide: show Table 1 on p. 3 and state what it establishes. If asked about a number, point back to Table 1. Bridge to the next slide in one sentence.",
+          "image": "C:\\dsh work\\build\\deckstudio\\execution\\results\\_paper\\figures\\table_1.png",
+          "sources": 1
+        }
+      }
+    ],
+    "verification": {
+      "status": "pass",
+      "figures": 8,
+      "checks": {
+        "file_opens": true,
+        "slide_count": true,
+        "template_preserved": true,
+        "placeholders_filled": true,
+        "notes_present": true,
+        "notes_not_repeated": true,
+        "evidence_complete": true,
+        "numbers_traceable": true,
+        "figure_refs_valid": true,
+        "text_fits": true,
+        "editable": true,
+        "render": true,
+        "language_labels": true,
+        "versions": true,
+        "edits_logged": true,
+        "diff_consistent": true
+      },
+      "errors": [],
+      "counts": {
+        "errors": 0,
+        "by_kind": {}
+      }
+    }
+  },
+  "evidence": {
+    "convention": "每条要点是论文原句；evidence_map.json 记录每页对应的论文页、章节、图表编号与原文引用；校验器从真实 PPTX 与论文文本逐项复核；versions.json/changes.jsonl/diff.md 记录每轮改动并可回退",
+    "slides": [
+      {
+        "index": 1,
+        "kind": "title",
+        "title": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts",
+        "sources": 1
+      },
+      {
+        "index": 2,
+        "kind": "problem",
+        "title": "Research question",
+        "sources": 2
+      },
+      {
+        "index": 3,
+        "kind": "approach",
+        "title": "Approach",
+        "sources": 3
+      },
+      {
+        "index": 4,
+        "kind": "evidence",
+        "title": "Fig. 1: Yield reaches 87.4% at 180 degC",
+        "sources": 4
+      },
+      {
+        "index": 5,
+        "kind": "evidence",
+        "title": "Table 1: Catalytic performance of the catalysts after 2.5 h at...",
+        "sources": 1
+      },
+      {
+        "index": 6,
+        "kind": "limitations",
+        "title": "Limitations and next steps",
+        "sources": 2
+      },
+      {
+        "index": 7,
+        "kind": "conclusion",
+        "title": "Takeaways",
+        "sources": 3
+      },
+      {
+        "index": 8,
+        "kind": "sources",
+        "title": "Sources",
+        "sources": 1
+      }
+    ],
+    "checks": {
+      "file_opens": true,
+      "slide_count": true,
+      "template_preserved": true,
+      "placeholders_filled": true,
+      "notes_present": true,
+      "notes_not_repeated": true,
+      "evidence_complete": true,
+      "numbers_traceable": true,
+      "figure_refs_valid": true,
+      "text_fits": true,
+      "editable": true,
+      "render": true,
+      "language_labels": true,
+      "versions": true,
+      "edits_logged": true,
+      "diff_consistent": true
+    },
+    "paper": {
+      "file": "paper.pdf",
+      "pages": 3
+    },
+    "edits": [
+      {
+        "id": "e1",
+        "action": "compress",
+        "slide": 2,
+        "status": "applied"
+      },
+      {
+        "id": "e2",
+        "action": "expand",
+        "slide": 2,
+        "status": "applied"
+      },
+      {
+        "id": "e3",
+        "action": "audience",
+        "slide": null,
+        "status": "applied"
+      },
+      {
+        "id": "e4",
+        "action": "set_title",
+        "slide": 4,
+        "status": "applied"
+      },
+      {
+        "id": "e5",
+        "action": "compress",
+        "slide": 5,
+        "status": "applied"
+      }
+    ]
+  },
+  "uncertainty": [],
+  "unresolved_fields": [],
+  "quality": {
+    "slides": 8,
+    "verification": "pass",
+    "render": true,
+    "versions": 6,
+    "edits_applied": 5,
+    "edits_requested": 5
+  },
+  "artifacts": {
+    "presentation": "presentation.pptx",
+    "evidence_map": "evidence_map.json",
+    "outline": "outline.json",
+    "manifest": "manifest.json",
+    "versions": "versions.json",
+    "changes": "changes.jsonl",
+    "diff": "diff.md",
+    "render_record": "render_record.json",
+    "verification": "verification.json",
+    "pdf": "presentation.pdf",
+    "previews": "previews/"
+  },
+  "run": {
+    "command": "python3 src/run_case.py <input_dir> <output_dir>",
+    "seconds": 76.81,
+    "finished_at": "2026-12-14T23:36:44+08:00"
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic paper/template/edits generated by examples/make_demo_case.py; not an official case result"
+}

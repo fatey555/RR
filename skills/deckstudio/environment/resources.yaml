@@ -1,0 +1,159 @@
+# Resource entry point for the deckstudio skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that reads the skill and processes the fixed cases. Paths are relative to
+# this file's directory (environment/).
+
+name: deckstudio
+version: 1.0.0
+summary: >-
+  Build an editable academic presentation from a paper PDF on the case's template
+  (narrative, quotes as bullets, speaker notes, page-level evidence map, rendered
+  previews), then edit it in rounds (compress / expand / audience / language / title /
+  bullets, or one-line instructions) with a version history: every applied edit is
+  snapshotted to versions/vNNN, logged in changes.jsonl, diffed per page in diff.md,
+  and can be rolled back. Verifies 16 things from the saved PPTX and the version tree.
+
+entrypoint:
+  command: python3 src/run_case.py ${INPUT_DIR:-/input} ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input_dir: "directory with case.json, task.md, the paper PDF, template/deck and optional edits"
+    output_dir: "output directory for the PPTX, PDF, previews, JSON results, versions"
+
+edit_entrypoint:
+  command: "python3 src/edit_deck.py <output_dir> [instructions.json] [--rollback vNNN] [--list]"
+  from: ..
+
+runtime:
+  python: ">=3.10"
+  required_packages:
+    - name: python-pptx
+      used_for: "read the template/master, add slides on its layouts, fill placeholders, notes, pictures"
+    - name: pymupdf
+      used_for: "read PDF pages, section lines, captions, image rects; crop evidence regions; render PDF previews"
+  optional:
+    - name: LibreOffice (soffice)
+      used_for: "PPTX to PDF conversion and PNG previews"
+    - name: PowerPoint COM (Windows)
+      used_for: "PPTX to PDF conversion when PowerPoint is installed"
+    - name: office renderer tool (harness)
+      used_for: "PPTX to PDF conversion; place presentation.pdf then run src/verify_output.py"
+  note: "No fake previews: a PDF/PNG preview is recorded only when a real converter produced it."
+
+inputs:
+  case: "case.json: paper, template/starting_deck, max_slides/min_slides, language, audience, duration_min, title, edits, output_contract"
+  edits: "case.edits / edit_requests / instructions, or edits.json: [{id, slide, action, instruction, ...}]"
+  files: "*.pdf (paper), *.pptx (template or starting deck)"
+  constraints: "{max_slides, min_slides, language, audience, duration_min}"
+
+outputs:
+  presentation: "presentation.pptx (editable; template master/layouts/theme kept)"
+  previews: "presentation.pdf + previews/slide-XX.png (only when rendered)"
+  outline: "outline.json — per-slide title, bullets, image, notes, sources"
+  evidence_map: "evidence_map.json — per slide: paper page, section, figure/table label, verbatim quote, numbers"
+  versions: "versions/vNNN/ + versions.json — snapshots and ordered history"
+  changes: "changes.jsonl — edit log (id, action, slide, instruction, status, note, before/after)"
+  diff: "diff.md + diff.json — per-page diff from v001 to the current deck"
+  manifest: "manifest.json — layout names, written shapes, text, font size, box geometry, images, template path"
+  render_record: "render_record.json — converter, pdf, previews, pages"
+  verification: "verification.json — 16 checks against the saved PPTX, paper text and version tree"
+  result: "result.json — output_contract fields, status, uncertainty, artifacts"
+
+edit_actions:
+  - compress: "keep the first N bullets (verbatim); trim sources to match"
+  - expand: "add the next sentence(s) of the slide's source section (exclude the title line), max 3 bullets"
+  - audience: "rewrite the title-slide subtitle only"
+  - language: "switch slide titles and speaker notes to zh/en; paper quotes stay in the paper language"
+  - set_title: "replace the slide title with the given text"
+  - set_bullets: "replace bullets with the given text (numbers/references are verified against the paper)"
+  - one_line: "e.g. 'compress slide 5 to 1 bullet' is parsed for slide/action/params"
+
+checks:
+  - file_opens
+  - slide_count
+  - template_preserved
+  - placeholders_filled
+  - notes_present
+  - notes_not_repeated
+  - evidence_complete
+  - numbers_traceable
+  - figure_refs_valid
+  - text_fits
+  - editable
+  - render
+  - language_labels
+  - versions
+  - edits_logged
+  - diff_consistent
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "paper -> plan -> deck -> evidence map -> edits/versions -> render -> verify -> diff -> result.json"
+  - path: ../src/edit_deck.py
+    kind: entrypoint
+    description: "accept more edit instructions, rollback a version, list history; re-renders and re-verifies"
+  - path: ../src/edits.py
+    kind: module
+    description: "edit instruction parsing and application (compress/expand/audience/language/title/bullets)"
+  - path: ../src/versions.py
+    kind: module
+    description: "version snapshots, changes.jsonl, per-page diffs, rollback"
+  - path: ../src/paper.py
+    kind: module
+    description: "PDF parsing: pages, sections, captions with page, evidence crops, sentence splitter"
+  - path: ../src/outline.py
+    kind: module
+    description: "narrative and page plan: bullets quoted from the paper, notes, per-slide sources"
+  - path: ../src/deck.py
+    kind: module
+    description: "template-based PPTX build: layout by placeholder types, placeholder fill, adaptive font size, notes, pictures, manifest, theme fingerprint"
+  - path: ../src/render.py
+    kind: module
+    description: "PPTX -> PDF via soffice or PowerPoint COM; PDF -> page PNGs; honest 'unavailable'"
+  - path: ../src/verify.py
+    kind: module
+    description: "16 checks: 13 deck checks reading the saved PPTX back + versions/edits_logged/diff_consistent"
+  - path: ../src/verify_output.py
+    kind: entrypoint
+    description: "re-render previews from an externally produced presentation.pdf and re-verify (incl. version checks)"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates a synthetic 3-page paper (Fig. 1, Table 1), a PPTX template and 5 edit instructions"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json (with edits)"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean deck verifies; 13 wrong outcomes are caught; rollback restores an earlier version"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the text-file-only submission rule"
+
+provided_by_runtime:
+  - name: official-deepseek-harness
+    used_for: "评测镜像的 Agent 运行时"
+  - name: pdf-text-tool / pdf-render-tool / ocr-tool
+    used_for: "读取与渲染论文；本技能默认用 pymupdf，需要时可用这些工具"
+  - name: office-renderer
+    used_for: "把生成的可编辑 PPTX 导出为 PDF 预览（脚本无转换器时）；之后运行 verify_output.py"
+  - name: scientific-python
+    used_for: "可选：重新出图或分析（本技能不重新设计图形）"
+
+submission_rules:
+  text_only: "提交包只收文本类文件；pptx/pdf/png 等二进制文件不合法，由运行时生成"
+  submission_md: "包根目录 SUBMISSION.md：好任务 / 好作品 / 好效果"
+  github_url: "包根目录 GITHUB_URL.txt，第一行仓库/目录链接，第二行可选相对文件"
+
+limits:
+  - "Edits are extractive: compress keeps leading sentences, expand adds paper sentences; no generative rewriting or translation."
+  - "Language edit switches slide titles and notes; quoted bullets stay in the paper's language."
+  - "Needs a text layer; scanned PDFs yield little content and are reported."
+  - "Section/figure recognition is heuristic; unusual layouts may need adjustment."
+  - "Authors/year/venue are not fabricated; special template features (table placeholders, SmartArt) are unsupported."
+  - "Version checks need a real render only for the render check; rendering requires LibreOffice, PowerPoint COM or the harness office renderer."
+  - "The three fixed platform cases were not available; validation used a synthetic paper, template and edit instructions."
