@@ -1,0 +1,155 @@
+# Resource entry point for the slidefit skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that reads the skill and processes the fixed cases. Paths are relative to
+# this file's directory (environment/).
+
+name: slidefit
+version: 1.0.0
+summary: >-
+  Fit a paper into the case's PPT template and keep the format consistent: read the
+  template's size, theme fonts/colours, layouts, placeholder geometry, type-scale
+  ladder, content box and font availability; build an editable deck on that
+  template's master/layouts; fill placeholders; fit text with the ladder; scale
+  figures into a container preserving aspect ratio; place footer and slide number at
+  fixed positions; keep theme fonts/colours untouched; render PDF/PNG; audit every
+  page; verify 27 things (13 content/evidence + 3 version + 11 template/format).
+
+entrypoint:
+  command: python3 src/run_case.py ${INPUT_DIR:-/input} ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input_dir: "directory with case.json, task.md, the paper PDF, template/starting deck and optional edits"
+    output_dir: "output directory for the PPTX, PDF, previews, reports, versions"
+
+edit_entrypoint:
+  command: "python3 src/edit_deck.py <output_dir> [instructions.json] [--rollback vNNN] [--list]"
+  from: ..
+
+runtime:
+  python: ">=3.10"
+  required_packages:
+    - name: python-pptx
+      used_for: "read the template master/layouts, add slides on its layouts, fill placeholders, notes, pictures"
+    - name: pymupdf
+      used_for: "read PDF pages, sections, captions, image rects; crop evidence; render PDF previews"
+    - name: pillow
+      used_for: "natural image size for aspect-preserving placement"
+  optional:
+    - name: LibreOffice (soffice)
+      used_for: "PPTX to PDF conversion and PNG previews"
+    - name: PowerPoint COM (Windows)
+      used_for: "PPTX to PDF conversion when PowerPoint is installed"
+    - name: office renderer tool (harness)
+      used_for: "PPTX to PDF conversion; place presentation.pdf then run src/verify_output.py"
+    - name: matplotlib
+      used_for: "template font availability check (fonts_found)"
+  note: "No fake previews: a PDF/PNG preview is recorded only when a real converter produced it."
+
+inputs:
+  case: "case.json: paper, template/starting_deck, max_slides/min_slides, language, audience, duration_min, title, footer, edits, output_contract"
+  files: "*.pdf (paper), *.pptx (template or starting deck)"
+  template_facts: "read from the actual .pptx: size, masters, layouts, placeholders, theme fonts/colours, layout font sizes"
+
+outputs:
+  presentation: "presentation.pptx (editable; template master/layouts/theme kept)"
+  previews: "presentation.pdf + previews/slide-XX.png (only when rendered)"
+  template_report: "template_report.json — size, layouts/placeholders, theme fonts/colours, ladder, content box, fonts_found, chosen layouts"
+  audit: "audit.json + audit.md — per-page fonts, geometry, image aspect, bounds, sources, notes"
+  outline: "outline.json — per-slide title, bullets, image, notes, sources"
+  evidence_map: "evidence_map.json — per slide: paper page, section, figure/table label, verbatim quote, numbers"
+  versions: "versions/vNNN/ + versions.json"
+  changes: "changes.jsonl — edit log"
+  diff: "diff.md + diff.json — per-page diff from v001"
+  render_record: "render_record.json"
+  verification: "verification.json — 27 checks"
+  result: "result.json — output_contract fields, status, uncertainty, artifacts"
+
+format_rules:
+  template: "use master/layouts/theme as-is; choose layouts by placeholder type; don't restyle"
+  type_scale: "fonts chosen only from the template ladder (title/body); floor = smallest body size"
+  content_box: "body and pictures stay inside the template content box"
+  overlap: "written shapes do not overlap each other"
+  figure_fit: "pictures scaled by min(box_w/img_w, box_h/img_h) inside a container, centred; aspect preserved"
+  batch_consistency: "footer, slide number and content-title geometry identical across slides; footer/number font sizes identical"
+  theme_fonts: "no explicit font outside the template theme"
+  export_consistency: "PDF page count and page size (pt/72) match the slide count and slide size"
+  audit: "per-page audit file present and complete"
+
+checks:
+  content: ["file_opens","slide_count","template_preserved","placeholders_filled","notes_present","notes_not_repeated","evidence_complete","numbers_traceable","figure_refs_valid","text_fits","editable","render","language_labels"]
+  version: ["versions","edits_logged","diff_consistent"]
+  format: ["template_layouts","layout_bounds","no_overlap","font_floor","type_scale","theme_fonts","figure_aspect","batch_consistency","export_consistent","template_profile","audit"]
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "paper -> plan -> template profile -> deck -> edits/versions -> audit -> render -> verify -> diff -> result.json"
+  - path: ../src/template_profile.py
+    kind: module
+    description: "template profile: size, layouts/placeholders, theme fonts/colours, ladder, content box, fonts_found"
+  - path: ../src/deck.py
+    kind: module
+    description: "template-based build with ladder fit, aspect-preserving figure box, fixed footer/slide number, manifest, theme fingerprint"
+  - path: ../src/verify.py
+    kind: module
+    description: "27 checks from the saved PPTX + version tree + template report + audit"
+  - path: ../src/paper.py
+    kind: module
+    description: "PDF parsing: pages, sections, captions with page, evidence crops, sentence splitter"
+  - path: ../src/outline.py
+    kind: module
+    description: "narrative and page plan: quoted bullets, notes, per-slide sources"
+  - path: ../src/edits.py
+    kind: module
+    description: "edit instructions (compress/expand/audience/language/title/bullets)"
+  - path: ../src/versions.py
+    kind: module
+    description: "version snapshots, changes.jsonl, per-page diffs, rollback"
+  - path: ../src/edit_deck.py
+    kind: entrypoint
+    description: "more edits / rollback / list; re-audits, re-renders and re-verifies"
+  - path: ../src/render.py
+    kind: module
+    description: "PPTX -> PDF via soffice or PowerPoint COM; PDF -> page PNGs; honest 'unavailable'"
+  - path: ../src/verify_output.py
+    kind: entrypoint
+    description: "re-render previews from an external presentation.pdf and re-verify"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates a synthetic 3-page paper, a PPTX template and 5 edit instructions"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean deck verifies (27 checks); 23 wrong outcomes are caught; rollback works"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the text-file-only submission rule"
+
+provided_by_runtime:
+  - name: official-deepseek-harness
+    used_for: "评测镜像的 Agent 运行时"
+  - name: pdf-text-tool / pdf-render-tool / ocr-tool
+    used_for: "读取与渲染论文；本技能默认用 pymupdf"
+  - name: office-renderer
+    used_for: "把生成的可编辑 PPTX 导出为 PDF 预览（脚本无转换器时）；之后运行 verify_output.py"
+  - name: font-discovery
+    used_for: "模板字体可用性参考（脚本也会用 matplotlib 字体表检查）"
+
+submission_rules:
+  text_only: "提交包只收文本类文件；pptx/pdf/png 等二进制文件不合法，由运行时生成"
+  submission_md: "包根目录 SUBMISSION.md：好任务 / 好作品 / 好效果"
+  github_url: "包根目录 GITHUB_URL.txt，第一行仓库/目录链接，第二行可选相对文件"
+
+limits:
+  - "Sections and figure/table recognition are heuristic; scanned PDFs yield little content."
+  - "Special template features (table placeholders, SmartArt, multi-figure rows) are not handled; figures use a single right-half container."
+  - "Font availability is checked locally; render-time substitution is recorded in uncertainty, never hidden."
+  - "Edits are extractive (compress keeps leading sentences, expand adds paper sentences); language edit changes titles/notes only."
+  - "Rendering needs LibreOffice, PowerPoint COM or the harness office renderer; otherwise previews are honestly absent."
+  - "The three fixed platform cases were not available; validation used a synthetic paper and template."

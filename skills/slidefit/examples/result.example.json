@@ -1,0 +1,456 @@
+{
+  "case_id": "demo-slidefit",
+  "status": "ok",
+  "outputs": {
+    "presentation": {
+      "file": "presentation.pptx",
+      "slide_count": 8,
+      "layout_names_used": [
+        "Deck Content",
+        "Deck Title"
+      ],
+      "editable": true,
+      "pdf": "presentation.pdf",
+      "previews": [
+        "previews/slide-01.png",
+        "previews/slide-02.png",
+        "previews/slide-03.png",
+        "previews/slide-04.png",
+        "previews/slide-05.png",
+        "previews/slide-06.png",
+        "previews/slide-07.png",
+        "previews/slide-08.png"
+      ],
+      "notes_on_every_slide": true,
+      "template": "C:\\dsh work\\build\\slidefit\\execution\\results\\case\\template.pptx"
+    },
+    "evidence_map": {
+      "paper": {
+        "file": "paper.pdf",
+        "pages": 3,
+        "title": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts"
+      },
+      "slides": [
+        {
+          "slide": 1,
+          "kind": "title",
+          "title": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts",
+          "sources": [
+            {
+              "paper_page": 1,
+              "section": "title",
+              "label": null,
+              "quote": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts",
+              "numbers": []
+            }
+          ]
+        },
+        {
+          "slide": 2,
+          "kind": "problem",
+          "title": "Research question",
+          "sources": [
+            {
+              "paper_page": 1,
+              "section": "abstract",
+              "label": null,
+              "quote": "Lignocellulosic biomass is an abundant feedstock, yet the selective conversion of xylose to furfural remains limited by competing side reactions.",
+              "numbers": []
+            },
+            {
+              "paper_page": 1,
+              "section": "abstract",
+              "label": null,
+              "quote": "We report a bifunctional zeolite catalyst that combines Bronsted and Lewis acid sites.",
+              "numbers": []
+            }
+          ]
+        },
+        {
+          "slide": 3,
+          "kind": "approach",
+          "title": "Approach",
+          "sources": [
+            {
+              "paper_page": 2,
+              "section": "methods",
+              "label": null,
+              "quote": "Bifunctional HZSM-5 catalysts were prepared by ion exchange.",
+              "numbers": [
+                "5"
+              ]
+            },
+            {
+              "paper_page": 2,
+              "section": "methods",
+              "label": null,
+              "quote": "The Si/Al ratio was varied from 25 to 100, and the total acid site density was measured by ammonia temperature-programmed desorption.",
+              "numbers": [
+                "100",
+                "25"
+              ]
+            },
+            {
+              "paper_page": 2,
+              "section": "methods",
+              "label": null,
+              "quote": "Xylose dehydration was carried out in a batch reactor at 160 to 200 degC for 1 to 4 h.",
+              "numbers": [
+                "1",
+                "160",
+                "200",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "slide": 4,
+          "kind": "evidence",
+          "title": "Fig. 1: Yield reaches 87.4% at 180 degC",
+          "sources": [
+            {
+              "paper_page": 2,
+              "section": "results",
+              "label": null,
+              "quote": "Furfural yield and selectivity as a function of reaction time at 180 degC.",
+              "numbers": [
+                "180"
+              ]
+            },
+            {
+              "paper_page": 2,
+              "section": "results",
+              "label": null,
+              "quote": "As shown in Fig. 1, the furfural yield increased quickly and reached 87.4% at 180 degC in 2.5 h, while the selectivity remained above 90%.",
+              "numbers": [
+                "1",
+                "180",
+                "2.5",
+                "87.4%",
+                "90%"
+              ]
+            },
+            {
+              "paper_page": 2,
+              "section": "results",
+              "label": null,
+              "quote": "Extending the reaction to 4 h reduced the yield to 79.1% because of humin formation.",
+              "numbers": [
+                "4",
+                "79.1%"
+              ]
+            },
+            {
+              "paper_page": 2,
+              "section": "results",
+              "label": "Fig. 1",
+              "quote": "Furfural yield and selectivity as a function of reaction time at 180 degC.",
+              "numbers": [
+                "180"
+              ]
+            }
+          ]
+        },
+        {
+          "slide": 5,
+          "kind": "evidence",
+          "title": "Table 1: Catalytic performance of the catalysts after 2.5 h at...",
+          "sources": [
+            {
+              "paper_page": 3,
+              "section": "results",
+              "label": null,
+              "quote": "Catalytic performance of the catalysts after 2.5 h at 180 degC.",
+              "numbers": [
+                "180",
+                "2.5"
+              ]
+            }
+          ]
+        },
+        {
+          "slide": 6,
+          "kind": "limitations",
+          "title": "Limitations and next steps",
+          "sources": [
+            {
+              "paper_page": 3,
+              "section": "discussion",
+              "label": null,
+              "quote": "A limitation of this study is that the catalyst was tested only in a batch reactor, and the long-term stability under continuous flow remains unknown.",
+              "numbers": []
+            },
+            {
+              "paper_page": 3,
+              "section": "discussion",
+              "label": null,
+              "quote": "Future work will address the scale-up of the catalyst and the regeneration procedure.",
+              "numbers": []
+            }
+          ]
+        },
+        {
+          "slide": 7,
+          "kind": "conclusion",
+          "title": "Takeaways",
+          "sources": [
+            {
+              "paper_page": 3,
+              "section": "conclusion",
+              "label": null,
+              "quote": "A bifunctional zeolite catalyst delivered a furfural yield of 87.4% at 180 degC in 2.5 h.",
+              "numbers": [
+                "180",
+                "2.5",
+                "87.4%"
+              ]
+            },
+            {
+              "paper_page": 3,
+              "section": "conclusion",
+              "label": null,
+              "quote": "The site balance between Bronsted and Lewis acidity controls the selectivity.",
+              "numbers": []
+            },
+            {
+              "paper_page": 3,
+              "section": "conclusion",
+              "label": null,
+              "quote": "The catalyst retained 94.1% of its activity after five cycles.",
+              "numbers": [
+                "94.1%"
+              ]
+            }
+          ]
+        },
+        {
+          "slide": 8,
+          "kind": "sources",
+          "title": "Sources",
+          "sources": [
+            {
+              "paper_page": 1,
+              "section": "title",
+              "label": null,
+              "quote": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts",
+              "numbers": []
+            }
+          ]
+        }
+      ],
+      "evidence_index": [
+        {
+          "label": "Fig. 1",
+          "kind": "figure",
+          "number": 1,
+          "caption": "Furfural yield and selectivity as a function of reaction time at 180 degC.",
+          "page": 2
+        },
+        {
+          "label": "Table 1",
+          "kind": "table",
+          "number": 1,
+          "caption": "Catalytic performance of the catalysts after 2.5 h at 180 degC.",
+          "page": 3
+        }
+      ]
+    },
+    "template_report": null,
+    "audit": null,
+    "verification": {
+      "status": "pass",
+      "figures": 8,
+      "checks": {
+        "file_opens": true,
+        "slide_count": true,
+        "template_preserved": true,
+        "placeholders_filled": true,
+        "notes_present": true,
+        "notes_not_repeated": true,
+        "evidence_complete": true,
+        "numbers_traceable": true,
+        "figure_refs_valid": true,
+        "text_fits": true,
+        "editable": true,
+        "render": true,
+        "language_labels": true,
+        "template_layouts": true,
+        "layout_bounds": true,
+        "no_overlap": true,
+        "font_floor": true,
+        "type_scale": true,
+        "theme_fonts": true,
+        "figure_aspect": true,
+        "batch_consistency": true,
+        "export_consistent": true,
+        "template_profile": true,
+        "audit": true,
+        "versions": true,
+        "edits_logged": true,
+        "diff_consistent": true
+      },
+      "errors": [],
+      "counts": {
+        "errors": 0,
+        "by_kind": {}
+      }
+    }
+  },
+  "evidence": {
+    "convention": "每条要点是论文原句；evidence_map.json 记录每页对应的论文页、章节、图表编号与原文引用；校验器从真实 PPTX 与论文文本逐项复核；versions.json/changes.jsonl/diff.md 记录每轮改动并可回退",
+    "slides": [
+      {
+        "index": 1,
+        "kind": "title",
+        "title": "Synergistic Catalytic Conversion of Xylose to Furfural over Bifunctional Zeolite Catalysts",
+        "sources": 1
+      },
+      {
+        "index": 2,
+        "kind": "problem",
+        "title": "Research question",
+        "sources": 2
+      },
+      {
+        "index": 3,
+        "kind": "approach",
+        "title": "Approach",
+        "sources": 3
+      },
+      {
+        "index": 4,
+        "kind": "evidence",
+        "title": "Fig. 1: Yield reaches 87.4% at 180 degC",
+        "sources": 4
+      },
+      {
+        "index": 5,
+        "kind": "evidence",
+        "title": "Table 1: Catalytic performance of the catalysts after 2.5 h at...",
+        "sources": 1
+      },
+      {
+        "index": 6,
+        "kind": "limitations",
+        "title": "Limitations and next steps",
+        "sources": 2
+      },
+      {
+        "index": 7,
+        "kind": "conclusion",
+        "title": "Takeaways",
+        "sources": 3
+      },
+      {
+        "index": 8,
+        "kind": "sources",
+        "title": "Sources",
+        "sources": 1
+      }
+    ],
+    "checks": {
+      "file_opens": true,
+      "slide_count": true,
+      "template_preserved": true,
+      "placeholders_filled": true,
+      "notes_present": true,
+      "notes_not_repeated": true,
+      "evidence_complete": true,
+      "numbers_traceable": true,
+      "figure_refs_valid": true,
+      "text_fits": true,
+      "editable": true,
+      "render": true,
+      "language_labels": true,
+      "template_layouts": true,
+      "layout_bounds": true,
+      "no_overlap": true,
+      "font_floor": true,
+      "type_scale": true,
+      "theme_fonts": true,
+      "figure_aspect": true,
+      "batch_consistency": true,
+      "export_consistent": true,
+      "template_profile": true,
+      "audit": true,
+      "versions": true,
+      "edits_logged": true,
+      "diff_consistent": true
+    },
+    "paper": {
+      "file": "paper.pdf",
+      "pages": 3
+    },
+    "edits": [
+      {
+        "id": "e1",
+        "action": "compress",
+        "slide": 2,
+        "status": "applied"
+      },
+      {
+        "id": "e2",
+        "action": "expand",
+        "slide": 2,
+        "status": "applied"
+      },
+      {
+        "id": "e3",
+        "action": "audience",
+        "slide": null,
+        "status": "applied"
+      },
+      {
+        "id": "e4",
+        "action": "set_title",
+        "slide": 4,
+        "status": "applied"
+      },
+      {
+        "id": "e5",
+        "action": "compress",
+        "slide": 5,
+        "status": "applied"
+      }
+    ]
+  },
+  "uncertainty": [],
+  "unresolved_fields": [
+    {
+      "field": "template_report",
+      "reason": "no resolver for this field name"
+    },
+    {
+      "field": "audit",
+      "reason": "no resolver for this field name"
+    }
+  ],
+  "quality": {
+    "slides": 8,
+    "verification": "pass",
+    "render": true,
+    "versions": 6,
+    "edits_applied": 5,
+    "edits_requested": 5
+  },
+  "artifacts": {
+    "presentation": "presentation.pptx",
+    "evidence_map": "evidence_map.json",
+    "outline": "outline.json",
+    "manifest": "manifest.json",
+    "versions": "versions.json",
+    "changes": "changes.jsonl",
+    "diff": "diff.md",
+    "render_record": "render_record.json",
+    "verification": "verification.json",
+    "pdf": "presentation.pdf",
+    "previews": "previews/"
+  },
+  "run": {
+    "command": "python3 src/run_case.py <input_dir> <output_dir>",
+    "seconds": 82.31,
+    "finished_at": "2026-12-14T23:53:32+08:00"
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic paper/template/edits generated by examples/make_demo_case.py; not an official case result"
+}
