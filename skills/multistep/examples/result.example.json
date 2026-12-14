@@ -1,0 +1,996 @@
+{
+  "case_id": "demo-multistep",
+  "status": "ok",
+  "dataset": "measurements.csv",
+  "outputs": {
+    "steps": [
+      {
+        "id": "step1_ingest",
+        "name": "数据导入与字段画像",
+        "depends_on": [],
+        "input_sha": "4e933bea2ed2830b74efab43f703c46d96b868c25006c21b4b5ff298411ace2d",
+        "outputs": {
+          "step1_ingest.json": "319497b148bf659ef522ee895764b6cb6f5ab8c6d0d961019eb0d965453c8075"
+        },
+        "rows_in": 73,
+        "rows_out": 73,
+        "notes": [
+          "主数据集 measurements.csv，73 行，5 列"
+        ],
+        "decisions": [],
+        "status": "ok"
+      },
+      {
+        "id": "step2_clean",
+        "name": "清洗",
+        "depends_on": [
+          "step1_ingest"
+        ],
+        "input_sha": "319497b148bf659ef522ee895764b6cb6f5ab8c6d0d961019eb0d965453c8075",
+        "outputs": {
+          "step2_clean.json": "eda6802fd60f3a6015feb958bba34a0913b6fd4626b73454d3c9cdb08c2c2b1a",
+          "cleaned.csv": "5b077b30395d32a392e5b4055baf621f47dfa5f3e5053b9bc7b9e7a703059bdb"
+        },
+        "rows_in": 73,
+        "rows_out": 73,
+        "notes": [
+          "缺失 11 格、哨兵 5 格，删除 0 行"
+        ],
+        "decisions": [
+          {
+            "id": "R1",
+            "rule": "空值/缺失码不填补，保持为空",
+            "cells": 11
+          },
+          {
+            "id": "R2",
+            "rule": "哨兵值（与主体分布相距超过十倍四分位距的极端哨兵码）按缺失处理，不填补",
+            "cells": 5
+          },
+          {
+            "id": "R3",
+            "rule": "数值规范化（去千分位、科学计数法解析），文本去首尾空白",
+            "cells": 349
+          },
+          {
+            "id": "R4",
+            "rule": "重复行只报告、不删除",
+            "rows": 1
+          }
+        ],
+        "status": "ok"
+      },
+      {
+        "id": "step3_analyze",
+        "name": "统计分析与假设检验",
+        "depends_on": [
+          "step2_clean"
+        ],
+        "input_sha": "eda6802fd60f3a6015feb958bba34a0913b6fd4626b73454d3c9cdb08c2c2b1a",
+        "outputs": {
+          "step3_analyze.json": "5dfaa9d16501f81ad5e6ea3d3b290aa0cca5425c893273b0de10a909a78e480f"
+        },
+        "rows_in": 73,
+        "rows_out": 73,
+        "notes": [
+          "2 个分析"
+        ],
+        "decisions": [],
+        "status": "ok"
+      },
+      {
+        "id": "step4_visualize",
+        "name": "可视化",
+        "depends_on": [
+          "step2_clean"
+        ],
+        "input_sha": "eda6802fd60f3a6015feb958bba34a0913b6fd4626b73454d3c9cdb08c2c2b1a",
+        "outputs": {
+          "step4_visualize.json": "f0c19a1722d3e2a91a50de07fad8c0b780c2f4ef3e728bbde4f3eb213c71b589"
+        },
+        "rows_in": 73,
+        "rows_out": 73,
+        "notes": [
+          "3 张图，字体 Noto Sans SC"
+        ],
+        "decisions": [],
+        "status": "ok"
+      },
+      {
+        "id": "step5_report",
+        "name": "报告生成与数字回填",
+        "depends_on": [
+          "step3_analyze",
+          "step4_visualize"
+        ],
+        "input_sha": [
+          "5dfaa9d16501f81ad5e6ea3d3b290aa0cca5425c893273b0de10a909a78e480f",
+          "f0c19a1722d3e2a91a50de07fad8c0b780c2f4ef3e728bbde4f3eb213c71b589"
+        ],
+        "outputs": {
+          "report.md": "a2f609a2088586fa6633f895367a4b1ff33c02b61b5b2931ec394304d5175a65"
+        },
+        "rows_in": 73,
+        "rows_out": 73,
+        "notes": [],
+        "decisions": [],
+        "status": "ok"
+      }
+    ],
+    "analysis": {
+      "analyses": [
+        {
+          "dataset": "measurements.csv",
+          "id": "measurements.csv::value1~site",
+          "kind": "group_comparison",
+          "outcome": "value1",
+          "group": "site",
+          "unit": null,
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "n_by_group": {
+            "A": 19,
+            "B": 20,
+            "C": 19
+          },
+          "missing_rows": 15,
+          "assumption": {
+            "normality": [
+              {
+                "group": "A",
+                "available": true,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.9562891968694709,
+                "p": 0.5016922594379185,
+                "normal": true,
+                "alpha": 0.05,
+                "note": "p < 0.05 视为偏离正态"
+              },
+              {
+                "group": "B",
+                "available": true,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.9422385510994009,
+                "p": 0.2642230238226191,
+                "normal": true,
+                "alpha": 0.05,
+                "note": "p < 0.05 视为偏离正态"
+              },
+              {
+                "group": "C",
+                "available": true,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.8401354893622415,
+                "p": 0.00465522679036588,
+                "normal": false,
+                "alpha": 0.05,
+                "note": "p < 0.05 视为偏离正态"
+              }
+            ],
+            "variance": {
+              "available": true,
+              "test": "Levene (median)",
+              "statistic": 1.0716988850657254,
+              "p": 0.34946791356615087,
+              "equal": true,
+              "alpha": 0.05
+            },
+            "variance_ratio": 1.7255012747762681,
+            "min_group_n": 19,
+            "rule": "有组偏离正态 → Kruskal-Wallis，事后两两 Mann-Whitney（Holm）"
+          },
+          "test": {
+            "name": "Kruskal-Wallis",
+            "test": "kruskal_wallis",
+            "statistic": 5.862739549047973,
+            "p": 0.05332394631378218,
+            "k": 3,
+            "n": 58,
+            "effect": {
+              "name": "epsilon squared",
+              "value": 0.07023162816450859,
+              "ci": [
+                -0.0213668271383784,
+                0.2730355928360914
+              ]
+            },
+            "summary": [
+              {
+                "n": 19,
+                "median": 10.899,
+                "iqr": 3.0715000000000003
+              },
+              {
+                "n": 20,
+                "median": 12.4765,
+                "iqr": 3.899750000000001
+              },
+              {
+                "n": 19,
+                "median": 10.175,
+                "iqr": 2.168000000000001
+              }
+            ],
+            "assumption_rule": "有组偏离正态 → Kruskal-Wallis，事后两两 Mann-Whitney（Holm）"
+          },
+          "posthoc": [
+            {
+              "pair": [
+                "A",
+                "B"
+              ],
+              "test": "mann_whitney_u",
+              "statistic": 118.0,
+              "df": null,
+              "p": 0.04453961901813972,
+              "difference": null,
+              "ci": null,
+              "n1": 19,
+              "n2": 20,
+              "effect": {
+                "name": "rank-biserial",
+                "value": -0.3789473684210526,
+                "ci": [
+                  -0.7460890065610766,
+                  -0.011805730281028548
+                ]
+              },
+              "p_holm": 0.10167282474013364
+            },
+            {
+              "pair": [
+                "A",
+                "C"
+              ],
+              "test": "mann_whitney_u",
+              "statistic": 177.0,
+              "df": null,
+              "p": 0.9302071274953657,
+              "difference": null,
+              "ci": null,
+              "n1": 19,
+              "n2": 19,
+              "effect": {
+                "name": "rank-biserial",
+                "value": -0.01939058171745156,
+                "ci": [
+                  -0.3913316606600526,
+                  0.3525504972251495
+                ]
+              },
+              "p_holm": 0.9302071274953657
+            },
+            {
+              "pair": [
+                "B",
+                "C"
+              ],
+              "test": "mann_whitney_u",
+              "statistic": 266.0,
+              "df": null,
+              "p": 0.03389094158004455,
+              "difference": null,
+              "ci": null,
+              "n1": 20,
+              "n2": 19,
+              "effect": {
+                "name": "rank-biserial",
+                "value": 0.3999999999999999,
+                "ci": [
+                  0.03285836185997587,
+                  0.767141638140024
+                ]
+              },
+              "p_holm": 0.10167282474013364
+            }
+          ],
+          "posthoc_adjustment": "Holm within this outcome's pairwise family",
+          "meets_alpha": false,
+          "status": "tested"
+        },
+        {
+          "dataset": "measurements.csv",
+          "id": "measurements.csv::value2~site",
+          "kind": "group_comparison",
+          "outcome": "value2",
+          "group": "site",
+          "unit": null,
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "n_by_group": {
+            "A": 25,
+            "B": 24,
+            "C": 23
+          },
+          "missing_rows": 1,
+          "assumption": {
+            "normality": [
+              {
+                "group": "A",
+                "available": true,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.9326328898535088,
+                "p": 0.09997992377539566,
+                "normal": true,
+                "alpha": 0.05,
+                "note": "p < 0.05 视为偏离正态"
+              },
+              {
+                "group": "B",
+                "available": true,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.8576747152795551,
+                "p": 0.003044973990981192,
+                "normal": false,
+                "alpha": 0.05,
+                "note": "p < 0.05 视为偏离正态"
+              },
+              {
+                "group": "C",
+                "available": true,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.8403944356881288,
+                "p": 0.0018309122664191297,
+                "normal": false,
+                "alpha": 0.05,
+                "note": "p < 0.05 视为偏离正态"
+              }
+            ],
+            "variance": {
+              "available": true,
+              "test": "Levene (median)",
+              "statistic": 1.0507375009809474,
+              "p": 0.35520704927133817,
+              "equal": true,
+              "alpha": 0.05
+            },
+            "variance_ratio": 2.315437946286955,
+            "min_group_n": 23,
+            "rule": "有组偏离正态 → Kruskal-Wallis，事后两两 Mann-Whitney（Holm）"
+          },
+          "test": {
+            "name": "Kruskal-Wallis",
+            "test": "kruskal_wallis",
+            "statistic": 3.9996220792248836,
+            "p": 0.13536085866047828,
+            "k": 3,
+            "n": 72,
+            "effect": {
+              "name": "epsilon squared",
+              "value": 0.028980030133693966,
+              "ci": [
+                -0.023967688765691327,
+                0.21174901925464684
+              ]
+            },
+            "summary": [
+              {
+                "n": 25,
+                "median": 2.387,
+                "iqr": 3.36
+              },
+              {
+                "n": 24,
+                "median": 1.706,
+                "iqr": 1.706
+              },
+              {
+                "n": 23,
+                "median": 1.856,
+                "iqr": 2.209
+              }
+            ],
+            "assumption_rule": "有组偏离正态 → Kruskal-Wallis，事后两两 Mann-Whitney（Holm）"
+          },
+          "posthoc": [
+            {
+              "pair": [
+                "A",
+                "B"
+              ],
+              "test": "mann_whitney_u",
+              "statistic": 399.0,
+              "df": null,
+              "p": 0.04883261100964648,
+              "difference": null,
+              "ci": null,
+              "n1": 25,
+              "n2": 24,
+              "effect": {
+                "name": "rank-biserial",
+                "value": 0.33000000000000007,
+                "ci": [
+                  0.0033333333333334103,
+                  0.6566666666666667
+                ]
+              },
+              "p_holm": 0.14649783302893946
+            },
+            {
+              "pair": [
+                "A",
+                "C"
+              ],
+              "test": "mann_whitney_u",
+              "statistic": 327.0,
+              "df": null,
+              "p": 0.42088473994637876,
+              "difference": null,
+              "ci": null,
+              "n1": 25,
+              "n2": 23,
+              "effect": {
+                "name": "rank-biserial",
+                "value": 0.1373913043478261,
+                "ci": [
+                  -0.1929474765195246,
+                  0.4677300852151768
+                ]
+              },
+              "p_holm": 0.5097771040768633
+            },
+            {
+              "pair": [
+                "B",
+                "C"
+              ],
+              "test": "mann_whitney_u",
+              "statistic": 222.0,
+              "df": null,
+              "p": 0.25488855203843164,
+              "difference": null,
+              "ci": null,
+              "n1": 24,
+              "n2": 23,
+              "effect": {
+                "name": "rank-biserial",
+                "value": -0.19565217391304346,
+                "ci": [
+                  -0.5293447339704729,
+                  0.13804038614438596
+                ]
+              },
+              "p_holm": 0.5097771040768633
+            }
+          ],
+          "posthoc_adjustment": "Holm within this outcome's pairwise family",
+          "meets_alpha": false,
+          "status": "tested"
+        }
+      ],
+      "statements": [
+        {
+          "id": "measurements.csv::value1~site",
+          "text": "变量 value1 按 site 分组：未达到统计显著差异（p ≥ 0.05）；检验 Kruskal-Wallis 的统计量 5.863，p=0.05332，各组样本量 A=19、B=20、C=19；epsilon squared=0.07023（95% CI -0.02137–0.273，按经验阈值属中）；注意：部分组正态性检验 p<0.05（C p=0.004655）；最小组样本量 19 < 30；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。",
+          "significant": false,
+          "p": 0.05332394631378218,
+          "effect": {
+            "name": "epsilon squared",
+            "value": 0.07023162816450859,
+            "ci": [
+              -0.0213668271383784,
+              0.2730355928360914
+            ]
+          },
+          "caveats": [
+            "部分组正态性检验 p<0.05（C p=0.004655）",
+            "最小组样本量 19 < 30"
+          ]
+        },
+        {
+          "id": "measurements.csv::value2~site",
+          "text": "变量 value2 按 site 分组：未达到统计显著差异（p ≥ 0.05）；检验 Kruskal-Wallis 的统计量 4，p=0.1354，各组样本量 A=25、B=24、C=23；epsilon squared=0.02898（95% CI -0.02397–0.2117，按经验阈值属小）；注意：部分组正态性检验 p<0.05（B p=0.003045、C p=0.001831）；最小组样本量 23 < 30；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。",
+          "significant": false,
+          "p": 0.13536085866047828,
+          "effect": {
+            "name": "epsilon squared",
+            "value": 0.028980030133693966,
+            "ci": [
+              -0.023967688765691327,
+              0.21174901925464684
+            ]
+          },
+          "caveats": [
+            "部分组正态性检验 p<0.05（B p=0.003045、C p=0.001831）",
+            "最小组样本量 23 < 30"
+          ]
+        }
+      ],
+      "request": {
+        "outcome": null,
+        "group": null,
+        "pairs": null,
+        "source": "auto"
+      }
+    },
+    "figures": [
+      {
+        "id": "measurements_csv__fig1_distribution_by_group",
+        "kind": "distribution",
+        "title": "各数值变量按分组分布（箱线图）",
+        "width_mm": 183.0,
+        "height_mm": 78.0,
+        "panels": [
+          {
+            "panel_id": "measurements_csv__fig1_distribution_by_group::p1",
+            "type": "boxplot",
+            "x": "site",
+            "y": "value1",
+            "groups": [
+              "A",
+              "B",
+              "C"
+            ],
+            "stats": {
+              "A": {
+                "n": 19,
+                "q1": 8.5735,
+                "median": 10.899,
+                "q3": 11.645,
+                "whisker_low": 6.558,
+                "whisker_high": 15.754,
+                "n_fliers": 0,
+                "fliers": []
+              },
+              "B": {
+                "n": 20,
+                "q1": 10.284749999999999,
+                "median": 12.4765,
+                "q3": 14.1845,
+                "whisker_low": 7.334,
+                "whisker_high": 15.445,
+                "n_fliers": 0,
+                "fliers": []
+              },
+              "C": {
+                "n": 19,
+                "q1": 9.613,
+                "median": 10.175,
+                "q3": 11.781,
+                "whisker_low": 8.897,
+                "whisker_high": 14.699,
+                "n_fliers": 0,
+                "fliers": []
+              }
+            },
+            "whisker": "1.5×IQR (Tukey)",
+            "legend": true,
+            "encoding": {
+              "x": "site",
+              "y": "value1",
+              "color": "site"
+            },
+            "axis": {
+              "ylim": [
+                6.0982,
+                16.2138
+              ],
+              "scale": "linear"
+            },
+            "x_label": "site",
+            "y_label": "value1"
+          },
+          {
+            "panel_id": "measurements_csv__fig1_distribution_by_group::p2",
+            "type": "boxplot",
+            "x": "site",
+            "y": "value2",
+            "groups": [
+              "A",
+              "B",
+              "C"
+            ],
+            "stats": {
+              "A": {
+                "n": 25,
+                "q1": 0.906,
+                "median": 2.387,
+                "q3": 4.266,
+                "whisker_low": 0.175,
+                "whisker_high": 5.788,
+                "n_fliers": 0,
+                "fliers": []
+              },
+              "B": {
+                "n": 24,
+                "q1": 0.376,
+                "median": 1.706,
+                "q3": 2.082,
+                "whisker_low": 0.048,
+                "whisker_high": 4.295,
+                "n_fliers": 1,
+                "fliers": [
+                  6.331
+                ]
+              },
+              "C": {
+                "n": 23,
+                "q1": 0.8325,
+                "median": 1.856,
+                "q3": 3.0415,
+                "whisker_low": 0.09,
+                "whisker_high": 6.351,
+                "n_fliers": 2,
+                "fliers": [
+                  7.209,
+                  8.175
+                ]
+              }
+            },
+            "whisker": "1.5×IQR (Tukey)",
+            "legend": true,
+            "encoding": {
+              "x": "site",
+              "y": "value2",
+              "color": "site"
+            },
+            "axis": {
+              "ylim": [
+                -0.35835000000000006,
+                8.58135
+              ],
+              "scale": "linear"
+            },
+            "x_label": "site",
+            "y_label": "value2"
+          }
+        ],
+        "files": {
+          "png": "figures/measurements_csv__fig1_distribution_by_group.png",
+          "pdf": "figures/measurements_csv__fig1_distribution_by_group.pdf",
+          "svg": "figures/measurements_csv__fig1_distribution_by_group.svg"
+        },
+        "dpi": 300,
+        "px": [
+          2161,
+          921
+        ],
+        "palette": [
+          {
+            "hex": "#000000",
+            "name": "black"
+          },
+          {
+            "hex": "#E69F00",
+            "name": "orange"
+          },
+          {
+            "hex": "#F0E442",
+            "name": "yellow"
+          }
+        ],
+        "contrast": {
+          "pairs": [
+            {
+              "a": "#000000",
+              "b": "#E69F00",
+              "delta_e": 104.08609186338995,
+              "luminance_diff": 0.4161926832198344
+            },
+            {
+              "a": "#000000",
+              "b": "#F0E442",
+              "delta_e": 117.52535162613756,
+              "luminance_diff": 0.7440541760414299
+            },
+            {
+              "a": "#E69F00",
+              "b": "#F0E442",
+              "delta_e": 35.088142360795786,
+              "luminance_diff": 0.3278614928215955
+            }
+          ],
+          "min_delta_e": 35.088142360795786,
+          "min_gray_luminance_diff": 0.3278614928215955,
+          "threshold_delta_e": 15.0,
+          "threshold_gray_luminance": 0.08
+        },
+        "font": {
+          "family": "Noto Sans SC",
+          "cjk": true,
+          "sizes_pt": {
+            "base": 8.0,
+            "title": 9.0,
+            "label": 8.0,
+            "tick": 7.0,
+            "legend": 7.0,
+            "figure_title": 10.0
+          },
+          "min_pt": 7.0
+        },
+        "dataset": "measurements.csv",
+        "caption": "图 1。各数值变量按 site 分组的分布（箱线图）。箱体为四分位距（Q1–Q3），中位线为中位数，须线为 1.5×IQR 内的最远数据点，超出须线的点标为离群值（不删除）。各组样本量 n=(A 19，B 20，C 19)；总行数 73，缺失值按可用观测处理、未填补。数据来源：measurements.csv。"
+      },
+      {
+        "id": "measurements_csv__fig2_correlation_heatmap",
+        "kind": "correlation",
+        "title": "变量间 Spearman 相关矩阵",
+        "width_mm": 120.0,
+        "height_mm": 108.0,
+        "panels": [
+          {
+            "panel_id": "measurements_csv__fig2_correlation_heatmap::p1",
+            "type": "heatmap",
+            "columns": [
+              "value1",
+              "value2"
+            ],
+            "matrix": [
+              [
+                1.0,
+                0.07201192636764324
+              ],
+              [
+                0.07201192636764324,
+                1.0
+              ]
+            ],
+            "n": [
+              [
+                0,
+                57
+              ],
+              [
+                57,
+                0
+              ]
+            ],
+            "legend": true,
+            "encoding": {
+              "x": "column",
+              "y": "column",
+              "color": "Spearman ρ"
+            },
+            "x_label": "variable",
+            "y_label": "variable",
+            "axis": {}
+          }
+        ],
+        "files": {
+          "png": "figures/measurements_csv__fig2_correlation_heatmap.png",
+          "pdf": "figures/measurements_csv__fig2_correlation_heatmap.pdf",
+          "svg": "figures/measurements_csv__fig2_correlation_heatmap.svg"
+        },
+        "dpi": 300,
+        "px": [
+          1417,
+          1275
+        ],
+        "palette": [],
+        "contrast": {},
+        "font": {
+          "family": "Noto Sans SC",
+          "cjk": true,
+          "sizes_pt": {
+            "base": 8.0,
+            "title": 9.0,
+            "label": 8.0,
+            "tick": 7.0,
+            "legend": 7.0,
+            "figure_title": 10.0
+          },
+          "min_pt": 7.0
+        },
+        "dataset": "measurements.csv",
+        "caption": "图 2。value1、value2 之间的 Spearman 相关系数矩阵。每对变量使用成对完整观测；对角线为 1；总行数 n=73，每对变量的逐对 n 见 figure_manifest.json 的矩阵。ρ 只表示单调关联强度，不表示因果。数据来源：measurements.csv。"
+      },
+      {
+        "id": "measurements_csv__fig3_scatter",
+        "kind": "scatter",
+        "title": "value2 vs value1",
+        "width_mm": 183.0,
+        "height_mm": 120.0,
+        "panels": [
+          {
+            "panel_id": "measurements_csv__fig3_scatter::p1",
+            "type": "scatter",
+            "x": "value1",
+            "y": "value2",
+            "stats": {
+              "n": 57,
+              "slope": -0.02865505928589892,
+              "intercept": 2.5847880018583904,
+              "r2": 0.0012777079949530812,
+              "x_min": 6.558,
+              "x_max": 15.754,
+              "y_min": 0.09,
+              "y_max": 8.175,
+              "spearman_r": 0.07201192636764324,
+              "spearman_p": 0.5945008614945878,
+              "spearman_ci": [
+                -0.19216616332297629,
+                0.32645838536580074
+              ]
+            },
+            "legend": true,
+            "encoding": {
+              "x": "value1",
+              "y": "value2",
+              "color": "site"
+            },
+            "x_label": "value1",
+            "y_label": "value2",
+            "axis": {
+              "xlim": [
+                6.558,
+                15.754
+              ],
+              "ylim": [
+                0.09,
+                8.175
+              ],
+              "scale": "linear"
+            }
+          }
+        ],
+        "files": {
+          "png": "figures/measurements_csv__fig3_scatter.png",
+          "pdf": "figures/measurements_csv__fig3_scatter.pdf",
+          "svg": "figures/measurements_csv__fig3_scatter.svg"
+        },
+        "dpi": 300,
+        "px": [
+          2161,
+          1417
+        ],
+        "palette": [
+          {
+            "hex": "#000000",
+            "name": "black"
+          },
+          {
+            "hex": "#E69F00",
+            "name": "orange"
+          },
+          {
+            "hex": "#F0E442",
+            "name": "yellow"
+          }
+        ],
+        "contrast": {
+          "pairs": [
+            {
+              "a": "#000000",
+              "b": "#E69F00",
+              "delta_e": 104.08609186338995,
+              "luminance_diff": 0.4161926832198344
+            },
+            {
+              "a": "#000000",
+              "b": "#F0E442",
+              "delta_e": 117.52535162613756,
+              "luminance_diff": 0.7440541760414299
+            },
+            {
+              "a": "#E69F00",
+              "b": "#F0E442",
+              "delta_e": 35.088142360795786,
+              "luminance_diff": 0.3278614928215955
+            }
+          ],
+          "min_delta_e": 35.088142360795786,
+          "min_gray_luminance_diff": 0.3278614928215955,
+          "threshold_delta_e": 15.0,
+          "threshold_gray_luminance": 0.08
+        },
+        "font": {
+          "family": "Noto Sans SC",
+          "cjk": true,
+          "sizes_pt": {
+            "base": 8.0,
+            "title": 9.0,
+            "label": 8.0,
+            "tick": 7.0,
+            "legend": 7.0,
+            "figure_title": 10.0
+          },
+          "min_pt": 7.0
+        },
+        "dataset": "measurements.csv",
+        "caption": "图 3。value2 对 value1 的散点图，按 site 着色。虚线为最小二乘拟合；ρ=0.07 p=0.59，n=57。缺失值按成对完整观测处理。数据来源：measurements.csv。"
+      }
+    ],
+    "report": "# 多步骤分析报告\n\n数据集：measurements.csv，输入行数 **73**，清洗后行数 **73**，删除行数 **0**。\n\n## 1. 导入与字段画像\n\n原始文件快照 `raw/` 已保留；缺失单元格 11 个，哨兵值 5 个，重复行 1 行（仅报告，未删除）。\n\n## 2. 清洗\n\n- **R1**：空值/缺失码不填补，保持为空\n- **R2**：哨兵值（与主体分布相距超过十倍四分位距的极端哨兵码）按缺失处理，不填补\n- **R3**：数值规范化（去千分位、科学计数法解析），文本去首尾空白\n- **R4**：重复行只报告、不删除\n\n## 3. 统计分析与假设检验\n\n### 3.1 value1 ~ site\n\n- 检验：Kruskal-Wallis，p = 0.05332，决策规则：有组偏离正态 → Kruskal-Wallis，事后两两 Mann-Whitney（Holm）\n- 各组样本量：A=19、B=20、C=19（缺失行 15）\n- 效应量：epsilon squared = 0.07023\n- 事后两两比较：3 对，经 Holm 校正后 0 对 p < 0.05\n### 3.2 value2 ~ site\n\n- 检验：Kruskal-Wallis，p = 0.1354，决策规则：有组偏离正态 → Kruskal-Wallis，事后两两 Mann-Whitney（Holm）\n- 各组样本量：A=25、B=24、C=23（缺失行 1）\n- 效应量：epsilon squared = 0.02898\n- 事后两两比较：3 对，经 Holm 校正后 0 对 p < 0.05\n\n## 4. 图表\n\n- `measurements_csv__fig1_distribution_by_group`：图 1。各数值变量按 site 分组的分布（箱线图）。箱体为四分位距（Q1–Q3），中位线为中位数，须线为 1.5×IQR 内的最远数据点，超出须线的点标为离群值（不删除）。各组样本量 n=(A 19，B 20，C 19)；总行数 73，缺失值按可用观测处理、未填补。数据来源：measurements.csv。\n- `measurements_csv__fig2_correlation_heatmap`：图 2。value1、value2 之间的 Spearman 相关系数矩阵。每对变量使用成对完整观测；对角线为 1；总行数 n=73，每对变量的逐对 n 见 figure_manifest.json 的矩阵。ρ 只表示单调关联强度，不表示因果。数据来源：measurements.csv。\n- `measurements_csv__fig3_scatter`：图 3。value2 对 value1 的散点图，按 site 着色。虚线为最小二乘拟合；ρ=0.07 p=0.59，n=57。缺失值按成对完整观测处理。数据来源：measurements.csv。\n\n## 5. 结论与限制\n\n- 变量 value1 按 site 分组：未达到统计显著差异（p ≥ 0.05）；检验 Kruskal-Wallis 的统计量 5.863，p=0.05332，各组样本量 A=19、B=20、C=19；epsilon squared=0.07023（95% CI -0.02137–0.273，按经验阈值属中）；注意：部分组正态性检验 p<0.05（C p=0.004655）；最小组样本量 19 < 30；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。\n- 变量 value2 按 site 分组：未达到统计显著差异（p ≥ 0.05）；检验 Kruskal-Wallis 的统计量 4，p=0.1354，各组样本量 A=25、B=24、C=23；epsilon squared=0.02898（95% CI -0.02397–0.2117，按经验阈值属小）；注意：部分组正态性检验 p<0.05（B p=0.003045、C p=0.001831）；最小组样本量 23 < 30；统计显著只说明在给定 α 与检验下不太可能由抽样波动造成，不等同于实际重要性；置信区间描述的是估计量的精度，不是个体取值范围。\n\n> 数值均由同一份清洗后数据计算并回填；统计显著不等于实际重要性，相关与回归不构成因果。缺失值不填补，离群值只标记。\n",
+    "verification": {
+      "status": "pass",
+      "checks": {
+        "step_dependency": true,
+        "row_ledger": true,
+        "report_numbers": true,
+        "registry_used": true,
+        "report_matches_analysis": true,
+        "figures_exist": true,
+        "captions_in_report": true
+      },
+      "errors": [],
+      "counts": {
+        "errors": 0,
+        "by_kind": {}
+      }
+    }
+  },
+  "evidence": {
+    "convention": "pipeline.json 记录每步输入/输出 sha256 与行数变化；报告中的每个数字都来自 step5_report.json 的 registry",
+    "steps": [
+      "step1_ingest",
+      "step2_clean",
+      "step3_analyze",
+      "step4_visualize",
+      "step5_report"
+    ],
+    "rows": {
+      "in": 73,
+      "out": 73
+    },
+    "checks": {
+      "step_dependency": true,
+      "row_ledger": true,
+      "report_numbers": true,
+      "registry_used": true,
+      "report_matches_analysis": true,
+      "figures_exist": true,
+      "captions_in_report": true
+    },
+    "figure_checks": {
+      "panels_match_data": true,
+      "axis_covers_data": true,
+      "palette_contrast": true,
+      "font_floor": true,
+      "export_spec": true,
+      "labels_present": true,
+      "chart_type_valid": true,
+      "files_readable": true,
+      "captions_present": true
+    }
+  },
+  "uncertainty": [
+    {
+      "kind": "missing_values",
+      "detail": "11 个缺失单元格未填补，按可用观测分析"
+    },
+    {
+      "kind": "sentinel_values",
+      "detail": "5 个哨兵值按缺失处理"
+    },
+    {
+      "kind": "duplicate_rows",
+      "detail": "1 行完全重复，已报告未删除"
+    },
+    {
+      "kind": "assumption_caveats",
+      "detail": "4 条假设/样本量提示：部分组正态性检验 p<0.05（C p=0.004655）；最小组样本量 19 < 30；部分组正态性检验 p<0.05（B p=0.003045、C p=0.001831）；最小组样本量 23 < 30"
+    },
+    {
+      "kind": "units_unknown",
+      "detail": "数据未提供字段单位，报告与图上未编造单位"
+    }
+  ],
+  "unresolved_fields": [],
+  "quality": {
+    "steps": 5,
+    "analyses": 2,
+    "figures": 3,
+    "verification_status": "pass"
+  },
+  "artifacts": {
+    "pipeline": "pipeline.json",
+    "cleaned": "cleaned.csv",
+    "analyses": "step3_analyze.json",
+    "figures": "figures/",
+    "manifest": "figure_manifest.json",
+    "report": "report.md",
+    "verification": "verification.json",
+    "provenance": "provenance.json"
+  },
+  "run": {
+    "command": "python3 src/run_case.py --input <case> --output <out>",
+    "seconds": 10.19
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic data generated by examples/make_pipeline_case.py; not an official case result"
+}

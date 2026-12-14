@@ -1,0 +1,151 @@
+# Resource entry point for the multistep skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that calls it. Paths are relative to this file's directory (environment/).
+
+name: multistep
+version: 1.0.0
+summary: >-
+  End-to-end scientific analysis as a five-step chain (ingest, clean, analyse,
+  visualise, report) with a per-step ledger: input/output sha256, row counts and
+  decisions in pipeline.json; cleaning marks missing/sentinel cells and never imputes
+  or silently drops rows; statistics choose the test from normality/variance checks
+  with effect sizes, CIs and Holm post-hoc; figures carry a data-linked manifest; the
+  report is built from a registry so every number traces back to an analysis object.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the data table(s) or SQLite database"
+    output: "output directory (default /app/output)"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  packages:
+    - name: numpy
+      version: ">=1.24"
+      required: true
+      used_for: "percentile, histogram, least squares"
+    - name: matplotlib
+      version: ">=3.6"
+      required: true
+      used_for: "rendering PNG/PDF/SVG"
+    - name: scipy
+      version: ">=1.10"
+      required: true
+      used_for: "distribution tests, Spearman correlation"
+    - name: pillow
+      version: ">=9"
+      required: true
+      used_for: "reading PNG pixel size"
+  note: "No network access."
+
+steps:
+  - id: step1_ingest
+    produces: "step1_ingest.json, raw/"
+    records: "raw file sha256, field profile, missing/sentinel/duplicate counts"
+  - id: step2_clean
+    depends_on: [step1_ingest]
+    produces: "step2_clean.json, cleaned.csv"
+    records: "rule hit counts, rows_in/rows_out, dropped_rows"
+  - id: step3_analyze
+    depends_on: [step2_clean]
+    produces: "step3_analyze.json"
+    records: "assumption tests -> chosen test -> p, effect size, CI, Holm post-hoc"
+  - id: step4_visualize
+    depends_on: [step2_clean]
+    produces: "step4_visualize.json, figures/*.png|pdf|svg, figure_manifest.json"
+    records: "per-element statistics, palette contrast, font, dpi"
+  - id: step5_report
+    depends_on: [step3_analyze, step4_visualize]
+    produces: "report.md, step5_report.json"
+    records: "registry values and their sources; report sha256"
+
+checks:
+  pipeline:
+    - step_dependency
+    - row_ledger
+    - report_numbers
+    - registry_used
+    - report_matches_analysis
+    - figures_exist
+    - captions_in_report
+  figures:
+    - panels_match_data
+    - axis_covers_data
+    - palette_contrast
+    - font_floor
+    - export_spec
+    - labels_present
+    - chart_type_valid
+    - files_readable
+    - captions_present
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "runs the five steps, verifies lineage and the report, exports result.json"
+  - path: ../src/steps.py
+    kind: module
+    description: "step implementations, ledger, report registry"
+  - path: ../src/datasets.py
+    kind: module
+    description: "CSV/TSV and SQLite loading, profiling, missing/sentinel detection"
+  - path: ../src/stats_core.py
+    kind: module
+    description: "tests, effect sizes, CIs"
+  - path: ../src/analyze.py
+    kind: module
+    description: "test choice from assumptions, Holm post-hoc, correlation family"
+  - path: ../src/interpret.py
+    kind: module
+    description: "guarded interpretation statements"
+  - path: ../src/charts.py
+    kind: module
+    description: "chart choice and rendering with a data manifest"
+  - path: ../src/captions.py
+    kind: module
+    description: "captions and chart-choice notes"
+  - path: ../src/dataio.py
+    kind: module
+    description: "numeric value helper used by charts"
+  - path: ../src/verify.py
+    kind: module
+    description: "cross-step checks: dependency hashes, row ledger, report numbers"
+  - path: ../src/verify_figures.py
+    kind: module
+    description: "figure checks (elements vs data, axes, palette, font, export)"
+  - path: ../examples/make_pipeline_case.py
+    kind: example
+    description: "generates the synthetic CSV + SQLite demo"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json (dataset selector + output_contract)"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean chain verifies; seven broken chains must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the platform's skill-resource constraints"
+
+provided_by_runtime:
+  - name: scientific-python
+    used_for: "numpy / scipy / matplotlib / pillow 分析绘图环境"
+  - name: SQLite
+    used_for: "读取 .db/.sqlite 数据表"
+  - name: official-deepseek-harness
+    used_for: "评测镜像的 Agent 运行时"
+
+limits:
+  - "One primary dataset per run (case.json 'dataset' selects it; otherwise the largest table)."
+  - "Independent samples only; paired designs are treated as independent."
+  - "Cleaning marks and normalises but never drops rows; dropped_rows stays 0 by design."
+  - "No cross-table joins, no long-table reshape, no time-series detection."
+  - "Report is a Chinese template; free prose is not generated."
