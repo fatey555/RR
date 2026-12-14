@@ -1,0 +1,258 @@
+{
+  "case_id": "demo-figstyle",
+  "status": "ok",
+  "style": {
+    "style_id": "figstyle-1.0",
+    "hash": "dc64170c5e2a",
+    "palette": [
+      "#0072b2",
+      "#e69f00",
+      "#009e73",
+      "#333333",
+      "#bdbdbd"
+    ],
+    "font": "Noto Sans SC, DejaVu Sans, Arial, sans-serif"
+  },
+  "outputs": {
+    "figures": [
+      {
+        "id": "fig1",
+        "kind": "restyled",
+        "svg": "figures/fig1.svg",
+        "png": "figures/fig1.png",
+        "render": {
+          "method": "builtin-pil",
+          "drawn": 9,
+          "skipped": 0,
+          "px": [
+            1200,
+            675
+          ],
+          "scale": 1.875,
+          "ok": true
+        }
+      },
+      {
+        "id": "fig2",
+        "kind": "restyled",
+        "svg": "figures/fig2.svg",
+        "png": "figures/fig2.png",
+        "render": {
+          "method": "builtin-pil",
+          "drawn": 6,
+          "skipped": 0,
+          "px": [
+            1200,
+            675
+          ],
+          "scale": 1.875,
+          "ok": true
+        }
+      },
+      {
+        "id": "fig3",
+        "kind": "generated",
+        "svg": "figures/fig3.svg",
+        "png": "figures/fig3.png",
+        "render": {
+          "method": "builtin-pil",
+          "drawn": 13,
+          "skipped": 0,
+          "px": [
+            1200,
+            733
+          ],
+          "scale": 1.6666666666666667,
+          "ok": true
+        }
+      }
+    ],
+    "style_config": {
+      "style_id": "figstyle-1.0",
+      "palette": {
+        "primary": {
+          "hex": "#0072b2",
+          "role": "primary"
+        },
+        "secondary": {
+          "hex": "#e69f00",
+          "role": "secondary"
+        },
+        "accent": {
+          "hex": "#009e73",
+          "role": "accent"
+        },
+        "ink": {
+          "hex": "#333333",
+          "role": "ink"
+        },
+        "muted": {
+          "hex": "#bdbdbd",
+          "role": "muted"
+        }
+      },
+      "palette_order": [
+        "#0072b2",
+        "#e69f00",
+        "#009e73",
+        "#333333",
+        "#bdbdbd"
+      ],
+      "fonts": {
+        "family": "Noto Sans SC, DejaVu Sans, Arial, sans-serif",
+        "sizes": {
+          "title": 18,
+          "label": 13,
+          "body": 12,
+          "caption": 10
+        }
+      },
+      "stroke": {
+        "shape": 2.0,
+        "connector": 1.5
+      },
+      "corner_radius": 8.0,
+      "canvas": {
+        "width": 720,
+        "height": 440,
+        "margin": 28
+      },
+      "rules": {
+        "palette": "所有 fill/stroke 取调色板中的颜色（#ffffff 背景与 #000000 文字除外）",
+        "font": "所有文字使用同一字体栈：Noto Sans SC, DejaVu Sans, Arial, sans-serif",
+        "stroke": "形状描边 2.0，连接线 1.5",
+        "size": "字号就近归到 title/label/body/caption 四档"
+      },
+      "hash": "dc64170c5e2a"
+    },
+    "assets_map": {
+      "classes": {
+        "molecule": {
+          "class": "molecule",
+          "asset_id": "molecule",
+          "source": "file",
+          "file": "assets/molecule.svg",
+          "glyph": "hexagon"
+        },
+        "default": {
+          "class": "default",
+          "asset_id": "default",
+          "source": "glyph",
+          "file": null,
+          "glyph": "roundrect"
+        },
+        "node": {
+          "class": "node",
+          "asset_id": "node",
+          "source": "glyph",
+          "file": null,
+          "glyph": "roundrect"
+        },
+        "process": {
+          "class": "process",
+          "asset_id": "process",
+          "source": "glyph",
+          "file": null,
+          "glyph": "roundrect"
+        },
+        "data": {
+          "class": "data",
+          "asset_id": "data",
+          "source": "glyph",
+          "file": null,
+          "glyph": "rect"
+        }
+      },
+      "note": "同一 object class 在所有图中使用同一 asset/glyph；新增图直接查表复用"
+    },
+    "verification": {
+      "status": "pass",
+      "figures": 3,
+      "checks": {
+        "svg_wellformed": true,
+        "palette_closed": true,
+        "fonts_closed": true,
+        "stroke_closed": true,
+        "content_preserved": true,
+        "labels_preserved": true,
+        "assets_resolved": true,
+        "style_consistent": true,
+        "previews": true
+      },
+      "errors": [],
+      "counts": {
+        "errors": 0,
+        "by_kind": {}
+      }
+    }
+  },
+  "evidence": {
+    "convention": "颜色/字体/描边只能取 style_config 的闭集；图元只改属性、不改标签；每张图带 data-style-hash 证明用同一份样式",
+    "figures": 3,
+    "checks": {
+      "svg_wellformed": true,
+      "palette_closed": true,
+      "fonts_closed": true,
+      "stroke_closed": true,
+      "content_preserved": true,
+      "labels_preserved": true,
+      "assets_resolved": true,
+      "style_consistent": true,
+      "previews": true
+    },
+    "color_mapping": {
+      "fig1": {
+        "#ffffff": "#ffffff",
+        "#1f4e79": "#0072b2",
+        "#0f2f4a": "#333333",
+        "#c00000": "#e69f00",
+        "#7a0000": "#333333",
+        "#2e75b6": "#0072b2",
+        "#1b4a73": "#0072b2",
+        "#7f7f7f": "#bdbdbd"
+      },
+      "fig2": {
+        "#ffffff": "#ffffff",
+        "#ed7d31": "#e69f00",
+        "#a34f14": "#e69f00",
+        "#000000": "#333333",
+        "#70ad47": "#009e73",
+        "#3f6b20": "#009e73",
+        "#595959": "#333333"
+      }
+    }
+  },
+  "uncertainty": [
+    {
+      "kind": "glyph_assets",
+      "detail": "以下 object class 未提供素材，使用内置矢量字形占位",
+      "classes": [
+        "default",
+        "node",
+        "process",
+        "data"
+      ]
+    }
+  ],
+  "unresolved_fields": [],
+  "quality": {
+    "figures": 3,
+    "palette": 5,
+    "assets": 5,
+    "verification_status": "pass"
+  },
+  "artifacts": {
+    "figures": "figures/",
+    "style_config": "style_config.json",
+    "assets_map": "assets_map.json",
+    "color_mapping": "color_mapping.json",
+    "style_board": "style_board.svg",
+    "verification": "verification.json",
+    "provenance": "provenance.json"
+  },
+  "run": {
+    "command": "python3 src/run_case.py --input <case> --output <out>",
+    "seconds": 0.46
+  },
+  "_note": "EXAMPLE ONLY — produced from the synthetic figures generated by examples/make_demo_case.py; not an official case result"
+}

@@ -1,0 +1,120 @@
+# Resource entry point for the figstyle skill.
+#
+# The evaluation image installs the skill under /skills/weekly-skill and runs an
+# agent that reads the skill and processes the fixed cases. Paths are relative to
+# this file's directory (environment/).
+
+name: figstyle
+version: 1.0.0
+summary: >-
+  Unify the style of a series of scientific figures: one closed style (palette roles,
+  font stack, two stroke widths, four text sizes, one style hash), restyle existing
+  SVG by attribute-only edits (elements and labels preserved), draw new/replacement
+  figures from their object spec, map object classes to assets or registered glyphs,
+  render PNG previews, and verify palette/font/stroke closure, content preservation,
+  asset resolution and style-hash consistency.
+
+entrypoint:
+  command: python3 src/run_case.py --input ${INPUT_DIR:-/input} --output ${OUTPUT_DIR:-/app/output}
+  from: ..
+  args:
+    input: "directory holding case.json and the figures/assets/style rules"
+    output: "output directory (default /app/output)"
+
+runtime:
+  python: ">=3.10"
+  preinstalled:
+    - path: python3
+      note: any CPython 3.10+ on PATH
+  standard_library_core: true
+  optional_packages:
+    - name: pillow
+      used_for: "built-in SVG→PNG rasteriser"
+    - name: cairosvg
+      used_for: "preferred SVG→PNG renderer when installed"
+  external_commands_optional: ["rsvg-convert", "inkscape", "magick"]
+  note: >-
+    Core (parse, restyle, style config, asset map, verification) uses only the Python
+    standard library. Without any renderer the SVG deliverables still exist and the
+    missing previews are reported honestly.
+
+inputs:
+  case: ["case.json with style / figures / assets / new_figures / output_contract"]
+  figures: ["*.svg in the input directory (excluding assets/)"]
+  figure_spec: "{id, objects: [{id, label, class}], edges: [[a, b]], title?}"
+  assets: ["assets/*.svg or case.assets: [{class, file}]"]
+  style: "{style_id, palette, font_family, font_sizes, stroke:{shape,connector}, corner_radius, canvas}"
+
+style_tokens:
+  palette: ["primary", "secondary", "accent", "ink", "muted"]
+  fonts: "one font stack; sizes title/label/body/caption (18/13/12/10 by default)"
+  stroke: "shape 2, connector 1.5"
+  color_mapping: "nearest CIELAB ΔE to a palette colour; pure white background is preserved; text uses ink"
+  style_marker: "data-style and data-style-hash on every output <svg>"
+
+checks:
+  - svg_wellformed
+  - palette_closed
+  - fonts_closed
+  - stroke_closed
+  - content_preserved
+  - labels_preserved
+  - assets_resolved
+  - style_consistent
+  - previews
+
+resources:
+  - path: ../src/run_case.py
+    kind: entrypoint
+    description: "read case -> style -> restyle/generate -> preview -> verify -> export"
+  - path: ../src/svgtools.py
+    kind: module
+    description: "SVG parse, colour/font/stroke stats, CIELAB ΔE, attribute-only restyle, closure checks"
+  - path: ../src/style.py
+    kind: module
+    description: "style config derivation, asset map, built-in glyphs"
+  - path: ../src/generate.py
+    kind: module
+    description: "deterministic new/replacement figure from an object spec; style board"
+  - path: ../src/render.py
+    kind: module
+    description: "SVG→PNG preview: cairosvg/rsvg/inkscape/magick, else built-in PIL rasteriser"
+  - path: ../src/verify.py
+    kind: module
+    description: "nine checks on the series"
+  - path: ../prompts.md
+    kind: document
+    description: "image-model prompt template and acceptance checklist for new assets"
+  - path: ../examples/make_demo_case.py
+    kind: example
+    description: "generates the synthetic inconsistent series + asset + new figure spec"
+  - path: ../examples/case.example.json
+    kind: example
+    description: "example case.json"
+  - path: ../examples/result.example.json
+    kind: example
+    description: "example result.json — illustrative, not an official case result"
+  - path: ../tools/selftest.py
+    kind: tool
+    description: "clean series verifies; eight wrong outcomes must be caught"
+  - path: ../tools/preflight_deliverables.py
+    kind: tool
+    description: "checks the bundle against the text-file-only submission rule"
+
+provided_by_runtime:
+  - name: official-deepseek-harness
+    used_for: "评测镜像的 Agent 运行时"
+  - name: image-model (optional)
+    used_for: "仅用于生成新素材/图标，不替换可编辑 SVG；提示词与验收见 prompts.md"
+
+submission_rules:
+  text_only: "提交包只收文本类文件；.png/.pdf/.docx/.pptx 不合法"
+  submission_md: "包根目录 SUBMISSION.md：好任务 / 好作品 / 好效果"
+  github_url: "包根目录 GITHUB_URL.txt，第一行仓库/目录链接，第二行可选相对文件"
+
+limits:
+  - "Bitmap figures (PNG/JPG) cannot be restyled by attribute edits; they are reported, not altered."
+  - "Complex SVG paints (gradients/clipPath/masks/filters via url(#)) are left untouched; only static colours are checked."
+  - "New-figure layout is a deterministic grid; original coordinates are not inferred."
+  - "Font sizes are quantised to four roles."
+  - "The four fixed case inputs (wenyon dataset) could not be pulled without a bohr/wenyon login; the skill was validated on a synthetic series only."

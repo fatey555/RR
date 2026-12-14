@@ -1,0 +1,3 @@
+# Python 3.10+; core uses only the standard library.
+# Optional for PNG previews: cairosvg, or Pillow for the built-in rasteriser.
+Pillow>=9
