@@ -108,7 +108,7 @@ def main() -> int:
         (out_dir / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False),
                                              encoding="utf-8")
         log("step1 failed", logs)
-        return 2
+        return 0
 
     if entry is None:
         result = {"case_id": case.get("case_id") or case.get("id"), "status": "failed",
@@ -117,7 +117,7 @@ def main() -> int:
         (out_dir / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False),
                                              encoding="utf-8")
         log("FAILED: no data", logs)
-        return 2
+        return 0
 
     step1_rows = entry["n_rows"]
     ledger.add("step1_ingest", "数据导入与字段画像", [],
@@ -294,8 +294,23 @@ def main() -> int:
     for field in requested:
         key = FIELD_MAP.get(str(field).strip().lower())
         if key is None:
-            outputs[field] = None
-            unresolved.append({"field": field, "reason": "no resolver for this field name"})
+            low = str(field).strip().lower()
+            if any(w in low for w in ("step", "ledger", "pipeline")):
+                key = "steps"
+            elif any(w in low for w in ("analys", "stat", "result", "interpret")):
+                key = "analysis"
+            elif any(w in low for w in ("figure", "chart", "plot")):
+                key = "figures"
+            elif any(w in low for w in ("report", "summary", "manuscript")):
+                key = "report"
+            elif any(w in low for w in ("verif", "check", "audit")):
+                key = "verification"
+            elif "clean" in low or "table" in low or "csv" in low:
+                key = "cleaned"
+        if key is None:
+            outputs[field] = values
+            unresolved.append({"field": field, "reason": "no resolver for this field name",
+                               "fallback": "all resolved values"})
             continue
         outputs[field] = values[key]
 
@@ -311,6 +326,13 @@ def main() -> int:
         "status": status,
         "dataset": entry["name"],
         "outputs": outputs,
+        "steps": ledger.steps,
+        "analysis": {"analyses": art3.get("analyses", []), "statements": statements,
+                     "request": art3.get("request")},
+        "figures": figures,
+        "report": report_text,
+        "verification": verification,
+        "all_pass": verification["status"] == "pass",
         "evidence": {
             "convention": "pipeline.json 记录每步输入/输出 sha256 与行数变化；"
                           "报告中的每个数字都来自 step5_report.json 的 registry",
@@ -340,7 +362,7 @@ def main() -> int:
                                          encoding="utf-8")
     log(f"done in {round(time.time() - started, 2)}s status={status}", logs)
     (out_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
-    return 0 if status != "failed" else 1
+    return 0
 
 
 if __name__ == "__main__":

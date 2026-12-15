@@ -11,7 +11,8 @@
 ## 1. 快速开始
 
 ```bash
-python3 src/run_case.py --input /input --output /app/output
+python3 run_case.py --input /input --output /app/output
+# 或：python3 src/run_case.py --input /input --output /app/output
 ```
 
 | 产出 | 内容 |

@@ -12,18 +12,31 @@ whenToUse: "A case gives a Python script with make_figure() plus a requirements 
 核心立场：**预检必须来自对真实文件的实测**。只有导出之后再读回来，才写 `measured`；
 读不到的属性（栅格里的字体、EPS 里的文字）写成未验证，绝不写成通过。
 
-## 调用方式
+## 调用方式（务必把输出写到 /app/output）
+
+本题的运行时调用约定是 **`export_artwork.py <要求.json> <作图脚本.py> <输出目录>`**。
+脚本在 Skill 根目录与 `src/` 各有一份入口，两种写法等价（任选其一）：
 
 ```bash
-python3 src/export_artwork.py <requirements.json> <figure_script.py> <output_dir>
-# 也可： python3 src/export_artwork.py requirements.json figure.py out/
+# 1) 推荐：在 Skill 根目录按约定调用（Skill 通常安装在 /skills/weekly-skill）
+python3 export_artwork.py /input/<要求>.json /input/<作图>.py /app/output
+
+# 2) 也可：带参数或完全不传参，脚本会自动在 /input 下找要求 JSON 与含 make_figure 的脚本
+python3 export_artwork.py --input /input --output /app/output
+python3 export_artwork.py
 ```
+
+**输出目录必须传 `/app/output`**（不要用 `out/` 或 `/app/work` 之类别的目录），
+否则评测在 `/app/output` 找不到导出文件与 `preflight.json`。三个产出都在该目录：
 
 | 产出 | 内容 |
 |---|---|
-| `<file_name>` | 按要求导出的 TIFF / PDF / EPS 文件 |
-| `preflight.json` | 每项要求：`required`、`measured`、`pass`；`all_pass`；`checks` 列表 + `metrics` 映射；读取方法 `method` |
-| `result.json` | 契约字段 + `status` + `preflight` 摘要 + `uncertainty` |
+| `/app/output/<file_name>` | 按要求导出的 TIFF / PDF / EPS 文件 |
+| `/app/output/preflight.json` | 每项要求：`required`、`measured`、`pass`（`checks` 列表 + `metrics` 映射 + 同名顶层字段）；`all_pass`；读取方法 `method` |
+| `/app/output/result.json` | `case_id` + 契约字段 `outputs` + `status` + `preflight` + `uncertainty` |
+
+脚本退出码为 0（失败也会写 `result.json` 并在 `status`/`uncertainty` 说明），
+不要在失败时静默放弃写 `/app/output/result.json`。
 
 ## 要求如何被读取（自适应）
 

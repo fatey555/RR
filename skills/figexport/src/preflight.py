@@ -262,11 +262,12 @@ def build(raw: dict, req: dict, facts: dict, layout: dict, model: dict,
                note="" if missing is not None else "文字存在性未回读（格式限制），仅校验了布局溢出")
 
     all_pass = all(check["pass"] is True for check in report.checks)
-    return {
+    result = {
         "preflight_version": "1.0",
         "file": out_path.name,
         "format": facts.get("format"),
         "checks": report.checks,
+        "checks_list": report.checks,
         "metrics": report.metrics,
         "required": {name: entry["required"] for name, entry in report.metrics.items()},
         "measured": {name: entry["measured"] for name, entry in report.metrics.items()},
@@ -279,6 +280,12 @@ def build(raw: dict, req: dict, facts: dict, layout: dict, model: dict,
         "method": facts.get("method", {}),
         "generated_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
     }
+    # also expose every metric at the top level for readers that look up preflight[name]
+    for name, entry in report.metrics.items():
+        result.setdefault(name, {"required": entry["required"], "measured": entry["measured"],
+                                 "pass": entry["pass"], "method": entry.get("method", ""),
+                                 "note": entry.get("note", "")})
+    return result
 
 
 def _squash(text: str) -> str:

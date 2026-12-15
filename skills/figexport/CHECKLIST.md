@@ -13,7 +13,9 @@
 - [ ] `SKILL.md` 合法 name/description frontmatter
 - [ ] `README.md` 输入输出、方法、限制
 - [ ] `environment/resources.yaml`
-- [ ] `src/export_artwork.py` 符合调用约定 `export_artwork.py <要求.json> <作图脚本.py> <输出目录>`
+- [ ] `export_artwork.py` 在 Skill 根目录（与 `src/`）存在，符合调用约定 `export_artwork.py <要求.json> <作图脚本.py> <输出目录>`，并支持 `--input/--output` 自动发现；输出写到 `/app/output`
+- [ ] `preflight.json` 含每项 `required`/`measured`/`pass` 与 `all_pass`（`checks` 列表 + `metrics` 映射 + 同名顶层字段）
+- [ ] `result.json` 含 `case_id`、`outputs` 契约字段、`all_pass`、`uncertainty`
 - [ ] `src/reproduce.py` 可复现
 - [ ] `examples/make_demo_case.py` 现场生成合成图与三份要求
 - [ ] `tools/selftest.py` 可独立运行且不污染包

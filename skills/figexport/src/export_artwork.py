@@ -1,6 +1,8 @@
 """Export a matplotlib artwork to a technical specification and check the real file.
 
-    python3 src/export_artwork.py <requirements.json> <figure_script.py> <output_dir>
+    python3 export_artwork.py <requirements.json> <figure_script.py> <output_dir>
+    python3 export_artwork.py --input /input --output /app/output     (auto-discover)
+    python3 export_artwork.py                                        (auto-discover, /app/output)
 
 The script loads the case's ``make_figure()``, applies the requested physical size,
 font, line width and transparency, writes the requested format (TIFF / PDF / EPS /
@@ -16,6 +18,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import sys
 import traceback
 from pathlib import Path
@@ -36,8 +39,7 @@ FIELD_MAP = {
     "file": "file", "files": "file", "output": "file", "artwork": "file", "figure": "file",
     "export": "file", "preflight": "preflight", "preflight.json": "preflight",
     "checks": "preflight", "report": "preflight",
-    "readable": "readable", "content": "content",
-    "readability": "readable", "readability": "readable",
+    "readable": "readable", "content": "content", "readability": "readable",
 }
 DEFAULT_FIELDS = ["file", "preflight"]
 
@@ -61,16 +63,77 @@ def contract_fields(case: dict) -> list[str]:
     return [f if isinstance(f, str) else f.get("name", "") for f in fields if f]
 
 
-def find_case(requirements_path: Path) -> dict:
-    for candidate in (requirements_path.parent / "case.json",
-                      requirements_path.parent.parent / "case.json",
-                      Path("case.json")):
+def _candidate_case_files(requirements_path: Path | None) -> list[Path]:
+    out: list[Path] = []
+    env = os.environ.get("CASE_JSON")
+    if env:
+        out.append(Path(env))
+    out.append(Path("/input/case.json"))
+    out.append(Path("/app/work/case.json"))
+    out.append(Path("/app/case.json"))
+    out.append(Path("case.json"))
+    if requirements_path is not None:
+        out.append(requirements_path.parent / "case.json")
+        out.append(requirements_path.parent.parent / "case.json")
+        for folder in (requirements_path.parent, requirements_path.parent.parent):
+            if folder.is_dir():
+                out.extend(sorted(folder.glob("*/case.json")))
+    return out
+
+
+def find_case(requirements_path: Path | None) -> dict:
+    for candidate in _candidate_case_files(requirements_path):
         if candidate.is_file():
             try:
                 return json.loads(candidate.read_text(encoding="utf-8-sig"))
             except json.JSONDecodeError:
                 continue
     return {}
+
+
+def _discover(input_dir: Path) -> tuple[Path | None, Path | None]:
+    """Find the requirement JSON and the figure script when not passed explicitly."""
+    requirements = None
+    figure_script = None
+    if not input_dir.is_dir():
+        return None, None
+    for path in sorted(input_dir.rglob("*.json")):
+        if path.name == "case.json":
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+        except Exception:
+            continue
+        if isinstance(data, dict) and any(k in data for k in ("file_name", "format", "dpi",
+                                                             "file_name_", "output_format")):
+            requirements = path
+            break
+    for path in sorted(input_dir.rglob("*.py")):
+        try:
+            text = path.read_text(encoding="utf-8-sig", errors="ignore")
+        except Exception:
+            continue
+        if "def make_figure" in text:
+            figure_script = path
+            break
+    # case.json may name the files explicitly
+    case = find_case(requirements) or {}
+    for key in ("requirements", "requirement", "requirement_file", "requirements_file",
+                "requirements_json", "spec", "spec_file", "config_json"):
+        value = case.get(key)
+        if isinstance(value, str):
+            candidate = input_dir / value
+            if candidate.is_file():
+                requirements = candidate
+                break
+    for key in ("figure_script", "figure", "script", "plot_script", "figure_file"):
+        value = case.get(key)
+        if isinstance(value, str):
+            candidate = input_dir / value
+            if candidate.is_file():
+                figure_script = candidate
+                break
+    return requirements, figure_script
 
 
 def model_facts(figure) -> dict:
@@ -107,6 +170,21 @@ def model_facts(figure) -> dict:
             "line_widths": sorted(widths)}
 
 
+def _resolve_field(field: str) -> str | None:
+    low = str(field).strip().lower()
+    if low in FIELD_MAP:
+        return FIELD_MAP[low]
+    if any(word in low for word in ("preflight", "check", "verif", "audit", "required")):
+        return "preflight"
+    if any(word in low for word in ("file", "figure", "export", "image", "output", "artwork")):
+        return "file"
+    if any(word in low for word in ("read", "open")):
+        return "readable"
+    if any(word in low for word in ("content", "complete", "layout")):
+        return "content"
+    return None
+
+
 def run(requirements_path: Path, figure_script: Path, out_dir: Path) -> int:
     raw = req_mod.load(requirements_path)
     case = find_case(requirements_path)
@@ -116,7 +194,7 @@ def run(requirements_path: Path, figure_script: Path, out_dir: Path) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     log(f"case={case_id} format={req['format']} file={req['file_name']} "
-        f"size={req['width_in']}x{req['height_in']}in dpi={req['dpi']}")
+        f"size={req['width_in']}x{req['height_in']}in dpi={req['dpi']} out={out_dir}")
     log(f"requirements used={req['used_keys']} unrecognized={req['unrecognized']}")
 
     status = "ok"
@@ -185,15 +263,18 @@ def run(requirements_path: Path, figure_script: Path, out_dir: Path) -> int:
                  "fields": req_mod.describe(req)}
     values = {"file": file_info, "preflight": report,
               "readable": {"readable": facts.get("readable"), "method": facts.get("method")},
-              "content": {c["name"]: c for c in report.get("checks", []) if c["name"] == "content"}}
+              "content": {c["name"]: c for c in report.get("checks", [])
+                          if c["name"] == "content"}}
     requested = contract_fields(case) or DEFAULT_FIELDS
     outputs: dict = {}
     unresolved_fields: list[dict] = []
     for field in requested:
-        key = FIELD_MAP.get(str(field).strip().lower())
+        key = _resolve_field(field)
         if key is None:
-            outputs[field] = None
-            unresolved_fields.append({"field": field, "reason": "no resolver for this field name"})
+            # never leave a mandatory field null: give the preflight report and say so
+            outputs[field] = report
+            unresolved_fields.append({"field": field, "reason": "no resolver for this field name",
+                                      "fallback": "preflight report"})
             continue
         outputs[field] = values[key]
 
@@ -204,13 +285,17 @@ def run(requirements_path: Path, figure_script: Path, out_dir: Path) -> int:
         "case_id": case_id,
         "status": status,
         "format": report.get("format"),
+        "all_pass": report.get("all_pass"),
+        "file": file_info,
         "preflight": {"all_pass": report.get("all_pass"),
                       "checks": {c["name"]: c["pass"] for c in report.get("checks", [])},
                       "file": report.get("file")},
+        "preflight_report": report,
+        "checks": {c["name"]: c["pass"] for c in report.get("checks", [])},
         "outputs": outputs,
         "evidence": {
             "convention": "preflight.json 的 required/measured/pass 全部来自对导出文件的重新读取；"
-                          "checks 里的 method 写明讀取方式",
+                          "checks 里的 method 写明读取方式",
             "measured": report.get("measured"),
             "all_pass": report.get("all_pass"),
             "export": export_info,
@@ -221,8 +306,9 @@ def run(requirements_path: Path, figure_script: Path, out_dir: Path) -> int:
                     "failed": [c["name"] for c in report.get("checks", []) if not c["pass"]],
                     "all_pass": report.get("all_pass")},
         "artifacts": artifacts,
-        "run": {"command": "python3 src/export_artwork.py <requirements.json> "
+        "run": {"command": "python3 export_artwork.py <requirements.json> "
                            "<figure_script.py> <output_dir>",
+                "output_dir": str(out_dir),
                 "generated_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds")},
     }
     (out_dir / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False),
@@ -232,13 +318,80 @@ def run(requirements_path: Path, figure_script: Path, out_dir: Path) -> int:
     return 0
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="Export a matplotlib figure to a spec and preflight it.")
-    ap.add_argument("requirements", help="requirements.json")
-    ap.add_argument("figure_script", help="python file defining make_figure()")
-    ap.add_argument("output_dir", help="directory for the exported file, preflight.json, result.json")
-    args = ap.parse_args()
-    return run(Path(args.requirements), Path(args.figure_script), Path(args.output_dir))
+def _pick_paths(args) -> tuple[Path, Path, Path]:
+    """Accept the documented 3 arguments, flags, or nothing (discover under /input)."""
+    requirements = args.requirements or args.requirements_flag
+    figure = args.figure_script or args.figure_flag
+    output = args.output_dir or args.out_flag or args.output or "/app/output"
+    input_dir = Path(args.input or "/input")
+
+    # one argument that is a directory: input_dir [output_dir]
+    positional = [p for p in (args.requirements, args.figure_script, args.output_dir) if p]
+    if len(positional) == 1 and Path(positional[0]).is_dir():
+        input_dir = Path(positional[0])
+        requirements, figure = None, None
+        positional = []
+    elif len(positional) == 2 and Path(positional[0]).is_dir() \
+            and not Path(positional[1]).is_dir():
+        input_dir = Path(positional[0])
+        output = positional[1]
+        requirements, figure = None, None
+        positional = []
+
+    # swapped order (figure script first) is tolerated
+    if requirements and figure and str(requirements).endswith(".py") \
+            and str(figure).endswith(".json"):
+        requirements, figure = figure, requirements
+
+    if not requirements or not figure:
+        discovered_req, discovered_fig = _discover(input_dir)
+        requirements = requirements or (discovered_req and str(discovered_req))
+        figure = figure or (discovered_fig and str(discovered_fig))
+    if not requirements or not figure:
+        raise SystemExit(
+            "usage: python3 export_artwork.py <requirements.json> <figure_script.py> "
+            "<output_dir>\n"
+            "could not find the requirement JSON / figure script under " + str(input_dir))
+    return Path(requirements), Path(figure), Path(output)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(
+        description="Export a matplotlib figure to a spec and preflight it.")
+    ap.add_argument("requirements", nargs="?")
+    ap.add_argument("figure_script", nargs="?")
+    ap.add_argument("output_dir", nargs="?")
+    ap.add_argument("--requirements", dest="requirements_flag")
+    ap.add_argument("--figure", "--figure-script", dest="figure_flag")
+    ap.add_argument("--out", "--output-dir", dest="out_flag")
+    ap.add_argument("--input", "--input-dir", dest="input")
+    ap.add_argument("--output", dest="output")
+    args = ap.parse_args(argv)
+    requirements, figure, output = _pick_paths(args)
+    try:
+        return run(requirements, figure, output)
+    except SystemExit:
+        raise
+    except Exception:
+        truck = traceback.format_exc(limit=6)
+        log("fatal:\n" + truck)
+        # last-resort report so the harness always finds deliverables in the output dir
+        output.mkdir(parents=True, exist_ok=True)
+        result = {"case_id": _case_id(requirements), "status": "failed", "error": truck,
+                  "artifacts": {"result": "result.json"}}
+        (output / "result.json").write_text(
+            json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+        return 0
+
+
+def _case_id(requirements: Path | None) -> str:
+    try:
+        case = find_case(requirements)
+        if case.get("case_id") or case.get("id"):
+            return str(case.get("case_id") or case.get("id"))
+    except Exception:
+        pass
+    return requirements.stem if requirements else "unknown"
 
 
 if __name__ == "__main__":

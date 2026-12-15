@@ -9,14 +9,21 @@
 ## 1. 快速开始
 
 ```bash
-python3 src/export_artwork.py <requirements.json> <figure_script.py> <output_dir>
+# 约定的三参数调用（导出脚本在 Skill 根目录）
+python3 export_artwork.py <requirements.json> <figure_script.py> /app/output
+# 或让脚本自己在 /input 下找要求 JSON 与含 make_figure() 的脚本（输出默认 /app/output）
+python3 export_artwork.py --input /input --output /app/output
+python3 export_artwork.py
 ```
+
+**输出必须写到 `/app/output`**（`<file_name>`、`preflight.json`、`result.json` 都在该目录）。
+`export_artwork.py` 在 Skill 根目录与 `src/` 各有一个入口；退出码为 0（失败也写 `result.json` 记录）。
 
 | 产出 | 内容 |
 |---|---|
 | `<file_name>` | 按要求导出的 TIFF/PDF/EPS |
-| `preflight.json` | 每项要求 `required`/`measured`/`pass` + `all_pass`，含读取方法 |
-| `result.json` | 契约字段 + status + uncertainty |
+| `preflight.json` | 每项要求 `required`/`measured`/`pass` + `all_pass`，含读取方法；并列给出 `checks` 列表与 `metrics` 映射、同名顶层字段 |
+| `result.json` | `case_id` + 契约字段 `outputs` + `all_pass` + `preflight` + `uncertainty` |
 
 ## 2. 输入如何被读取（自适应）
 
