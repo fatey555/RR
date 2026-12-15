@@ -1,6 +1,6 @@
 ---
 name: slidefit
-description: "Fit a paper into the case's PPT template and keep the format consistent. Reads the paper PDF and the template's structure (size, theme fonts/colours, launches/layouts, placeholder geometry, a type-scale ladder, content box, font availability), builds an editable deck on the template's master and layouts, fills placeholders, fits text with the ladder, scales figures into a container box without distortion, places a footer and slide number at fixed positions, keeps theme fonts/colours untouched, renders real PDF/PNG previews, audits every page (fonts, bounds, image aspect, notes, sources) and verifies 27 things (template layouts, bounds, overlap, font floor, type scale, theme fonts, figure aspect, batch consistency, export consistency, template report, audit, plus evidence/numbers/notes/version trail). Run as: python3 src/run_case.py <input_dir> <output_dir>. Use when a paper must be poured into a given academic PPT template with master/layout inheritance and format constraints. Trigger on: 模板套用, 版式约束, 版心, 字号阶梯, 主题字体, 主题色, 图表适配, 等比缩放, 批量一致性, 页脚, 页码, 导出渲染, 学术PPT, 幻灯片, 演示文稿, template, master, layout, placeholder, type scale, content box, figure fit, export, pptx."
+description: "Fit a paper into the case's PPT template and keep the format consistent. Reads the paper PDF and the template's structure (size, theme fonts/colours, launches/layouts, placeholder geometry, a type-scale ladder, content box, font availability), builds an editable deck on the template's master and layouts, fills placeholders, fits text with the ladder, scales figures into a container box without distortion, places a footer and slide number at fixed positions, keeps theme fonts/colours untouched, renders real PDF/PNG previews, audits every page (fonts, bounds, image aspect, notes, sources) and verifies 27 things (template layouts, bounds, overlap, font floor, type scale, theme fonts, figure aspect, batch consistency, export consistency, template report, audit, plus evidence/numbers/notes/version trail). Run as: python3 run_case.py <input_dir> <output_dir>. Use when a paper must be poured into a given academic PPT template with master/layout inheritance and format constraints. Trigger on: 模板套用, 版式约束, 版心, 字号阶梯, 主题字体, 主题色, 图表适配, 等比缩放, 批量一致性, 页脚, 页码, 导出渲染, 学术PPT, 幻灯片, 演示文稿, template, master, layout, placeholder, type scale, content box, figure fit, export, pptx."
 whenToUse: "A case supplies a paper PDF and a master/layout-based PPT template (or starting deck) with slide/language/audience constraints, and asks for an editable deck that truly inherits the template and fits content to its format, with a rendered preview and a page audit."
 ---
 
@@ -12,8 +12,10 @@ whenToUse: "A case supplies a paper PDF and a master/layout-based PPT template (
 
 ## 调用方式
 
+> 输出目录必须传 `/app/output`（评测从该目录取 result.json 与产物）；Skill 通常安装在 `/skills/weekly-skill`；根目录与 `src/` 各有一份 `run_case.py` 入口。
+
 ```bash
-python3 src/run_case.py <input_dir> <output_dir>            # 生成 + 应用 case 里的 edits
+python3 run_case.py <input_dir> <output_dir>            # 生成 + 应用 case 里的 edits
 python3 src/edit_deck.py <output_dir> [instructions.json]   # 追加编辑
 python3 src/edit_deck.py <output_dir> --rollback v002       # 回退
 python3 src/edit_deck.py <output_dir> --list

@@ -1,6 +1,6 @@
 ---
 name: paperdeck
-description: "Turn a research paper PDF into an editable academic presentation that keeps a page-level evidence trail. Reads the case (paper PDF, template or starting deck, slide limit, language), extracts sections, figures/tables with captions and page numbers, plans a narrative (title, research question, approach, one evidence slide per figure/table, limitations, takeaways, sources), builds a PPTX on the case's template using its layouts/placeholders without changing the theme, writes speaker notes per slide, writes evidence_map.json (every slide -> paper page, section, figure/table label, verbatim quote, numbers), renders PDF+PNG previews when a converter exists, and verifies the saved files: slide count, template/theme preserved, placeholders filled, notes present and not repeating the slide, quotes found on their cited page, numbers traceable to the paper, figure references existing, text fitting its box, editability, previews. Run as: python3 src/run_case.py <input_dir> <output_dir>. Use when a paper (PDF) plus a template/deck must become a presentable, editable, evidence-mapped slide deck. Trigger on: 论文转PPT, 学术汇报, 幻灯片, 演示文稿, 主讲, 组会, 页级证据, 讲稿备注, paper to slides, presentation, deck, pptx, template, speaker notes, evidence map."
+description: "Turn a research paper PDF into an editable academic presentation that keeps a page-level evidence trail. Reads the case (paper PDF, template or starting deck, slide limit, language), extracts sections, figures/tables with captions and page numbers, plans a narrative (title, research question, approach, one evidence slide per figure/table, limitations, takeaways, sources), builds a PPTX on the case's template using its layouts/placeholders without changing the theme, writes speaker notes per slide, writes evidence_map.json (every slide -> paper page, section, figure/table label, verbatim quote, numbers), renders PDF+PNG previews when a converter exists, and verifies the saved files: slide count, template/theme preserved, placeholders filled, notes present and not repeating the slide, quotes found on their cited page, numbers traceable to the paper, figure references existing, text fitting its box, editability, previews. Run as: python3 run_case.py <input_dir> <output_dir>. Use when a paper (PDF) plus a template/deck must become a presentable, editable, evidence-mapped slide deck. Trigger on: 论文转PPT, 学术汇报, 幻灯片, 演示文稿, 主讲, 组会, 页级证据, 讲稿备注, paper to slides, presentation, deck, pptx, template, speaker notes, evidence map."
 whenToUse: "A case supplies a paper PDF and (optionally) a .pptx template or starting deck with a slide limit / language / audience, and asks for an editable academic presentation with page-level evidence mapping, notes and a rendered preview."
 ---
 
@@ -13,9 +13,11 @@ whenToUse: "A case supplies a paper PDF and (optionally) a .pptx template or sta
 
 ## 调用方式
 
+> 输出目录必须传 `/app/output`（评测从该目录取 result.json 与产物）；Skill 通常安装在 `/skills/weekly-skill`；根目录与 `src/` 各有一份 `run_case.py` 入口。
+
 ```bash
-python3 src/run_case.py <input_dir> <output_dir>
-# 例：python3 src/run_case.py /input /app/output
+python3 run_case.py <input_dir> <output_dir>
+# 例：python3 run_case.py /input /app/output
 ```
 
 输入目录：`case.json`、`task.md`、论文 `*.pdf`、模板 `*.pptx`（或起始 deck；都没有时用内置默认主题）。

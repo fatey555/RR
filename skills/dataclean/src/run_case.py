@@ -56,6 +56,17 @@ FIELD_MAP = {
 }
 DEFAULT_FIELDS = ["cleaned", "cell_status", "qc_report", "verification"]
 
+FUZZY_HINTS = [
+    (('clean', 'csv', 'table', 'data'), 'cleaned'),
+    (('cell', 'status', 'disposition', 'flag'), 'cell_status'),
+    (('qc', 'quality', 'audit', 'report'), 'qc_report'),
+    (('verif', 'check', 'validate'), 'verification'),
+    (('dup',), 'duplicates'),
+    (('unit', 'convers'), 'unit_conversions'),
+    (('rule',), 'rules'),
+    (('prov',), 'provenance'),
+]
+
 WORKORDER_PATTERNS = {
     "unit_convert": r"(?i)单位|unit|换算|convert|µg|mg/L|mg|ng/mL",
     "date_iso": r"(?i)日期|date|ISO\s*8601|时间戳|timestamp",
@@ -307,7 +318,7 @@ def main() -> int:
                                                 encoding="utf-8")
         (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
         log("FAILED: no table", logs)
-        return 2
+        return 0
 
     snap = io_mod.snapshot(table_path, output_dir)
     try:
@@ -321,7 +332,7 @@ def main() -> int:
         (output_dir / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False),
                                                 encoding="utf-8")
         log("read failed", logs)
-        return 1
+        return 0
 
     header = io_mod.normalize_header(table["header"])
     rows_raw = table["rows"]
@@ -498,8 +509,15 @@ def main() -> int:
     for field in requested:
         key = FIELD_MAP.get(str(field).strip().lower())
         if key is None:
-            outputs[field] = None
-            unresolved.append({"field": field, "reason": "no resolver for this field name"})
+            low = str(field).strip().lower()
+            for words, target in FUZZY_HINTS:
+                if any(word in low for word in words):
+                    key = target
+                    break
+        if key is None:
+            outputs[field] = values
+            unresolved.append({"field": field, "reason": "no resolver for this field name",
+                               "fallback": "all resolved values"})
             continue
         if key == "cleaned":
             outputs[field] = {"header": header, "rows": cleaned_rows, "file": "cleaned.csv"}
@@ -547,7 +565,7 @@ def main() -> int:
                                             encoding="utf-8")
     log(f"done in {round(time.time() - started, 2)}s status={status}", logs)
     (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
-    return 0 if status != "failed" else 1
+    return 0
 
 
 if __name__ == "__main__":

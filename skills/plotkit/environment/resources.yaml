@@ -4,7 +4,7 @@
 # agent that calls it. Paths are relative to this file's directory (environment/).
 
 name: plotkit
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Publication-grade scientific figures with a data-linked manifest: choose the chart
   from the data shape (boxplot by group, histogram, Spearman heatmap, scatter with a

@@ -5,7 +5,7 @@
 # this file's directory (environment/).
 
 name: slidefit
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Fit a paper into the case's PPT template and keep the format consistent: read the
   template's size, theme fonts/colours, layouts, placeholder geometry, type-scale

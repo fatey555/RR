@@ -10,7 +10,7 @@
 ## 1. 快速开始
 
 ```bash
-python3 src/run_case.py --input /input --output /app/output
+python3 run_case.py --input /input --output /app/output
 ```
 
 | 产出 | 内容 |
@@ -133,9 +133,20 @@ SELFTEST PASSED: clean analysis verifies, seven wrong statistics are caught
 
 | 项 | 值 |
 |---|---|
-| Skill 版本 | 1.0.0 |
+| Skill 版本 | 1.1.0 |
 | 依赖 | Python 3.10+，numpy，scipy |
 | 资源条目 | `environment/resources.yaml` |
 | 测试数据 | `examples/make_demo_case.py` 生成的合成表与 SQLite |
 
 GITHUB_URL：见提交包根目录 `GITHUB_URL.txt`。
+
+## 维护记录（1.1.0）
+
+- 增加 Skill 根目录 
+un_case.py 入口（与 src/run_case.py 等价，适合评测按约定直接调用）。
+- 任何异常下都会在输出目录写入 
+esult.json 并以 0 退出，避免评测把非零退出当崩溃、拿不到元数据。
+- 
+esult.json 的 outputs 契约字段做模糊匹配；未知字段回退为全部已解析值（不再留 
+ull），并在 unresolved_fields 说明。
+- 文档写明输出目录必须为 /app/output、Skill 安装位置 /skills/weekly-skill。

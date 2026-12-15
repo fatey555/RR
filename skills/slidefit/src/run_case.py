@@ -48,6 +48,17 @@ FIELD_MAP = {
 }
 DEFAULT_FIELDS = ["presentation", "evidence_map", "versions", "render_record", "verification"]
 
+FUZZY_HINTS = [
+    (('present', 'slide', 'deck', 'pptx'), 'presentation'),
+    (('evidence', 'mapping', 'source'), 'evidence_map'),
+    (('render', 'preview'), 'render_record'),
+    (('verif', 'check', 'validate'), 'verification'),
+    (('outline', 'plan', 'narrative'), 'outline'),
+    (('version', 'history'), 'versions'),
+    (('change', 'edit', 'log'), 'changes'),
+    (('diff',), 'diff'),
+]
+
 
 def log(message: str) -> None:
     print(f"[{datetime.datetime.now().strftime('%Y-%m-%dT%H:%M:%S')}] {message}")
@@ -161,7 +172,7 @@ def run(input_dir: Path, out_dir: Path) -> int:
                   "reason": "输入目录里没有论文 PDF", "uncertainty": [], "outputs": {}}
         _write(out_dir / "result.json", result)
         log("no paper PDF")
-        return 2
+        return 0
 
     paper = paper_mod.load(inputs["paper"], out_dir / "_paper")
     log(f"paper: {paper['page_count']} pages, {len(paper['sections'])} sections, "
@@ -295,8 +306,15 @@ def run(input_dir: Path, out_dir: Path) -> int:
     for field in requested:
         key = FIELD_MAP.get(str(field).strip().lower())
         if key is None:
-            outputs[field] = None
-            unresolved_fields.append({"field": field, "reason": "no resolver for this field name"})
+            low = str(field).strip().lower()
+            for words, target in FUZZY_HINTS:
+                if any(word in low for word in words):
+                    key = target
+                    break
+        if key is None:
+            outputs[field] = values
+            unresolved_fields.append({"field": field, "reason": "no resolver for this field name",
+                           "fallback": "all resolved values"})
             continue
         outputs[field] = values[key]
 

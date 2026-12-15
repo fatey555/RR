@@ -1,6 +1,6 @@
 ---
 name: deckstudio
-description: "Turn a paper PDF into an editable academic presentation, then edit it in rounds while keeping a version trail. Reads the case (paper PDF, template or starting deck, slide limit, language, audience), extracts sections, figures/tables with captions and page numbers, plans a narrative (title, research question, approach, one evidence slide per figure/table, limitations, takeaways, sources), builds a PPTX on the case's template using its layouts/placeholders without changing the theme, writes speaker notes and a page-level evidence map, applies edit instructions (compress/expand/audience/language/title or bullet replacement) extractively without rewriting paper facts, snapshots every applied edit as a version in versions/vNNN, logs changes in changes.jsonl, writes a per-page diff (diff.md), renders PDF+PNG previews and verifies the saved files (slide count, template preserved, placeholders, notes, quotes on their cited page, numbers traceable, figure references, text fit, editability, previews, version history, edit log, diff consistency). Run as: python3 src/run_case.py <input_dir> <output_dir>. Use when a paper plus a template/deck must become a presentable, editable, evidence-mapped deck that may be revised in rounds with a reviewable history. Trigger on: 学术PPT, 论文转PPT, 生成与编辑, 幻灯片, 演示文稿, 组会, 答辩, 逐页diff, 版本, 回退, 压缩, 扩写, 换受众, 中文, English, paper to slides, presentation, deck, pptx, template, speaker notes, evidence map, edit, version, rollback."
+description: "Turn a paper PDF into an editable academic presentation, then edit it in rounds while keeping a version trail. Reads the case (paper PDF, template or starting deck, slide limit, language, audience), extracts sections, figures/tables with captions and page numbers, plans a narrative (title, research question, approach, one evidence slide per figure/table, limitations, takeaways, sources), builds a PPTX on the case's template using its layouts/placeholders without changing the theme, writes speaker notes and a page-level evidence map, applies edit instructions (compress/expand/audience/language/title or bullet replacement) extractively without rewriting paper facts, snapshots every applied edit as a version in versions/vNNN, logs changes in changes.jsonl, writes a per-page diff (diff.md), renders PDF+PNG previews and verifies the saved files (slide count, template preserved, placeholders, notes, quotes on their cited page, numbers traceable, figure references, text fit, editability, previews, version history, edit log, diff consistency). Run as: python3 run_case.py <input_dir> <output_dir>. Use when a paper plus a template/deck must become a presentable, editable, evidence-mapped deck that may be revised in rounds with a reviewable history. Trigger on: 学术PPT, 论文转PPT, 生成与编辑, 幻灯片, 演示文稿, 组会, 答辩, 逐页diff, 版本, 回退, 压缩, 扩写, 换受众, 中文, English, paper to slides, presentation, deck, pptx, template, speaker notes, evidence map, edit, version, rollback."
 whenToUse: "A case supplies a paper PDF and (optionally) a .pptx template or starting deck plus slide/language/audience constraints, and asks for an editable academic presentation with page-level evidence mapping, notes, a rendered preview, and possibly further edit rounds with a reviewable version history."
 ---
 
@@ -12,8 +12,10 @@ whenToUse: "A case supplies a paper PDF and (optionally) a .pptx template or sta
 
 ## 调用方式
 
+> 输出目录必须传 `/app/output`（评测从该目录取 result.json 与产物）；Skill 通常安装在 `/skills/weekly-skill`；根目录与 `src/` 各有一份 `run_case.py` 入口。
+
 ```bash
-python3 src/run_case.py <input_dir> <output_dir>      # 生成 + 应用 case 里的 edits
+python3 run_case.py <input_dir> <output_dir>      # 生成 + 应用 case 里的 edits
 python3 src/edit_deck.py <output_dir> [instructions.json]   # 追加一轮编辑
 python3 src/edit_deck.py <output_dir> --rollback v002       # 回退到某版本
 python3 src/edit_deck.py <output_dir> --list                # 查看版本与改动

@@ -4,7 +4,7 @@
 # agent that calls it. Paths are relative to this file's directory (environment/).
 
 name: dataclean
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Clean a scientific table without inventing values. Repairs storage faults (BOM,
   mojibake, delimiter, thousands separators), classifies every cell as ok, missing,

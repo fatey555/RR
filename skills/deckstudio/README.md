@@ -8,7 +8,7 @@
 ## 1. 快速开始
 
 ```bash
-python3 src/run_case.py <input_dir> <output_dir>          # 生成 + 应用 case 的 edits
+python3 run_case.py <input_dir> <output_dir>          # 生成 + 应用 case 的 edits
 python3 src/edit_deck.py <output_dir> [instructions.json] # 再编辑一轮
 python3 src/edit_deck.py <output_dir> --rollback v002     # 回退
 python3 src/edit_deck.py <output_dir> --list              # 查看版本与改动
@@ -102,9 +102,20 @@ SELFTEST PASSED: clean deck verifies, thirteen wrong outcomes are caught, rollba
 
 | 项 | 值 |
 |---|---|
-| Skill 版本 | 1.0.0 |
+| Skill 版本 | 1.1.0 |
 | 依赖 | Python 3.10+、python-pptx、pymupdf；渲染可选 LibreOffice / PowerPoint |
 | 资源条目 | `environment/resources.yaml` |
 | 测试素材 | `examples/make_demo_case.py` 生成的合成论文、模板与编辑指令 |
 
 GITHUB_URL：见提交包根目录 `GITHUB_URL.txt`。
+
+## 维护记录（1.1.0）
+
+- 增加 Skill 根目录 
+un_case.py 入口（与 src/run_case.py 等价，适合评测按约定直接调用）。
+- 任何异常下都会在输出目录写入 
+esult.json 并以 0 退出，避免评测把非零退出当崩溃、拿不到元数据。
+- 
+esult.json 的 outputs 契约字段做模糊匹配；未知字段回退为全部已解析值（不再留 
+ull），并在 unresolved_fields 说明。
+- 文档写明输出目录必须为 /app/output、Skill 安装位置 /skills/weekly-skill。

@@ -4,7 +4,7 @@
 # agent that calls it. Paths are relative to this file's directory (environment/).
 
 name: statkit
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Statistical analysis with reproducible evidence: profile columns, missing and
   duplicates; test normality and variance homogeneity; choose the test from the data

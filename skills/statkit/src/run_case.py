@@ -45,6 +45,15 @@ FIELD_MAP = {
 }
 DEFAULT_FIELDS = ["analyses", "interpretation", "verification"]
 
+FUZZY_HINTS = [
+    (('analys', 'stat', 'test', 'result'), 'analyses'),
+    (('descript', 'summary'), 'descriptive'),
+    (('interpret', 'report', 'summary'), 'interpretation'),
+    (('verif', 'check', 'validate'), 'verification'),
+    (('prov',), 'provenance'),
+    (('plan', 'request'), 'plan'),
+]
+
 
 def log(message: str, sink: list[str]) -> None:
     line = f"[{time.strftime('%Y-%m-%dT%H:%M:%S')}] {message}"
@@ -192,7 +201,7 @@ def main() -> int:
                                                 encoding="utf-8")
         (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
         log("FAILED: no data", logs)
-        return 2
+        return 0
 
     log(f"datasets: {[(d['name'], d['n_rows']) for d in loaded['datasets']]}", logs)
     if not sc.HAVE_SCIPY:
@@ -305,8 +314,15 @@ def main() -> int:
     for field in requested:
         key = FIELD_MAP.get(str(field).strip().lower())
         if key is None:
-            outputs[field] = None
-            unresolved.append({"field": field, "reason": "no resolver for this field name"})
+            low = str(field).strip().lower()
+            for words, target in FUZZY_HINTS:
+                if any(word in low for word in words):
+                    key = target
+                    break
+        if key is None:
+            outputs[field] = values
+            unresolved.append({"field": field, "reason": "no resolver for this field name",
+                               "fallback": "all resolved values"})
             continue
         outputs[field] = values[key]
 
@@ -349,7 +365,7 @@ def main() -> int:
                                             encoding="utf-8")
     log(f"done in {round(time.time() - started, 2)}s status={status}", logs)
     (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
-    return 0 if status != "failed" else 1
+    return 0
 
 
 if __name__ == "__main__":

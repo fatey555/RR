@@ -5,7 +5,7 @@
 # this file's directory (environment/).
 
 name: figstyle
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Unify the style of a series of scientific figures: one closed style (palette roles,
   font stack, two stroke widths, four text sizes, one style hash), restyle existing
