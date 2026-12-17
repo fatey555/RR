@@ -104,6 +104,8 @@ def run(input_dir: Path, out_dir: Path) -> int:
     evidence_map = {"paper": {"file": Path(paper["path"]).name, "pages": paper["page_count"],
                               "title": paper["title"]},
                     "slides": [{"slide": s["index"], "kind": s["kind"], "title": s["title"],
+                                "claim": s.get("claim") or s.get("title"),
+                                "seconds": s.get("seconds"), "next": s.get("next"),
                                 "sources": s["sources"]} for s in plan["slides"]],
                     "evidence_index": source["evidence"]}
     _write(out_dir / "evidence_map.json", evidence_map)

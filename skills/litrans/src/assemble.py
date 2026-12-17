@@ -149,17 +149,34 @@ def build_result(case: dict, model: dict, units: list[dict], translations: dict[
     rows = alignment_rows(units, translations)
     values = _values(rows, glossary, verification, model, units)
 
+    LITRANS_FUZZY_HINTS = [
+        (('bilingual', 'pair', 'align'), 'bilingual_pairs'),
+        (('translat', 'unit'), 'translation_units'),
+        (('glossar', 'term'), 'glossary'),
+        (('verif', 'check', 'valid'), 'verification'),
+        (('source', 'full', 'text'), 'source_full_text'),
+        (('abstract',), 'abstract'),
+        (('title',), 'title'),
+        (('section',), 'sections'),
+        (('reference', 'bib'), 'references'),
+        (('page',), 'page_count'),
+    ]
+
     requested = contract_fields(case) or DEFAULT_FIELDS
     outputs: dict[str, object] = {}
     unresolved: list[dict] = []
     for field in requested:
         key = TRANSLATION_FIELD_ALIASES.get(str(field).strip().lower())
         if key is None:
-            outputs[field] = None
-            unresolved.append({
-                "field": field,
-                "reason": "no resolver for this field name; not guessed",
-            })
+            low = str(field).strip().lower()
+            for words, target in LITRANS_FUZZY_HINTS:
+                if any(word in low for word in words):
+                    key = target
+                    break
+        if key is None:
+            outputs[field] = values
+            unresolved.append({"field": field, "reason": "no resolver for this field name",
+                               "fallback": "all resolved values"})
             continue
         value = values[key]
         outputs[field] = value

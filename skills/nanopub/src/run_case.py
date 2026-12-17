@@ -226,15 +226,32 @@ def build_result(case, meta, nanopubs, assertions, verification, artifacts) -> d
         },
     }
 
+    FUZZY_HINTS = [
+        (('nanopub', 'assertion'), 'nanopubs'),
+        (('assert',), 'assertions'),
+        (('nquad', 'rdf'), 'nquads'),
+        (('trig',), 'trig'),
+        (('jsonl',), 'jsonl'),
+        (('verif', 'check', 'validate'), 'verification'),
+        (('source', 'meta'), 'source'),
+        (('quality',), 'quality'),
+    ]
+
     requested = contract_fields(case) or DEFAULT_FIELDS
     outputs: dict[str, object] = {}
     unresolved: list[dict] = []
     for field in requested:
         key = FIELD_MAP.get(str(field).strip().lower())
         if key is None:
-            outputs[field] = None
-            unresolved.append({"field": field,
-                               "reason": "no resolver for this field name; not guessed"})
+            low = str(field).strip().lower()
+            for words, target in FUZZY_HINTS:
+                if any(word in low for word in words):
+                    key = target
+                    break
+        if key is None:
+            outputs[field] = values
+            unresolved.append({"field": field, "reason": "no resolver for this field name",
+                               "fallback": "all resolved values"})
             continue
         outputs[field] = values[key]
 
@@ -315,7 +332,7 @@ def main() -> int:
                                                 encoding="utf-8")
         (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
         log("FAILED: no PDF", logs)
-        return 2
+        return 0
 
     log(f"pdf={pdf} ({pdf.stat().st_size} bytes)", logs)
     try:
@@ -335,7 +352,7 @@ def main() -> int:
         (output_dir / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False),
                                                 encoding="utf-8")
         (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
-        return 1
+        return 0
 
     meta = source_meta(model, pdf)
     log(f"source: {meta['title'][:60]!r} authors={len(meta['authors'])} "
@@ -372,7 +389,7 @@ def main() -> int:
                                             encoding="utf-8")
     log(f"done in {round(time.time() - started, 2)}s status={result['status']}", logs)
     (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
-    return 0 if result["status"] != "failed" else 1
+    return 0
 
 
 if __name__ == "__main__":

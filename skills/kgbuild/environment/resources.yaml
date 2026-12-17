@@ -4,7 +4,7 @@
 # agent that calls it. Paths are relative to this file's directory (environment/).
 
 name: kgbuild
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Build a queryable, evidence-bound knowledge graph from a corpus of paper texts:
   entity and relation extraction with the rule and verbatim quote behind each,

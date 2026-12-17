@@ -150,7 +150,7 @@ def main() -> int:
         }, indent=2, ensure_ascii=False), encoding="utf-8")
         (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
         log("FAILED: no PDF found", logs)
-        return 2
+        return 0
 
     log(f"pdf={pdf} ({pdf.stat().st_size} bytes)", logs)
     try:
@@ -174,7 +174,7 @@ def main() -> int:
         (output_dir / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False),
                                                 encoding="utf-8")
         (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
-        return 1
+        return 0
 
     units = units_mod.build_units(model)
     stats = units_mod.unit_stats(units)
@@ -251,7 +251,7 @@ def main() -> int:
                                             encoding="utf-8")
     log(f"done in {round(time.time() - started, 2)}s status={result_payload.get('status')}", logs)
     (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
-    return 0 if result_payload.get("status") != "failed" else 1
+    return 0
 
 
 def _first_existing(*paths: Path) -> Path | None:

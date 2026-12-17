@@ -4,7 +4,7 @@
 # agent that calls it. Paths are relative to this file's directory (environment/).
 
 name: cite
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Manage a manuscript's citations and references: deduplicate on positive identity
   with a recorded basis, leave preprint-vs-published ambiguity to the author,

@@ -10,12 +10,15 @@ that impossible to ship unnoticed.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# 自测不得在 Skill 包内留下 __pycache__：包是只读产物。
+sys.dont_write_bytecode = True
 PY = sys.executable
 SRC = ROOT / "src" / "run_case.py"
 DEMO = ROOT / "examples" / "make_demo_pdf.py"
@@ -25,7 +28,9 @@ BAD = ROOT / "examples" / "demo-translations-defective.json"
 
 
 def run(args: list[str]) -> subprocess.CompletedProcess:
-    return subprocess.run([PY, *args], capture_output=True, text=True, encoding="utf-8")
+    # 子进程也会写 __pycache__：必须显式注入，否则运行自测会污染 Skill 包。
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+    return subprocess.run([PY, *args], capture_output=True, text=True, encoding="utf-8", env=env)
 
 
 def main() -> int:

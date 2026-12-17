@@ -14,9 +14,12 @@ from __future__ import annotations
 
 import copy
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# 自测不得在 Skill 包内留下 __pycache__：包是只读产物。
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "examples"))
 
@@ -37,7 +40,7 @@ def run_case(work: Path) -> tuple[dict, dict, dict, dict]:
 
 
 def main() -> int:
-    work = ROOT / "out" / "selftest"
+    work = Path(tempfile.mkdtemp(prefix="selftest-"))
     make_demo_case.build(work)
     parsed, deduped, mapping, report = run_case(work)
 

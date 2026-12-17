@@ -23,8 +23,10 @@ whenToUse: "The input is a paper (PDF) and the task asks for atomic claims, nano
 
 ## 调用方式
 
+> 输出目录必须传 `/app/output`（评测从该目录取 result.json 与产物）；Skill 通常安装在 `/skills/weekly-skill`；根目录与 `src/` 各有一份 `run_case.py` 入口。
+
 ```bash
-python3 src/run_case.py --input /input --output /app/output [--max-claims N]
+python3 run_case.py --input /input --output /app/output [--max-claims N]
 ```
 
 一次调用完成：解析 PDF → 分句 → 拆原子断言 → 绑定最小证据 → 构建纳米出版物 →

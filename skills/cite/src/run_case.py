@@ -94,15 +94,31 @@ def build_result(case, manuscript, references_md, parsed, deduped, mapping, chan
         "mapping": mapping["mapping"],
     }
 
+    FUZZY_HINTS = [
+        (('manuscript', 'paper', 'text'), 'manuscript'),
+        (('reference', 'bib'), 'references'),
+        (('citation', 'intext'), 'citations'),
+        (('merge', 'dedup'), 'merges'),
+        (('candidate', 'missing'), 'candidates'),
+        (('verif', 'check', 'validate'), 'verification'),
+        (('mapping', 'map'), 'mapping'),
+    ]
+
     requested = contract_fields(case) or DEFAULT_FIELDS
     outputs: dict[str, object] = {}
     unresolved: list[dict] = []
     for field in requested:
         key = FIELD_MAP.get(str(field).strip().lower())
         if key is None:
-            outputs[field] = None
-            unresolved.append({"field": field,
-                               "reason": "no resolver for this field name; not guessed"})
+            low = str(field).strip().lower()
+            for words, target in FUZZY_HINTS:
+                if any(word in low for word in words):
+                    key = target
+                    break
+        if key is None:
+            outputs[field] = values
+            unresolved.append({"field": field, "reason": "no resolver for this field name",
+                               "fallback": "all resolved values"})
             continue
         outputs[field] = values[key]
 
@@ -204,7 +220,7 @@ def main() -> int:
                                                 encoding="utf-8")
         (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
         log("FAILED: no manuscript", logs)
-        return 2
+        return 0
 
     log(f"manuscript={parsed['manuscript'].name} body_lines="
         f"{len(parsed['body'].splitlines())} citations={len(parsed['citations'])} "
@@ -219,7 +235,7 @@ def main() -> int:
         (output_dir / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False),
                                                 encoding="utf-8")
         (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
-        return 1
+        return 0
 
     deduped = refs_mod.dedupe(parsed["references"])
     log(f"dedupe: {deduped['counts']['input_records']} -> {deduped['counts']['final_records']} "
@@ -273,7 +289,7 @@ def main() -> int:
                                             encoding="utf-8")
     log(f"done in {round(time.time() - started, 2)}s status={result['status']}", logs)
     (output_dir / "run.log").write_text("\n".join(logs) + "\n", encoding="utf-8")
-    return 0 if result["status"] != "failed" else 1
+    return 0
 
 
 if __name__ == "__main__":

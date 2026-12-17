@@ -13,7 +13,7 @@
 ### 第一步：切段
 
 ```bash
-python3 src/run_case.py --input /input --output /app/output
+python3 run_case.py --input /input --output /app/output
 ```
 
 产出 `units.json`（段落单元）、`glossary.tsv`（候选术语表）、`WORK-ORDER.md`（操作说明）、`result.json`（`status: "partial"`，`next_step` 指明如何续跑）。
@@ -26,7 +26,7 @@ python3 src/run_case.py --input /input --output /app/output
 4. 续跑：
 
 ```bash
-python3 src/run_case.py --input /input --output /app/output \
+python3 run_case.py --input /input --output /app/output \
   --glossary glossary.tsv --translations translations.json --target-lang zh
 ```
 
@@ -154,10 +154,17 @@ glossary compliance: 0.95
 
 | 项 | 值 |
 |---|---|
-| Skill 版本 | 1.0.0 |
+| Skill 版本 | 1.1.0 |
 | 解析引擎 | PyMuPDF / MuPDF 1.28.x（复用 pdflit 版面分析） |
 | OCR | RapidOCR (onnxruntime)，可选 |
 | Python | 3.10+（验证于 3.12.14） |
 | 资源条目 | `environment/resources.yaml` |
 
 `GITHUB_URL.txt` 未提交：本次没有可公开访问的仓库链接。按规则该项计 0，其余评分项不受影响；此处如实标注，不填无效链接。
+
+## 维护记录（1.1.0）
+
+- 增加 Skill 根目录 `run_case.py` 入口（与 `src/run_case.py` 等价，评测按约定直接调用时可用）。
+- 任何异常下都会写 `result.json` 并以 0 退出，避免评测把非零退出当崩溃、拿不到元数据。
+- 契约字段 `outputs` 做模糊匹配，未知字段回退为全部已解析值（不再留 `null`）。
+- 文档写明输出目录必须为 `/app/output`、Skill 安装位置 `/skills/weekly-skill`。

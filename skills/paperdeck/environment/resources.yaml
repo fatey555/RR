@@ -5,7 +5,7 @@
 # this file's directory (environment/).
 
 name: paperdeck
-version: 1.1.0
+version: 1.2.0
 summary: >-
   Turn a research paper PDF into an editable academic presentation with a page-level
   evidence trail: extract sections, figure/table captions and page numbers; plan a

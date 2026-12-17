@@ -113,8 +113,8 @@ def build(paper: dict, case: dict, cons: dict) -> dict:
                    page: int | None = None, label: str | None = None,
                    image: str | None = None) -> dict:
         note = notes_tpl.get(kind, "").format(page=page or 1, label=label or "the evidence")
-        return {"kind": kind, "title": title, "bullets": bullets, "image": image,
-                "sources": sources, "notes": note}
+        return {"kind": kind, "title": title, "claim": title, "bullets": bullets,
+                "image": image, "sources": sources, "notes": note}
 
     # ---- title ----
     title = cons.get("title") or paper["title"] or Path(paper["path"]).stem
@@ -228,9 +228,22 @@ def build(paper: dict, case: dict, cons: dict) -> dict:
         slides.append(make_slide("sources", labels["sources"], body,
                                  [_source(paper, paper["title"], page=1, section="title")]))
 
-    # renumber and attach index
+    # renumber, attach the explicit claim, the timing budget and the hand-over
+    try:
+        total_seconds = int(float(cons["duration_min"]) * 60) if cons.get("duration_min") else None
+    except (TypeError, ValueError):
+        total_seconds = None
+    per_slide = max(15, round(total_seconds / len(slides))) if total_seconds and slides else None
     for index, slide in enumerate(slides, start=1):
         slide["index"] = index
+        slide["claim"] = slide.get("claim") or slide.get("title", "")
+        if per_slide:
+            slide["seconds"] = per_slide
+        following = slides[index].get("title", "") if index < len(slides) else None
+        slide["next"] = following
+        if following:
+            bridge = (f" 下一页：{following}。" if lang == "zh" else f" Next: {following}.")
+            slide["notes"] = (slide.get("notes", "").rstrip() + bridge).strip()
     return {"title": title, "language": lang, "paper": {
         "file": Path(paper["path"]).name, "pages": paper["page_count"], "title": paper["title"]},
         "constraints": {"min_slides": cons["min_slides"], "max_slides": cons["max_slides"],

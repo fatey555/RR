@@ -73,6 +73,8 @@ def write_evidence_map(plan: dict, source: dict, out_dir: Path) -> dict:
                               "pages": plan.get("paper", {}).get("pages"),
                               "title": plan.get("paper", {}).get("title")},
                     "slides": [{"slide": s["index"], "kind": s["kind"], "title": s["title"],
+                                "claim": s.get("claim") or s.get("title"),
+                                "seconds": s.get("seconds"), "next": s.get("next"),
                                 "sources": s["sources"]} for s in plan["slides"]],
                     "evidence_index": source.get("evidence", [])}
     _write(out_dir / "evidence_map.json", evidence_map)

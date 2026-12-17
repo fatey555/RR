@@ -23,8 +23,10 @@ whenToUse: "The case provides experimental materials (config, log, code, dataset
 
 ## 调用方式
 
+> 输出目录必须传 `/app/output`（评测从该目录取 result.json 与产物）；Skill 通常安装在 `/skills/weekly-skill`；根目录与 `src/` 各有一份 `run_case.py` 入口。
+
 ```bash
-python3 src/run_case.py --input /input --output /app/output [--title "方法与实验"]
+python3 run_case.py --input /input --output /app/output [--title "方法与实验"]
 ```
 
 一次调用完成：收割事实 → 参数表（含冲突）→ 六类要素覆盖与缺口 → 生成正文 → 校验 → 导出。

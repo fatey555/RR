@@ -19,14 +19,17 @@ whenToUse: "The input is a research paper PDF (or a paragraph range of one) and 
 
 不适用：纯图片无文字层且无 OCR、加密 PDF（无密码）、或任务其实是要总结/评价而非翻译。
 
-## 调用方式（两段式，可中断可续跑）
+## 调用方式
+
+> 输出目录必须传 `/app/output`（评测从该目录取 result.json 与产物）；Skill 通常安装在 `/skills/weekly-skill`；根目录与 `src/` 各有一份 `run_case.py` 入口。
+（两段式，可中断可续跑）
 
 评测预算 64 次模型请求 / 900 秒，因此**解析与翻译分离**：脚本负责切段、术语、校验，Agent 负责译文本身。
 
 ### 第一步：切段（确定性，毫秒级）
 
 ```bash
-python3 src/run_case.py --input /input --output /app/output
+python3 run_case.py --input /input --output /app/output
 ```
 
 产出：
@@ -47,7 +50,7 @@ python3 src/run_case.py --input /input --output /app/output
 4. 带译文重跑：
 
 ```bash
-python3 src/run_case.py --input /input --output /app/output \
+python3 run_case.py --input /input --output /app/output \
   --glossary glossary.tsv --translations translations.json --target-lang zh
 ```
 

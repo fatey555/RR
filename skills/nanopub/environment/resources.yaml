@@ -4,7 +4,7 @@
 # agent that calls it. Paths are relative to this file's directory (environment/).
 
 name: nanopub
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Turn a paper's conclusions into nanopublications: each conclusion split into
   atomic assertions with one controlled predicate, each assertion bound to a

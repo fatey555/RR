@@ -24,8 +24,10 @@ TeX 引擎不存在时，本 Skill 如实返回 `attempted: false` 与原因，`
 
 ## 调用方式
 
+> 输出目录必须传 `/app/output`（评测从该目录取 result.json 与产物）；Skill 通常安装在 `/skills/weekly-skill`；根目录与 `src/` 各有一份 `run_case.py` 入口。
+
 ```bash
-python3 src/run_case.py --input /input --output /app/output [--main main.tex] [--no-compile]
+python3 run_case.py --input /input --output /app/output [--main main.tex] [--no-compile]
 ```
 
 | 产出 | 内容 |

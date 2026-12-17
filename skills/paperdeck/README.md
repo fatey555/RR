@@ -103,7 +103,7 @@ SELFTEST PASSED
 
 | 项 | 值 |
 |---|---|
-| Skill 版本 | 1.1.0 |
+| Skill 版本 | 1.2.0 |
 | 依赖 | Python 3.10+、python-pptx、pymupdf；渲染可选 LibreOffice / PowerPoint |
 | 资源条目 | `environment/resources.yaml` |
 | 测试素材 | `examples/make_demo_case.py` 生成的合成论文与模板 |
@@ -120,3 +120,9 @@ esult.json 并以 0 退出，避免评测把非零退出当崩溃、拿不到元
 esult.json 的 outputs 契约字段做模糊匹配；未知字段回退为全部已解析值（不再留 
 ull），并在 unresolved_fields 说明。
 - 文档写明输出目录必须为 /app/output、Skill 安装位置 /skills/weekly-skill。
+
+## 维护记录（1.2.0）
+
+- 每页显式输出 `claim`（一句话主张）、`seconds`（按时长预算的每页用时）与 `next`（下一页标题）。
+- 讲稿备注在原有提示后追加“下一页：<标题>”的衔接句，形成连续讲解；`evidence_map.json` 同步 `claim`/`seconds`/`next`。
+- `outline.json`、`evidence_map.json`、`presentation.pptx` 三处一致；原有校验（备注不逐字重复页面等）保持不变。

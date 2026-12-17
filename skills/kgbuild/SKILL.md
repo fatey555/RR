@@ -21,8 +21,10 @@ whenToUse: "The input is a corpus of one or more paper texts (JSON paragraph rec
 
 ## 调用方式
 
+> 输出目录必须传 `/app/output`（评测从该目录取 result.json 与产物）；Skill 通常安装在 `/skills/weekly-skill`；根目录与 `src/` 各有一份 `run_case.py` 入口。
+
 ```bash
-python3 src/run_case.py --input /input --output /app/output
+python3 run_case.py --input /input --output /app/output
 ```
 
 一次调用完成：加载语料 → 抽取 → 跨篇对齐 → 装配 → 校验 → 查询 → 导出。

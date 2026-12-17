@@ -4,7 +4,7 @@
 # agent that calls it. Paths are relative to this file's directory (environment/).
 
 name: latex
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Diagnose a LaTeX project, repair only what cannot be repaired wrongly, and compile
   it when an engine exists. Every fault is reported at once with file, line, kind and

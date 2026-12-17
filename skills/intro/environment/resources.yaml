@@ -4,7 +4,7 @@
 # agent that calls it. Paths are relative to this file's directory (environment/).
 
 name: intro
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Draft an Introduction and Related Work section from this paper's material plus a
   corpus of prior work: group related work by technical route and compare members on

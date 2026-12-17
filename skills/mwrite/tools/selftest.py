@@ -14,9 +14,12 @@ from __future__ import annotations
 import copy
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# 自测不得在 Skill 包内留下 __pycache__：包是只读产物。
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "examples"))
 
@@ -29,7 +32,7 @@ import verify as verify_mod      # noqa: E402
 
 
 def main() -> int:
-    work = ROOT / "out" / "selftest-materials"
+    work = Path(tempfile.mkdtemp(prefix="selftest-"))
     make_demo_materials.build(work)
 
     harvested = harvest_mod.harvest(work)

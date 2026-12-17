@@ -5,7 +5,7 @@
 # (environment/), so the skill works from any install root.
 
 name: litrans
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Translate a research paper PDF into a paragraph-aligned bilingual document:
   numbered units with page/bbox locators, an extracted glossary that is enforced

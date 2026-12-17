@@ -4,7 +4,7 @@
 # agent that calls it. Paths are relative to this file's directory (environment/).
 
 name: mwrite
-version: 1.0.0
+version: 1.1.0
 summary: >-
   Write a Methods and Experiments section from experimental materials — configs,
   run logs, training code and data notes — so every value in the prose traces to a
