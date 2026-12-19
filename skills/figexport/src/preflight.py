@@ -76,6 +76,14 @@ def build(raw: dict, req: dict, facts: dict, layout: dict, model: dict,
     model_fonts = model.get("fonts") or []
     model_widths = model.get("line_widths") or []
 
+    def want(canonical, value):
+        target = req.get(canonical)
+        if target is not None:
+            return bool(target)
+        from requirements import _bool
+        parsed = _bool(value)
+        return bool(parsed) if parsed is not None else bool(value)
+
     def family_of(measured_mode, required_mode, transparent_expected):
         if measured_mode is None:
             return None
@@ -143,11 +151,11 @@ def build(raw: dict, req: dict, facts: dict, layout: dict, model: dict,
                        method="PIL mode（TIFF）/ 内容流色彩算子（PDF、EPS）")
         elif metric == "compression":
             measured = facts.get("compression")
-            passed = _norm_compression(value) == _norm_compression(measured)
+            passed = _norm_compression(req.get("compression") or value) == _norm_compression(measured)
             report.add(str(key), metric, value, measured, passed,
                        method="PIL TIFF compression tag / PDF Filter / EPS 文本")
         elif metric == "font_family":
-            required_family = _norm_family(value)
+            required_family = _norm_family(req.get("font_family") or value)
             found = [_norm_family(n) for n in (file_fonts + model_fonts) if n]
             passed = any(required_family == f or required_family in f for f in found)
             report.add(str(key), metric, value,
@@ -156,27 +164,32 @@ def build(raw: dict, req: dict, facts: dict, layout: dict, model: dict,
         elif metric == "embed_fonts":
             measured = facts.get("fonts_embedded")
             if vector:
-                passed = (measured if measured is not None else False) == bool(value)
+                passed = (measured if measured is not None else False) == want("embed_fonts", value)
                 note = "" if measured is not None else "文件中未发现字体，无法判断嵌入"
             else:
-                passed = not bool(value)
+                passed = not want("embed_fonts", value)
                 note = "栅格格式不含字体对象；要求嵌入字体时无法满足"
             report.add(str(key), metric, value, measured, passed,
                        method="PDF: FontFile/FontFile2/FontFile3；EPS: definefont/glyphshow",
                        note=note)
         elif metric == "transparent":
             measured = facts.get("alpha")
+            required_transparent = want("transparent", value)
             if fmt == "EPS":
-                passed = not bool(value)
+                passed = not required_transparent
                 note = "EPS 没有 alpha 通道；要求透明时无法满足"
             else:
-                passed = bool(measured) == bool(value)
+                passed = bool(measured) == required_transparent
                 note = ""
             report.add(str(key), metric, value, measured, passed,
                        method="PIL alpha 通道（TIFF）/ ExtGState CA·ca 与 SMask（PDF）",
                        note=note)
         elif metric == "line_width":
-            required_width = float(value)
+            required_width = req.get("line_width")
+            if required_width is None:
+                from requirements import _number
+                required_width = _number(value) or 0.0
+            required_width = float(required_width)
             raw_key = str(key).lower()
             main_widths = facts.get("line_widths") or model_widths
             marker_widths = facts.get("marker_widths") or []
@@ -215,27 +228,37 @@ def build(raw: dict, req: dict, facts: dict, layout: dict, model: dict,
                        method="os.stat 实测字节数")
         elif metric == "vector":
             measured = {"format": fmt, "images": facts.get("images")}
+            required_vector = want("vector", value)
             if vector:
-                passed = (facts.get("images") == 0) if bool(value) else True
+                passed = (facts.get("images") == 0) if required_vector else True
             else:
-                passed = not bool(value)
-                note = "栅格格式不保留矢量图元" if bool(value) else ""
+                passed = not required_vector
+                note = "栅格格式不保留矢量图元" if required_vector else ""
             report.add(str(key), metric, value, measured, passed,
                        method="PDF: page.get_images；EPS: colorimage/ImageType 计数", note=note)
         elif metric == "background":
             measured = facts.get("corner_color")
-            passed = _norm_family(measured) == _norm_family(value) if measured else None
+            passed = _norm_family(measured) == _norm_family(req.get("background") or value) if measured else None
             report.add(str(key), metric, value, measured,
                        bool(passed) if passed is not None else False,
                        method="TIFF: 角像素；其他格式: 见 note",
                        note="" if measured else "该格式未回读背景色（以作图模型为准）")
         elif metric == "min_dpi":
             measured = facts.get("dpi")
-            passed = bool(measured) and min(measured) >= float(value)
+            min_required = req.get("min_dpi")
+            if min_required is None:
+                from requirements import _number
+                min_required = _number(value) or 0.0
+            passed = bool(measured) and min(measured) >= float(min_required)
             report.add(str(key), metric, value, measured, passed,
                        method="PIL image.info['dpi']", note="仅栅格格式有 dpi 标签")
 
     # ---------------- supplementary checks -----------------------------
+    if not report.checks:
+        report.add("requirements_parsed", "requirements",
+                   "at least one recognisable requirement field", None, False,
+                   method="requirements JSON schema",
+                   note="未从要求文件中识别出任何可校验字段；all_pass 因此为 false（不把空要求当通过）")
     report.add("readable", "readable", True,
                {"readable": facts.get("readable"), "format": facts.get("format"),
                 "errors": facts.get("errors") or []},
@@ -329,6 +352,40 @@ def _metric_for(key: str) -> str | None:
                 "output_contract", "task", "notes", "description", "title", "requirements",
                 "figure_script", "comment"}:
         return "unit"
+    return _heuristic_metric(name)
+
+
+def _heuristic_metric(name: str) -> str | None:
+    """Last-resort mapping for requirement keys whose spelling we have not seen."""
+    low = name.lower()
+    if "embed" in low and "font" in low:
+        return "embed_fonts"
+    if "font" in low or "typeface" in low:
+        return "font_family"
+    if "compress" in low:
+        return "compression"
+    if "dpi" in low or "resolution" in low:
+        return "min_dpi" if "min" in low else "dpi"
+    if "transparen" in low or "alpha" in low:
+        return "transparent"
+    if "linewidth" in low or ("line" in low and "width" in low):
+        return "line_width"
+    if "color" in low or "colour" in low or "colorspace" in low or "colourspace" in low:
+        return "color_mode"
+    if ("file" in low and "size" in low) or "max_bytes" in low or "size_limit" in low \
+            or "filesize" in low:
+        return "file_size"
+    if "background" in low or low in ("bg", "facecolor"):
+        return "background"
+    if "vector" in low:
+        return "vector"
+    if "format" in low or "extension" in low or low in ("ext", "type", "mode"):
+        return "format" if "mode" not in low else "color_mode"
+    if "filename" in low or "file_name" in low or "output_file" in low \
+            or "output_name" in low or low == "file":
+        return "file_name"
+    if "width" in low or "height" in low or "dimension" in low or low == "figsize":
+        return "size"
     return None
 
 

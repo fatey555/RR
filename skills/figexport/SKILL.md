@@ -39,6 +39,10 @@ python3 export_artwork.py
 不要在失败时静默放弃写 `/app/output/result.json`。
 
 ## 要求如何被读取（自适应）
+**要求文件结构自适应**：扁平 dict、嵌套对象（`requirements`/`spec`/`config`/`size`/`font` 等）与列表型条目（`[{"key": "...", "required": ...}]`）都可读；值可写成带单位的字符串（`300 dpi`、`5 MB`、`0.75 pt`）；拼写不常见的键按 dpi/resolution、color/colour、compress、font/embed、line width、size limit 等语义自动归类，仍无法判断的字段在 preflight 中标为未验证（all_pass 为 false）。
+
+**CMYK 的 PDF/EPS**：matplotlib 原生只能写 RGB；若要求 CMYK 且环境有 Ghostscript，脚本先用 Ghostscript 做 DeviceCMYK 转换，再对最终文件实测；没有 Ghostscript 时保留原文件，实测为 RGB 并在 preflight 判为未通过——绝不把 RGB 写成 CMYK 通过。
+
 
 - 文件名：`file_name`/`filename`/`file`/`name`（没有扩展名时按格式补）；
 - 格式：`format`/`file_format`/`type`（TIFF/PDF/EPS/PNG）；

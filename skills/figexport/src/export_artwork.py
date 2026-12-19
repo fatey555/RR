@@ -186,7 +186,8 @@ def _resolve_field(field: str) -> str | None:
 
 
 def run(requirements_path: Path, figure_script: Path, out_dir: Path) -> int:
-    raw = req_mod.load(requirements_path)
+    raw_loaded = req_mod.load(requirements_path)
+    raw = req_mod.unwrap(raw_loaded)
     case = find_case(requirements_path)
     req = req_mod.normalize(raw, figure_name=figure_script.stem)
     case_id = (raw.get("case_id") or raw.get("id") or case.get("case_id")
@@ -309,6 +310,8 @@ def run(requirements_path: Path, figure_script: Path, out_dir: Path) -> int:
         "run": {"command": "python3 export_artwork.py <requirements.json> "
                            "<figure_script.py> <output_dir>",
                 "output_dir": str(out_dir),
+                "skill_version": "1.2.0",
+                "schema_keys": sorted(raw_loaded) if isinstance(raw_loaded, dict) else "list",
                 "generated_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds")},
     }
     (out_dir / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False),

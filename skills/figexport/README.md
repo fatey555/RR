@@ -113,9 +113,16 @@ SELFTEST PASSED
 
 | 项 | 值 |
 |---|---|
-| Skill 版本 | 1.0.0 |
+| Skill 版本 | 1.2.0 |
 | 依赖 | Python 3.10+、matplotlib、Pillow；PyMuPDF 可选（无则标准库回退） |
 | 资源条目 | `environment/resources.yaml` |
 | 测试素材 | `examples/make_demo_case.py` 生成的合成图与三份要求 |
 
 GITHUB_URL：见提交包根目录 `GITHUB_URL.txt`。
+
+## 维护记录（1.2.0）
+
+- 要求文件解析增强：支持扁平 dict、嵌套对象（`requirements`/`spec`/`config`/`size` 等）、列表型条目（`[{key, required}]`），值与键可带单位（`300 dpi`、`5 MB`、`0.75 pt`）；对未见过拼写的键做启发式归类（如含 dpi/resolution/color/compress/font/embed/line width/size limit 的键）。
+- 预检覆盖增强：未识别字段不再直接让整份报告只写 unrecognized，而是先尝试启发式归类；若一个可校验字段都识别不出，会显式写出 `requirements_parsed` 失败，避免"空要求也 all_pass"。
+- PDF/EPS 的颜色模式：当要求 CMYK 且系统装有 Ghostscript 时，用 Ghostscript 转成 DeviceCMYK 后再对最终文件实测；没有 Ghostscript 时保留原文件，预检如实测得 RGB 并判未通过（不伪造 CMYK）。
+- 根目录 `export_artwork.py` 入口、`--input/--output` 自动发现、`/app/output` 输出说明、`result.json` 兜底与模糊契约字段（1.1.0 起）。

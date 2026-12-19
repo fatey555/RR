@@ -56,3 +56,5 @@
 - EPS 无 alpha
 - 无渲染像素级 diff；无外部软件兼容性验证
 - 4 个固定案例输入未能拉取（bohr/wenyon 未登录）
+- [ ] 支持嵌套/列表型要求配置与带单位值；未识别字段先启发式归类，无法归类才标 unverified
+- [ ] 要求 CMYK 的 PDF/EPS：有 Ghostscript 则转换后实测，无则如实判未通过

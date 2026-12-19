@@ -17,6 +17,9 @@ from __future__ import annotations
 import importlib.util
 import io
 import math
+import os
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -175,8 +178,12 @@ def save_figure(figure, req: dict, out_dir: Path) -> Path:
         _save_tiff(figure, path, req)
     elif fmt == "PDF":
         figure.savefig(path, format="pdf", dpi=dpi, transparent=transparent)
+        if _wants_cmyk(req):
+            _convert_cmyk(path, "PDF")
     elif fmt == "EPS":
         figure.savefig(path, format="eps", dpi=dpi)
+        if _wants_cmyk(req):
+            _convert_cmyk(path, "EPS")
     elif fmt == "PNG":
         figure.savefig(path, format="png", dpi=dpi, transparent=transparent)
     elif fmt == "SVG":
@@ -184,6 +191,47 @@ def save_figure(figure, req: dict, out_dir: Path) -> Path:
     else:
         raise ValueError(f"unsupported export format: {fmt}")
     return path
+
+
+def _wants_cmyk(req: dict) -> bool:
+    from requirements import color_mode_family
+    return color_mode_family(req.get("color_mode")) == "CMYK"
+
+
+def _ghostscript() -> str | None:
+    for name in ("gs", "gswin64c", "gswin32c", "gswin64c.exe", "gswin32c.exe"):
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
+def _convert_cmyk(path: Path, fmt: str) -> bool:
+    """Convert a vector file to DeviceCMYK with Ghostscript when it is installed.
+
+    matplotlib cannot write CMYK PDF/EPS natively. If Ghostscript is absent the
+    original RGB file is kept and the preflight report says so (it never claims CMYK).
+    """
+    gs = _ghostscript()
+    if not gs:
+        return False
+    temp = path.with_name(path.name + ".cmyk")
+    device = "pdfwrite" if fmt == "PDF" else "eps2write"
+    command = [gs, "-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", f"-sDEVICE={device}",
+               "-sColorConversionStrategy=CMYK", "-sProcessColorModel=DeviceCMYK",
+               "-dOverrideICC", f"-sOutputFile={temp}", str(path)]
+    try:
+        result = subprocess.run(command, capture_output=True, timeout=120)
+    except Exception:
+        return False
+    if result.returncode == 0 and temp.is_file() and temp.stat().st_size > 0:
+        os.replace(temp, path)
+        return True
+    try:
+        temp.unlink()
+    except OSError:
+        pass
+    return False
 
 
 def _tick_label_state(figure):

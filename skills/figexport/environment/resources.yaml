@@ -5,7 +5,7 @@
 # this file's directory (environment/).
 
 name: figexport
-version: 1.0.0
+version: 1.2.0
 summary: >-
   Export a matplotlib figure to a technical specification (TIFF/PDF/EPS: physical
   size, dpi, colour mode, compression, font embedding, transparency, line width,
@@ -14,7 +14,7 @@ summary: >-
   Unverifiable facts are reported as such, never passed.
 
 entrypoint:
-  command: python3 src/export_artwork.py <requirements.json> <figure_script.py> <output_dir>
+  command: python3 export_artwork.py <requirements.json> <figure_script.py> <output_dir>
   from: ..
   args:
     requirements: "requirements JSON (file_name, format, size, dpi, colour mode, compression, font, transparency, line width, size limit)"
